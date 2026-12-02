@@ -1,78 +1,116 @@
-<!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="КЛШ — Комитет по ликвидации школьного ученического совета">
-<title>КЛШ — Око видит. Комитет помнит.</title>
-<style>
-:root{--bg:#090909;--panel:#111;--panel2:#171313;--red:#c21f35;--red2:#7f1425;--text:#eee9e7;--muted:#a59b9b;--line:#302326;--max:1120px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,Arial,sans-serif}
-a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
-header{position:sticky;top:0;z-index:5;background:#090909ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
-.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.12em}
-.mark{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--red);color:var(--red);font-weight:900;font-size:17px}
-.links{display:flex;gap:25px;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.1em}
-.links a:hover{color:var(--text)}.hero{padding:105px 0 90px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #6d1726;border-radius:50%;right:-120px;top:10px;box-shadow:0 0 0 35px #6d17260b,0 0 0 75px #6d172608}
-.eyebrow{color:var(--red);font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:800}
-h1{font-size:clamp(54px,10vw,112px);line-height:.95;letter-spacing:-.07em;margin:22px 0;max-width:760px}
-h1 span{color:var(--red)}.lead{max-width:620px;color:#c4baba;font-size:clamp(17px,2vw,21px)}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}.btn{display:inline-block;padding:12px 19px;border:1px solid var(--red);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.btn.primary{background:var(--red);color:white}.btn:hover{transform:translateY(-2px)}
-section{padding:78px 0;border-bottom:1px solid var(--line)}.section-head{display:flex;align-items:baseline;gap:18px;margin-bottom:28px}.num{color:var(--red);font-size:12px;letter-spacing:.15em}
-h2{font-size:clamp(28px,5vw,48px);letter-spacing:-.04em;margin:0;text-transform:uppercase}
-.intro{max-width:700px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.tile{background:var(--panel);border:1px solid var(--line);padding:24px;min-height:180px}.tile b{display:block;color:var(--red);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}.tile p{color:#c1b8b8;margin:0}
-.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;counter-reset:rule}.rule{counter-increment:rule;background:var(--panel2);border-left:2px solid var(--red);padding:22px;font-size:18px;font-weight:750}.rule:before{content:"ПОЛОЖЕНИЕ №" counter(rule,decimal-leading-zero);display:block;color:var(--red);font-size:10px;letter-spacing:.16em;margin-bottom:9px}
-.archive{display:grid;grid-template-columns:1fr 1fr;gap:14px}.archive a{padding:24px;border:1px solid var(--line);background:var(--panel);display:flex;justify-content:space-between;gap:20px}.archive small{color:var(--red);letter-spacing:.13em}
-footer{padding:35px 0;color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between;gap:20px}
-@media(max-width:720px){.links{gap:12px;font-size:10px}.links a:nth-child(2){display:none}.hero{padding:75px 0}.grid{grid-template-columns:1fr}.rules,.archive{grid-template-columns:1fr}.nav{height:66px}.brand{font-size:13px}.mark{width:36px;height:36px}footer{flex-direction:column}}
-</style>
-</head>
-<body>
-<header><div class="wrap nav">
-<a class="brand" href="#top"><span class="mark">КЛШ</span><span>КОМИТЕТ</span></a>
-<nav class="links"><a href="#about">о комитете</a><a href="#principles">принципы</a><a href="#archive">архив</a></nav>
-</div></header>
-<main id="top">
-<div class="hero"><div class="wrap">
-<div class="eyebrow">независимая ученическая инициатива · № 001</div>
-<h1>ОКО ВИДИТ.<br><span>КОМИТЕТ</span><br>ПОМНИТ.</h1>
-<p class="lead">КЛШ — Комитет по ликвидации школьного ученического совета. Площадка для вопросов, предложений и открытого обсуждения школьного самоуправления.</p>
-<div class="actions"><a class="btn primary" href="#about">изучить позицию</a><a class="btn" href="#archive">открыть архив</a></div>
-</div></div>
-<section id="about"><div class="wrap">
-<div class="section-head"><span class="num">01 /</span><h2>О комитете</h2></div>
-<p class="intro">КЛШ выступает за прозрачность решений, добровольность участия и реальное представительство учеников. Здесь будут публиковаться позиции комитета, материалы обсуждений и предложения по улучшению школьного самоуправления.</p>
-</div></section>
-<section id="principles"><div class="wrap">
-<div class="section-head"><span class="num">02 /</span><h2>Принципы</h2></div>
-<div class="grid">
-<article class="tile"><b>01 — открытость</b><p>Решения и правила должны быть понятны тем, кого они затрагивают.</p></article>
-<article class="tile"><b>02 — добровольность</b><p>Мнение ученика должно быть самостоятельным, а участие — свободным.</p></article>
-<article class="tile"><b>03 — подотчётность</b><p>Представители учеников должны отвечать на вопросы и объяснять свои действия.</p></article>
-</div>
-</div></section>
-<section id="positions"><div class="wrap">
-<div class="section-head"><span class="num">03 /</span><h2>Свод положений</h2></div>
-<div class="rules">
-<div class="rule">Не сотвори себе председателя.</div>
-<div class="rule">Не принимай единогласие за единство.</div>
-<div class="rule">Не поклоняйся рукотворным идолам.</div>
-<div class="rule">Свободный выбор — основа единогласия.</div>
-</div>
-</div></section>
-<section id="archive"><div class="wrap">
-<div class="section-head"><span class="num">04 /</span><h2>Архив</h2></div>
-<div class="archive">
-<a href="#archive"><span><small>РАЗДЕЛ 001</small><br>Заявления комитета</span><span>↗</span></a>
-<a href="#archive"><span><small>РАЗДЕЛ 002</small><br>Хроника событий</span><span>↗</span></a>
-<a href="#archive"><span><small>РАЗДЕЛ 003</small><br>Предложения учеников</span><span>↗</span></a>
-<a href="#archive"><span><small>РАЗДЕЛ 004</small><br>Документы и положения</span><span>↗</span></a>
-</div>
-<p class="intro">Разделы пока являются макетом. Их содержание можно будет добавлять по мере подготовки публикаций.</p>
-</div></section>
-</main>
-<footer class="wrap"><span>КЛШ · комитет по ликвидации ШУС</span><span>Око видит. Комитет помнит.</span></footer>
-</body></html>
+
+media:
+  input: uploads
+  output: /klsh-site/uploads
+
+content:
+  - name: site
+    label: Главная страница
+    type: file
+    path: content/site.json
+    fields:
+      - name: eyebrow
+        label: Надпись над заголовком
+        type: string
+      - name: headline
+        label: Главный заголовок
+        type: text
+      - name: intro
+        label: Описание сайта
+        type: text
+      - name: logo
+        label: Круглый логотип
+        type: image
+      - name: aboutTitle
+        label: Заголовок о комитете
+        type: string
+      - name: aboutText
+        label: Текст о комитете
+        type: text
+      - name: principlesTitle
+        label: Заголовок принципов
+        type: string
+      - name: principles
+        label: Принципы
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Название
+            type: string
+          - name: text
+            label: Описание
+            type: text
+      - name: positionsTitle
+        label: Заголовок положений
+        type: string
+      - name: archiveTitle
+        label: Заголовок архива
+        type: string
+      - name: archiveIntro
+        label: Описание архива
+        type: text
+      - name: archiveItems
+        label: Материалы архива
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Номер
+            type: string
+          - name: title
+            label: Название
+            type: string
+
+  - name: positions
+    label: Свод положений
+    type: file
+    path: content/positions.json
+    fields:
+      - name: items
+        label: Положения
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Название
+            type: string
+          - name: text
+            label: Текст
+            type: text
+
+  - name: quotes
+    label: Цитаты КЛШ
+    type: file
+    path: content/quotes.json
+    fields:
+      - name: items
+        label: Цитаты
+        type: object
+        list: true
+        fields:
+          - name: text
+            label: Цитата
+            type: string
+
+  - name: updates
+    label: Журнал обновлений
+    type: collection
+    path: content/updates
+    filename: "{year}-{month}-{day}-{primary}.json"
+    fields:
+      - name: date
+        label: Дата
+        type: date
+      - name: category
+        label: Категория
+        type: string
+      - name: title
+        label: Заголовок
+        type: string
+      - name: text
+        label: Текст обновления
+        type: text
+      - name: image
+        label: Фотография
+        type: image
