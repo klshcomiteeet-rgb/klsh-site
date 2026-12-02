@@ -26,6 +26,7 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 100px;
     }
 
     body {
@@ -35,13 +36,21 @@
       line-height: 1.65;
     }
 
+    body.record-open {
+      overflow: hidden;
+    }
+
     a {
       color: inherit;
       text-decoration: none;
     }
 
-    button, textarea {
+    button, textarea, input {
       font: inherit;
+    }
+
+    button {
+      color: inherit;
     }
 
     .topline {
@@ -63,7 +72,7 @@
       gap: 25px;
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
       background: rgba(17, 16, 16, .96);
       backdrop-filter: blur(8px);
     }
@@ -91,9 +100,9 @@
     nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 19px;
+      gap: 16px;
       font: 10px Arial, sans-serif;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.3px;
       text-transform: uppercase;
       color: var(--muted);
     }
@@ -160,8 +169,6 @@
       transform: rotate(-2deg);
     }
 
-    /* только знак глаза, без подписей */
-
     .motto {
       background: #171313;
       padding: 28px 8%;
@@ -180,7 +187,6 @@
     .eye-mark svg {
       width: 100%;
       height: 100%;
-      overflow: visible;
     }
 
     .eye-mark .outline {
@@ -348,45 +354,374 @@
       background: #0c0b0b;
     }
 
-    /* архив */
+    /* АРХИВ И РЕЕСТР */
 
-    .archive-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 14px;
+    .archive-toolbar,
+    .registry-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
       margin-top: 30px;
+      margin-bottom: 25px;
     }
 
-    .archive-item {
-      min-height: 125px;
-      padding: 23px;
+    .archive-filter,
+    .registry-filter {
+      padding: 10px 14px;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      cursor: pointer;
+      font: 10px Arial, sans-serif;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: .2s;
+    }
+
+    .archive-filter:hover,
+    .archive-filter.active,
+    .registry-filter:hover,
+    .registry-filter.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--cream);
+    }
+
+    .archive-list,
+    .registry-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .archive-item,
+    .registry-item {
       background: var(--panel);
       border: 1px solid var(--line);
       border-top: 2px solid var(--red);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 15px;
-      transition: border-color .2s, transform .2s;
+      padding: 22px;
+      transition: .2s;
     }
 
-    .archive-item:hover {
+    .archive-item:hover,
+    .registry-item:hover {
       border-color: var(--red);
-      transform: translateY(-3px);
+      transform: translateY(-2px);
     }
 
-    .archive-item span {
+    .archive-meta,
+    .registry-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
       color: var(--red);
       font: 10px Arial, sans-serif;
-      letter-spacing: 2px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
     }
 
-    .archive-item strong {
-      font: bold 16px Arial, sans-serif;
+    .archive-item h3,
+    .registry-item h3 {
+      font: bold 17px Arial, sans-serif;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .archive-item p,
+    .registry-item p {
+      color: var(--muted);
+      font-size: 13px;
+      white-space: pre-line;
+    }
+
+    .archive-stamp {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 4px 8px;
+      border: 1px solid var(--red);
+      color: var(--red);
+      font: 9px Arial, sans-serif;
+      letter-spacing: 2px;
+      transform: rotate(-2deg);
+    }
+
+    .archive-details {
+      margin-top: 17px;
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+    }
+
+    .archive-details summary {
+      color: var(--cream);
+      cursor: pointer;
+      font: 10px Arial, sans-serif;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
     }
 
-    /* обратная связь */
+    .archive-details p {
+      margin-top: 12px;
+    }
+
+    .archive-open,
+    .registry-open {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 9px 13px;
+      background: transparent;
+      border: 1px solid var(--red);
+      color: var(--cream);
+      cursor: pointer;
+      font: 10px Arial, sans-serif;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: .2s;
+    }
+
+    .archive-open:hover,
+    .registry-open:hover {
+      background: var(--red);
+    }
+
+    .archive-empty,
+    .registry-empty {
+      color: var(--muted);
+      padding: 20px 0;
+      font-size: 14px;
+    }
+
+    .registry-search {
+      width: 100%;
+      max-width: 500px;
+      padding: 13px 15px;
+      background: #100e0e;
+      color: var(--cream);
+      border: 1px solid var(--line);
+      outline: none;
+      font-size: 14px;
+    }
+
+    .registry-search:focus {
+      border-color: var(--red);
+    }
+
+    .registry-search::placeholder {
+      color: #716761;
+    }
+
+    /* ОТДЕЛЬНАЯ СТРАНИЦА ДЕЛА */
+
+    .record-view {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      overflow-y: auto;
+      background: var(--bg);
+      display: none;
+    }
+
+    .record-view.visible {
+      display: block;
+    }
+
+    .record-topline {
+      background: var(--red);
+      padding: 8px 8%;
+      color: var(--cream);
+      font: 10px Arial, sans-serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .record-inner {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 55px 7% 100px;
+    }
+
+    .record-back {
+      display: inline-block;
+      color: var(--muted);
+      font: 11px Arial, sans-serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 55px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 7px;
+    }
+
+    .record-back:hover {
+      color: var(--cream);
+      border-color: var(--red);
+    }
+
+    .record-number {
+      color: var(--red);
+      font: 11px Arial, sans-serif;
+      letter-spacing: 4px;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+
+    .record-title {
+      font: bold clamp(35px, 7vw, 76px) Arial, sans-serif;
+      line-height: 1;
+      letter-spacing: -2px;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    .record-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 30px;
+      padding: 18px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font: 10px Arial, sans-serif;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .record-facts strong {
+      color: var(--red);
+      font-weight: normal;
+    }
+
+    .record-block {
+      margin-top: 45px;
+    }
+
+    .record-block h3 {
+      color: var(--red);
+      font: 11px Arial, sans-serif;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 17px;
+    }
+
+    .record-block p {
+      color: var(--muted);
+      font-size: 16px;
+      white-space: pre-line;
+    }
+
+    .record-materials,
+    .record-timeline {
+      display: grid;
+      gap: 12px;
+    }
+
+    .record-material {
+      padding: 17px;
+      background: var(--panel);
+      border-left: 2px solid var(--red);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .record-timeline-item {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 20px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .record-timeline-date {
+      color: var(--red);
+      font: 10px Arial, sans-serif;
+      letter-spacing: 1px;
+    }
+
+    .record-timeline-text {
+      color: var(--muted);
+      font-size: 14px;
+      white-space: pre-line;
+    }
+
+    .record-result {
+      border: 1px solid var(--red);
+      padding: 23px;
+      color: var(--cream);
+      white-space: pre-line;
+    }
+
+    /* ГЛАЗ-НАБЛЮДАТЕЛЬ */
+
+    .watcher {
+      position: fixed;
+      z-index: 30;
+      width: 88px;
+      height: 52px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .7s ease;
+      filter: drop-shadow(0 0 9px rgba(152, 43, 50, .22));
+    }
+
+    .watcher.visible {
+      opacity: .78;
+    }
+
+    .watcher svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .watcher-eye {
+      transform-origin: center;
+      animation: watcher-blink 5s infinite;
+    }
+
+    .watcher-outline {
+      fill: #111010;
+      stroke: var(--red);
+      stroke-width: 1.8;
+    }
+
+    .watcher-iris {
+      fill: none;
+      stroke: var(--cream);
+      stroke-width: 1.2;
+    }
+
+    .watcher-pupil {
+      fill: var(--red);
+    }
+
+    .watcher-lid {
+      fill: var(--bg);
+      stroke: var(--red);
+      stroke-width: 1.5;
+      transform-origin: center;
+      transform: scaleY(0);
+      animation: watcher-lid 5s infinite;
+    }
+
+    @keyframes watcher-blink {
+      0%, 43%, 49%, 100% {
+        transform: scaleY(1);
+      }
+      46% {
+        transform: scaleY(.08);
+      }
+    }
+
+    @keyframes watcher-lid {
+      0%, 43%, 49%, 100% {
+        transform: scaleY(0);
+      }
+      46% {
+        transform: scaleY(1);
+      }
+    }
+
+    /* ОБРАТНАЯ СВЯЗЬ */
 
     .feedback-box {
       max-width: 720px;
@@ -494,6 +829,35 @@
       .feedback-box {
         padding: 18px;
       }
+
+      .record-inner {
+        padding-top: 35px;
+      }
+
+      .record-back {
+        margin-bottom: 38px;
+      }
+
+      .record-timeline-item {
+        grid-template-columns: 1fr;
+        gap: 5px;
+      }
+
+      .watcher {
+        width: 66px;
+        height: 40px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
     }
   </style>
 </head>
@@ -515,8 +879,9 @@
       <a href="#positions">Положения</a>
       <a href="#quotes">Цитаты</a>
       <a href="#updates">Обновления</a>
-      <a href="#archive">Архив</a>
-      <a href="#feedback">Обратная связь</a>
+      <a href="#archive">Архив дел</a>
+      <a href="#registry">Реестр</a>
+      <a href="#feedback">Связь</a>
     </nav>
   </header>
 
@@ -535,7 +900,6 @@
       <div class="hero-stamp">АРХИВ КОМИТЕТА · № 001</div>
     </section>
 
-    <!-- оставлен только глаз -->
     <div class="motto">
       <div class="eye-mark" aria-label="Стилизованный глаз">
         <svg viewBox="0 0 100 55" role="img" aria-hidden="true">
@@ -582,13 +946,57 @@
 
     <section class="content-section" id="archive">
       <div class="section-label">06 / Хранилище</div>
-      <h2 id="archive-title">Архив документов</h2>
-      <p class="section-text" id="archive-intro"></p>
-      <div class="archive-list" id="archive-list"></div>
+      <h2 id="archive-title">Архив дел</h2>
+      <p class="section-text" id="archive-intro">
+        Документальная память комитета. Опубликованные материалы сохраняются в реестре.
+      </p>
+
+      <div class="archive-toolbar" id="archive-filters">
+        <button class="archive-filter active" data-category="all">Все материалы</button>
+        <button class="archive-filter" data-category="exposures">Разоблачения</button>
+        <button class="archive-filter" data-category="cases">Дела комитета</button>
+        <button class="archive-filter" data-category="documents">Постановления</button>
+        <button class="archive-filter" data-category="updates">Обновления</button>
+      </div>
+
+      <div class="archive-list" id="archive-list">
+        <p class="archive-empty">Загрузка архивного реестра...</p>
+      </div>
+    </section>
+
+    <section class="content-section" id="registry">
+      <div class="section-label">07 / Учётная книга</div>
+      <h2>Реестр документов</h2>
+      <p class="section-text">
+        Систематизированный перечень зарегистрированных материалов комитета.
+        Поиск осуществляется по названию, номеру и содержанию документа.
+      </p>
+
+      <div class="registry-toolbar">
+        <input
+          class="registry-search"
+          id="registry-search"
+          type="search"
+          placeholder="Поиск по реестру..."
+          aria-label="Поиск по реестру документов"
+        >
+      </div>
+
+      <div class="registry-toolbar" id="registry-filters">
+        <button class="registry-filter active" data-category="all">Все документы</button>
+        <button class="registry-filter" data-category="exposures">Разоблачения</button>
+        <button class="registry-filter" data-category="cases">Дела</button>
+        <button class="registry-filter" data-category="documents">Постановления</button>
+        <button class="registry-filter" data-category="updates">Обновления</button>
+      </div>
+
+      <div class="registry-list" id="registry-list">
+        <p class="registry-empty">Загрузка реестра...</p>
+      </div>
     </section>
 
     <section class="content-section" id="feedback">
-      <div class="section-label">07 / Связь с комитетом</div>
+      <div class="section-label">08 / Связь с комитетом</div>
       <h2>Обратная связь</h2>
 
       <div class="feedback-box">
@@ -615,6 +1023,32 @@
     </section>
   </main>
 
+  <!-- ОТДЕЛЬНЫЙ ЭКРАН ДЕЛА -->
+
+  <div class="record-view" id="record-view" aria-hidden="true">
+    <div class="record-topline">
+      КЛШ · АРХИВНОЕ ДЕЛО · ДОКУМЕНТАЛЬНЫЙ РАЗДЕЛ
+    </div>
+
+    <div class="record-inner">
+      <a class="record-back" href="#archive">← Вернуться в архив</a>
+      <div id="record-content"></div>
+    </div>
+  </div>
+
+  <!-- ГЛАЗ-НАБЛЮДАТЕЛЬ -->
+
+  <div class="watcher" id="watcher" aria-hidden="true">
+    <svg viewBox="0 0 100 60">
+      <g class="watcher-eye">
+        <path class="watcher-outline" d="M5 30 Q50 -5 95 30 Q50 65 5 30Z"/>
+        <circle class="watcher-iris" cx="50" cy="30" r="14"/>
+        <circle class="watcher-pupil" cx="50" cy="30" r="6"/>
+        <path class="watcher-lid" d="M5 30 Q50 -5 95 30 Q50 65 5 30Z"/>
+      </g>
+    </svg>
+  </div>
+
   <footer>
     <span><strong>КЛШ</strong> · Комитет по ликвидации школьного ученического совета</span>
     <span>Документ подлежит сохранению</span>
@@ -625,34 +1059,14 @@
     const BRANCH = "main";
     const SITE_PREFIX = "/klsh-site";
 
-    /*
-      Исправление адресов изображений:
-      /uploads/photo.png превращается в
-      /klsh-site/uploads/photo.png
-    */
-
     function assetPath(path) {
       if (!path) return "";
 
-      if (/^https?:\/\//i.test(path)) {
-        return path;
-      }
-
-      if (path.startsWith("/klsh-site/")) {
-        return path;
-      }
-
-      if (path.startsWith("/uploads/")) {
-        return SITE_PREFIX + path;
-      }
-
-      if (path.startsWith("uploads/")) {
-        return SITE_PREFIX + "/" + path;
-      }
-
-      if (path.startsWith("/")) {
-        return SITE_PREFIX + path;
-      }
+      if (/^https?:\/\//i.test(path)) return path;
+      if (path.startsWith("/klsh-site/")) return path;
+      if (path.startsWith("/uploads/")) return SITE_PREFIX + path;
+      if (path.startsWith("uploads/")) return SITE_PREFIX + "/" + path;
+      if (path.startsWith("/")) return SITE_PREFIX + path;
 
       return SITE_PREFIX + "/" + path.replace(/^\.?\//, "");
     }
@@ -672,20 +1086,10 @@
       }
     }
 
-    function setText(id, value) {
-      const element = document.getElementById(id);
-
-      if (element && value !== undefined && value !== null && value !== "") {
-        element.textContent = value;
-      }
-    }
-
     function makeElement(tag, className, text) {
       const element = document.createElement(tag);
 
-      if (className) {
-        element.className = className;
-      }
+      if (className) element.className = className;
 
       if (text !== undefined && text !== null) {
         element.textContent = text;
@@ -694,9 +1098,16 @@
       return element;
     }
 
+    function setText(id, value) {
+      const element = document.getElementById(id);
+
+      if (element && value !== undefined && value !== null && value !== "") {
+        element.textContent = value;
+      }
+    }
+
     async function loadSite() {
       const site = await loadJSON("content/site.json");
-
       if (!site) return;
 
       setText("eyebrow", site.eyebrow);
@@ -715,7 +1126,6 @@
         logo.hidden = false;
 
         logo.onerror = () => {
-          console.warn("Не удалось загрузить логотип:", logo.src);
           logo.hidden = true;
         };
       }
@@ -728,39 +1138,13 @@
           const card = makeElement("article", "principle");
 
           card.append(
-            makeElement(
-              "div",
-              "principle-number",
-              String(index + 1).padStart(2, "0")
-            ),
+            makeElement("div", "principle-number", String(index + 1).padStart(2, "0")),
             makeElement("h3", "", item.title || ""),
             makeElement("p", "", item.text || "")
           );
 
           principles.append(card);
         });
-      }
-
-      const archive = document.getElementById("archive-list");
-      archive.replaceChildren();
-
-      if (Array.isArray(site.archiveItems)) {
-        site.archiveItems.forEach(item => {
-          const row = makeElement("article", "archive-item");
-
-          row.append(
-            makeElement("span", "", item.label || "АРХИВ"),
-            makeElement("strong", "", item.title || "")
-          );
-
-          archive.append(row);
-        });
-      }
-
-      if (!site.archiveItems || site.archiveItems.length === 0) {
-        archive.append(
-          makeElement("p", "empty", "Документы пока не добавлены.")
-        );
       }
     }
 
@@ -774,14 +1158,10 @@
       const container = document.getElementById("positions-list");
       container.replaceChildren();
 
-      const items = data && Array.isArray(data.items)
-        ? data.items
-        : [];
+      const items = data && Array.isArray(data.items) ? data.items : [];
 
       if (!items.length) {
-        container.append(
-          makeElement("p", "empty", "Материалы пока не опубликованы.")
-        );
+        container.append(makeElement("p", "empty", "Материалы пока не опубликованы."));
         return;
       }
 
@@ -795,11 +1175,7 @@
         );
 
         row.append(
-          makeElement(
-            "div",
-            "position-number",
-            "§ " + String(index + 1).padStart(2, "0")
-          ),
+          makeElement("div", "position-number", "§ " + String(index + 1).padStart(2, "0")),
           content
         );
 
@@ -810,17 +1186,12 @@
     async function loadQuotes() {
       const data = await loadJSON("content/quotes.json");
       const container = document.getElementById("quotes-list");
-
       container.replaceChildren();
 
-      const items = data && Array.isArray(data.items)
-        ? data.items
-        : [];
+      const items = data && Array.isArray(data.items) ? data.items : [];
 
       if (!items.length) {
-        container.append(
-          makeElement("p", "empty", "Цитаты пока не добавлены.")
-        );
+        container.append(makeElement("p", "empty", "Цитаты пока не добавлены."));
         return;
       }
 
@@ -831,62 +1202,75 @@
       });
     }
 
+    async function getGitHubFolder(path) {
+      const response = await fetch(
+        "https://api.github.com/repos/" +
+        REPO +
+        "/contents/" +
+        path +
+        "?ref=" +
+        BRANCH
+      );
+
+      if (!response.ok) {
+        throw new Error("Не удалось получить папку " + path);
+      }
+
+      return await response.json();
+    }
+
+    async function readJsonFiles(files) {
+      const jsonFiles = files.filter(file =>
+        file.type === "file" && file.name.toLowerCase().endsWith(".json")
+      );
+
+      return await Promise.all(
+        jsonFiles.map(async file => {
+          try {
+            const response = await fetch(file.download_url);
+            if (!response.ok) return null;
+
+            const data = await response.json();
+
+            return {
+              ...data,
+              _filename: file.name,
+              _slug: file.name.replace(/\.json$/i, "")
+            };
+          } catch (error) {
+            console.warn("Ошибка чтения файла:", file.name, error);
+            return null;
+          }
+        })
+      );
+    }
+
     async function loadUpdates() {
       const container = document.getElementById("updates-list");
       container.replaceChildren();
 
       try {
-        const response = await fetch(
-          "https://api.github.com/repos/" +
-          REPO +
-          "/contents/content/updates?ref=" +
-          BRANCH
-        );
-
-        if (!response.ok) {
-          throw new Error("Не удалось загрузить обновления");
-        }
-
-        const files = await response.json();
-
-        const jsonFiles = files.filter(file =>
-          file.type === "file" && file.name.endsWith(".json")
-        );
-
-        const updates = await Promise.all(
-          jsonFiles.map(async file => {
-            const result = await fetch(file.download_url);
-
-            if (!result.ok) return null;
-
-            return await result.json();
-          })
-        );
+        const files = await getGitHubFolder("content/updates");
+        const updates = await readJsonFiles(files);
 
         const validUpdates = updates
           .filter(Boolean)
-          .sort((a, b) =>
-            new Date(b.date || 0) - new Date(a.date || 0)
-          );
+          .filter(item => item.archived !== true)
+          .sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
 
         if (!validUpdates.length) {
-          container.append(
-            makeElement("p", "empty", "Записей пока нет.")
-          );
+          container.append(makeElement("p", "empty", "Записей пока нет."));
           return;
         }
 
         validUpdates.forEach(item => {
           const card = makeElement("article", "update");
 
-          const date = item.date || "";
-          const category = item.category || "ОБНОВЛЕНИЕ";
-
           card.append(
             makeElement(
               "div",
               "update-meta",
-              date + " · " + category
+              (item.date || "") + " · " + (item.category || "ОБНОВЛЕНИЕ")
             ),
             makeElement("h3", "", item.title || "Без заголовка"),
             makeElement("p", "", item.text || "")
@@ -894,15 +1278,10 @@
 
           if (item.image) {
             const image = document.createElement("img");
-
             image.src = assetPath(item.image);
             image.alt = item.title || "Фотография к обновлению";
 
-            image.onerror = () => {
-              console.warn("Не удалось загрузить фотографию:", image.src);
-              image.remove();
-            };
-
+            image.onerror = () => image.remove();
             card.append(image);
           }
 
@@ -910,18 +1289,408 @@
         });
       } catch (error) {
         console.warn(error);
-
         container.append(
-          makeElement(
-            "p",
-            "empty",
-            "Не удалось загрузить журнал обновлений."
-          )
+          makeElement("p", "empty", "Не удалось загрузить журнал обновлений.")
         );
       }
     }
 
-    /* Форма обратной связи */
+    /* АРХИВ И РЕЕСТР ДОКУМЕНТОВ */
+
+    const categoryNames = {
+      exposures: "РАЗОБЛАЧЕНИЕ",
+      cases: "ДЕЛО КОМИТЕТА",
+      documents: "ПОСТАНОВЛЕНИЕ",
+      updates: "ИСТОРИЯ ОБНОВЛЕНИЙ"
+    };
+
+    let archiveRecords = [];
+    let activeArchiveCategory = "all";
+    let activeRegistryCategory = "all";
+
+    function getCategory(item) {
+      return item.archiveCategory || item.categoryKey || "documents";
+    }
+
+    function getRecordNumber(item, index) {
+      return item.number || "КЛШ-" + String(index + 1).padStart(3, "0");
+    }
+
+    function renderArchive() {
+      const container = document.getElementById("archive-list");
+      container.replaceChildren();
+
+      const records = archiveRecords.filter(item =>
+        activeArchiveCategory === "all" ||
+        getCategory(item) === activeArchiveCategory
+      );
+
+      if (!records.length) {
+        container.append(
+          makeElement("p", "archive-empty", "В этой категории пока нет зарегистрированных материалов.")
+        );
+        return;
+      }
+
+      records.forEach((item, index) => {
+        const card = makeElement("article", "archive-item");
+        const category = getCategory(item);
+
+        const meta = makeElement("div", "archive-meta");
+        meta.append(
+          makeElement("span", "", getRecordNumber(item, index)),
+          makeElement("span", "", item.date || "ДАТА НЕ УКАЗАНА")
+        );
+
+        card.append(
+          meta,
+          makeElement("h3", "", item.title || "Документ без названия"),
+          makeElement("p", "", item.preview || item.text || ""),
+          makeElement("span", "archive-stamp", item.status || "СОХРАНЕНО")
+        );
+
+        if (category === "cases" || category === "exposures") {
+          const openButton = makeElement("button", "archive-open", "Открыть дело");
+          openButton.type = "button";
+          openButton.addEventListener("click", () => openRecord(item));
+          card.append(openButton);
+        } else if (item.text) {
+          const details = document.createElement("details");
+          details.className = "archive-details";
+
+          details.append(
+            makeElement("summary", "", "Открыть документ"),
+            makeElement("p", "", item.text)
+          );
+
+          card.append(details);
+        }
+
+        container.append(card);
+      });
+    }
+
+    function renderRegistry() {
+      const container = document.getElementById("registry-list");
+      const search = document.getElementById("registry-search").value
+        .trim()
+        .toLowerCase();
+
+      container.replaceChildren();
+
+      const records = archiveRecords.filter(item => {
+        const category = getCategory(item);
+
+        const categoryMatch =
+          activeRegistryCategory === "all" ||
+          category === activeRegistryCategory;
+
+        const searchable = [
+          item.title,
+          item.number,
+          item.date,
+          item.preview,
+          item.text,
+          item.status,
+          categoryNames[category]
+        ].join(" ").toLowerCase();
+
+        return categoryMatch && searchable.includes(search);
+      });
+
+      if (!records.length) {
+        container.append(
+          makeElement("p", "registry-empty", "По вашему запросу ничего не найдено.")
+        );
+        return;
+      }
+
+      records.forEach((item, index) => {
+        const card = makeElement("article", "registry-item");
+        const category = getCategory(item);
+
+        const meta = makeElement("div", "registry-meta");
+        meta.append(
+          makeElement("span", "", getRecordNumber(item, index)),
+          makeElement("span", "", item.date || "БЕЗ ДАТЫ")
+        );
+
+        card.append(
+          meta,
+          makeElement("h3", "", item.title || "Документ без названия"),
+          makeElement("p", "", categoryNames[category] || "ДОКУМЕНТ"),
+          makeElement("p", "", item.preview || item.text || "Описание отсутствует.")
+        );
+
+        if (category === "cases" || category === "exposures") {
+          const button = makeElement("button", "registry-open", "Открыть дело");
+          button.type = "button";
+          button.addEventListener("click", () => openRecord(item));
+          card.append(button);
+        } else if (item.text) {
+          const details = document.createElement("details");
+          details.className = "archive-details";
+
+          details.append(
+            makeElement("summary", "", "Читать документ"),
+            makeElement("p", "", item.text)
+          );
+
+          card.append(details);
+        }
+
+        container.append(card);
+      });
+    }
+
+    async function loadArchive() {
+      const archiveContainer = document.getElementById("archive-list");
+      const registryContainer = document.getElementById("registry-list");
+
+      archiveContainer.replaceChildren(
+        makeElement("p", "archive-empty", "Загрузка архивного реестра...")
+      );
+
+      registryContainer.replaceChildren(
+        makeElement("p", "registry-empty", "Загрузка реестра...")
+      );
+
+      try {
+        let separateDocuments = [];
+        let archivedUpdates = [];
+
+        try {
+          const archiveFiles = await getGitHubFolder("content/archive");
+          separateDocuments = (await readJsonFiles(archiveFiles)).filter(Boolean);
+        } catch (error) {
+          console.info("Папка content/archive пока не создана.");
+        }
+
+        try {
+          const updateFiles = await getGitHubFolder("content/updates");
+          const updateEntries = (await readJsonFiles(updateFiles)).filter(Boolean);
+
+          archivedUpdates = updateEntries
+            .filter(item => item.archived === true)
+            .map(item => ({
+              ...item,
+              archiveCategory: "updates",
+              status: item.status || "ПЕРЕНЕСЕНО В АРХИВ"
+            }));
+        } catch (error) {
+          console.warn("Не удалось загрузить архивные обновления.", error);
+        }
+
+        archiveRecords = [
+          ...separateDocuments,
+          ...archivedUpdates
+        ].sort((a, b) =>
+          new Date(b.date || 0) - new Date(a.date || 0)
+        );
+
+        renderArchive();
+        renderRegistry();
+
+      } catch (error) {
+        console.warn(error);
+
+        archiveContainer.replaceChildren(
+          makeElement("p", "archive-empty", "Не удалось загрузить архив.")
+        );
+
+        registryContainer.replaceChildren(
+          makeElement("p", "registry-empty", "Не удалось загрузить реестр.")
+        );
+      }
+    }
+
+    /* ФИЛЬТРЫ */
+
+    document
+      .getElementById("archive-filters")
+      .addEventListener("click", event => {
+        const button = event.target.closest("[data-category]");
+        if (!button) return;
+
+        activeArchiveCategory = button.dataset.category;
+
+        document.querySelectorAll(".archive-filter").forEach(item => {
+          item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+        renderArchive();
+      });
+
+    document
+      .getElementById("registry-filters")
+      .addEventListener("click", event => {
+        const button = event.target.closest("[data-category]");
+        if (!button) return;
+
+        activeRegistryCategory = button.dataset.category;
+
+        document.querySelectorAll(".registry-filter").forEach(item => {
+          item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+        renderRegistry();
+      });
+
+    document
+      .getElementById("registry-search")
+      .addEventListener("input", renderRegistry);
+
+    /* СТРАНИЦЫ ОТДЕЛЬНЫХ ДЕЛ */
+
+    function addRecordTextBlock(container, title, text) {
+      if (!text) return;
+
+      const block = makeElement("section", "record-block");
+
+      block.append(
+        makeElement("h3", "", title),
+        makeElement("p", "", text)
+      );
+
+      container.append(block);
+    }
+
+    function openRecord(item) {
+      const container = document.getElementById("record-content");
+      container.replaceChildren();
+
+      const category = getCategory(item);
+      const number = item.number || "БЕЗ НОМЕРА";
+
+      container.append(
+        makeElement("div", "record-number", number + " / " + (categoryNames[category] || "ДЕЛО")),
+        makeElement("h1", "record-title", item.title || "Без названия")
+      );
+
+      const facts = makeElement("div", "record-facts");
+      facts.append(
+        makeElement("span", "", "ДАТА: "),
+        makeElement("strong", "", item.date || "НЕ УКАЗАНА"),
+        makeElement("span", "", "СТАТУС: "),
+        makeElement("strong", "", item.status || "В АРХИВЕ")
+      );
+
+      container.append(facts);
+
+      addRecordTextBlock(
+        container,
+        "Краткое описание",
+        item.preview || item.summary || ""
+      );
+
+      addRecordTextBlock(
+        container,
+        "Обстоятельства дела",
+        item.text || item.description || ""
+      );
+
+      if (Array.isArray(item.materials) && item.materials.length) {
+        const block = makeElement("section", "record-block");
+        block.append(makeElement("h3", "", "Материалы дела"));
+
+        const list = makeElement("div", "record-materials");
+
+        item.materials.forEach(material => {
+          const text = typeof material === "string"
+            ? material
+            : material.title || material.text || "";
+
+          if (text) {
+            list.append(makeElement("div", "record-material", text));
+          }
+        });
+
+        block.append(list);
+        container.append(block);
+      }
+
+      if (Array.isArray(item.timeline) && item.timeline.length) {
+        const block = makeElement("section", "record-block");
+        block.append(makeElement("h3", "", "Хронология"));
+
+        const list = makeElement("div", "record-timeline");
+
+        item.timeline.forEach(entry => {
+          const row = makeElement("div", "record-timeline-item");
+
+          row.append(
+            makeElement("div", "record-timeline-date", entry.date || ""),
+            makeElement("div", "record-timeline-text", entry.text || "")
+          );
+
+          list.append(row);
+        });
+
+        block.append(list);
+        container.append(block);
+      }
+
+      if (item.result) {
+        const block = makeElement("section", "record-block");
+        block.append(
+          makeElement("h3", "", "Итог"),
+          makeElement("div", "record-result", item.result)
+        );
+        container.append(block);
+      }
+
+      const view = document.getElementById("record-view");
+      view.classList.add("visible");
+      view.setAttribute("aria-hidden", "false");
+      document.body.classList.add("record-open");
+      view.scrollTop = 0;
+
+      const slug = item._slug || item.slug || "";
+      if (slug) {
+        history.replaceState(null, "", "#record/" + encodeURIComponent(slug));
+      }
+    }
+
+    function closeRecord() {
+      const view = document.getElementById("record-view");
+
+      view.classList.remove("visible");
+      view.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("record-open");
+    }
+
+    function handleRecordRoute() {
+      const hash = decodeURIComponent(location.hash || "");
+
+      if (!hash.startsWith("#record/")) {
+        closeRecord();
+        return;
+      }
+
+      const slug = hash.slice("#record/".length);
+
+      const item = archiveRecords.find(record =>
+        record._slug === slug || record.slug === slug
+      );
+
+      if (item) {
+        openRecord(item);
+      } else {
+        closeRecord();
+      }
+    }
+
+    window.addEventListener("hashchange", handleRecordRoute);
+
+    document
+      .querySelector(".record-back")
+      .addEventListener("click", () => {
+        closeRecord();
+      });
+
+    /* ОБРАТНАЯ СВЯЗЬ */
 
     document
       .getElementById("feedback-form")
@@ -945,10 +1714,67 @@
           "&body=" + body;
       });
 
-    loadSite();
-    loadPositions();
-    loadQuotes();
-    loadUpdates();
+    /* СЛУЧАЙНО ПОЯВЛЯЮЩИЙСЯ ГЛАЗ */
+
+    const watcher = document.getElementById("watcher");
+
+    function randomBetween(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    function showWatcher() {
+      if (document.hidden || document.body.classList.contains("record-open")) {
+        scheduleWatcher(5000);
+        return;
+      }
+
+      const margin = 25;
+      const width = watcher.offsetWidth || 88;
+      const height = watcher.offsetHeight || 52;
+
+      const maxX = Math.max(margin, window.innerWidth - width - margin);
+      const maxY = Math.max(margin, window.innerHeight - height - margin);
+
+      watcher.style.left = randomBetween(margin, maxX) + "px";
+      watcher.style.top = randomBetween(margin, maxY) + "px";
+
+      watcher.classList.add("visible");
+
+      const visibleTime = randomBetween(6500, 9500);
+
+      setTimeout(() => {
+        watcher.classList.remove("visible");
+        scheduleWatcher(randomBetween(4500, 11000));
+      }, visibleTime);
+    }
+
+    function scheduleWatcher(delay) {
+      setTimeout(showWatcher, delay);
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        watcher.classList.remove("visible");
+      }
+    });
+
+    scheduleWatcher(randomBetween(2500, 7000));
+
+    /* ЗАПУСК */
+
+    async function init() {
+      await Promise.all([
+        loadSite(),
+        loadPositions(),
+        loadQuotes(),
+        loadUpdates(),
+        loadArchive()
+      ]);
+
+      handleRecordRoute();
+    }
+
+    init();
   </script>
 </body>
 </html>
