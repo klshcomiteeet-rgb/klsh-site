@@ -4,10 +4,81 @@ media:
   output: /uploads
 
 content:
+  - name: site
+    label: Главная страница
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - name: eyebrow
+        label: Надпись над заголовком
+        type: string
+
+      - name: headline
+        label: Главный заголовок
+        type: string
+
+      - name: intro
+        label: Вступительный текст
+        type: text
+
+      - name: logo
+        label: Логотип
+        type: image
+
+      - name: aboutTitle
+        label: Заголовок раздела о комитете
+        type: string
+
+      - name: aboutText
+        label: Текст о комитете
+        type: text
+
+      - name: principlesTitle
+        label: Заголовок принципов
+        type: string
+
+      - name: principles
+        label: Принципы
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Название
+            type: string
+          - name: text
+            label: Описание
+            type: text
+
+      - name: positionsTitle
+        label: Заголовок положений
+        type: string
+
+      - name: archiveTitle
+        label: Заголовок архива
+        type: string
+
+      - name: archiveIntro
+        label: Описание архива
+        type: text
+
+      - name: archiveItems
+        label: Разделы архива
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Номер раздела
+            type: string
+          - name: title
+            label: Название раздела
+            type: string
+
   - name: provisions
     label: Свод положений
     type: file
     path: content/provisions.json
+    format: json
     fields:
       - name: items
         label: Положения
@@ -25,6 +96,7 @@ content:
     label: Цитаты КЛШ
     type: file
     path: content/quotes.json
+    format: json
     fields:
       - name: items
         label: Цитаты
@@ -33,47 +105,42 @@ content:
         fields:
           - name: text
             label: Текст цитаты
-            type: string
+            type: text
+
   - name: updates
     label: Журнал обновлений
     type: collection
     path: content/updates
     filename: "{primary}.json"
     view:
-      fields: [date, title, category]
+      fields:
+        - date
+        - title
+        - category
       default:
         sort: date
         order: desc
     fields:
-      - name: date
-        label: Дата
-        type: date
       - name: title
         label: Заголовок
         type: string
+
+      - name: date
+        label: Дата
+        type: date
+
       - name: category
         label: Категория
         type: string
+
       - name: text
         label: Текст обновления
         type: text
+
       - name: image
         label: Фотография
         type: image
-  - name: feedback
-    label: Обратная связь
-    type: file
-    path: content/feedback.json
-    fields:
-      - name: title
-        label: Заголовок формы
-        type: string
-      - name: description
-        label: Описание формы
-        type: text
-      - name: buttonText
-        label: Текст кнопки
-        type: string
-      - name: email
-        label: Почта для обращений
-        type: string
+
+settings:
+  content:
+    merge: true
