@@ -1,0 +1,35 @@
+media:
+  input: uploads
+  output: /uploads
+
+content:
+  - name: provisions
+    label: Свод положений
+    type: file
+    path: content/provisions.json
+    format: json
+    fields:
+      - name: items
+        label: Положения
+        type: list
+        fields:
+          - name: title
+            label: Название
+            type: string
+          - name: text
+            label: Текст
+            type: text
+
+  - name: quotes
+    label: Цитаты КЛШ
+    type: file
+    path: content/quotes.json
+    format: json
+    fields:
+      - name: items
+        label: Цитаты
+        type: list
+        fields:
+          - name: text
+            label: Текст цитаты
+            type: string
