@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>КЛШ — Комитет по ликвидации школьного ученического совета</title>
   <meta name="description" content="Официальный архив Комитета по ликвидации школьного ученического совета.">
+
   <style>
     :root {
       --bg: #111010;
@@ -39,7 +40,7 @@
       text-decoration: none;
     }
 
-    button {
+    button, textarea {
       font: inherit;
     }
 
@@ -159,33 +160,20 @@
       transform: rotate(-2deg);
     }
 
+    /* только знак глаза, без подписей */
+
     .motto {
       background: #171313;
-      padding: 45px 8%;
+      padding: 28px 8%;
       text-align: center;
       border-bottom: 1px solid var(--line);
     }
 
-    .motto p {
-      font: bold clamp(18px, 3vw, 28px) Arial, sans-serif;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    .motto small {
-      display: block;
-      color: var(--muted);
-      font: 9px Arial, sans-serif;
-      letter-spacing: 3px;
-      margin-top: 13px;
-    }
-
-    /* небольшой знак глаза под девизом */
     .eye-mark {
       width: 74px;
       height: 42px;
       display: block;
-      margin: 22px auto 0;
+      margin: 0 auto;
       opacity: .68;
     }
 
@@ -351,35 +339,111 @@
     }
 
     .update img {
+      display: block;
       width: 100%;
       max-height: 400px;
-      object-fit: cover;
+      object-fit: contain;
       margin-top: 18px;
       border: 1px solid var(--line);
+      background: #0c0b0b;
     }
+
+    /* архив */
 
     .archive-list {
       display: grid;
-      gap: 10px;
-      margin-top: 25px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-top: 30px;
     }
 
     .archive-item {
+      min-height: 125px;
+      padding: 23px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-top: 2px solid var(--red);
       display: flex;
-      align-items: baseline;
-      gap: 20px;
-      padding: 15px 0;
-      border-bottom: 1px solid var(--line);
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 15px;
+      transition: border-color .2s, transform .2s;
+    }
+
+    .archive-item:hover {
+      border-color: var(--red);
+      transform: translateY(-3px);
     }
 
     .archive-item span {
       color: var(--red);
-      font: 11px Arial, sans-serif;
-      letter-spacing: 1px;
+      font: 10px Arial, sans-serif;
+      letter-spacing: 2px;
     }
 
     .archive-item strong {
-      font: bold 15px Arial, sans-serif;
+      font: bold 16px Arial, sans-serif;
+      text-transform: uppercase;
+    }
+
+    /* обратная связь */
+
+    .feedback-box {
+      max-width: 720px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 28px;
+      margin-top: 25px;
+    }
+
+    .feedback-description {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+
+    .feedback-box textarea {
+      width: 100%;
+      min-height: 150px;
+      resize: vertical;
+      padding: 15px;
+      background: #100e0e;
+      color: var(--cream);
+      border: 1px solid var(--line);
+      outline: none;
+      font-size: 14px;
+    }
+
+    .feedback-box textarea:focus {
+      border-color: var(--red);
+    }
+
+    .feedback-box textarea::placeholder {
+      color: #716761;
+    }
+
+    .feedback-button {
+      display: inline-block;
+      margin-top: 17px;
+      padding: 12px 20px;
+      background: var(--red);
+      color: var(--cream);
+      border: none;
+      cursor: pointer;
+      font: 11px Arial, sans-serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: background .2s;
+    }
+
+    .feedback-button:hover {
+      background: var(--red-dark);
+    }
+
+    .feedback-note {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 15px;
     }
 
     .empty {
@@ -426,6 +490,10 @@
       section.content-section {
         padding: 60px 7%;
       }
+
+      .feedback-box {
+        padding: 18px;
+      }
     }
   </style>
 </head>
@@ -445,25 +513,30 @@
       <a href="#about">О комитете</a>
       <a href="#principles">Принципы</a>
       <a href="#positions">Положения</a>
+      <a href="#quotes">Цитаты</a>
       <a href="#updates">Обновления</a>
       <a href="#archive">Архив</a>
+      <a href="#feedback">Обратная связь</a>
     </nav>
   </header>
 
   <main>
     <section class="hero" id="home">
-      <div class="eyebrow" id="eyebrow">Комитет по ликвидации школьного ученического совета</div>
+      <div class="eyebrow" id="eyebrow">
+        Комитет по ликвидации школьного ученического совета
+      </div>
+
       <h1 id="headline">Не сотвори себе председателя.</h1>
+
       <p class="hero-intro" id="intro">
         Альтернативы существуют. Даже если вам говорят обратное.
       </p>
+
       <div class="hero-stamp">АРХИВ КОМИТЕТА · № 001</div>
     </section>
 
+    <!-- оставлен только глаз -->
     <div class="motto">
-      <p>Око видит. Комитет помнит.</p>
-      <small>НИЧТО НЕ ОСТАЁТСЯ НЕЗАМЕЧЕННЫМ</small>
-
       <div class="eye-mark" aria-label="Стилизованный глаз">
         <svg viewBox="0 0 100 55" role="img" aria-hidden="true">
           <path class="rays" d="M50 2V9 M25 8L30 15 M75 8L70 15 M10 25L19 28 M90 25L81 28"/>
@@ -509,9 +582,36 @@
 
     <section class="content-section" id="archive">
       <div class="section-label">06 / Хранилище</div>
-      <h2 id="archive-title">Архив</h2>
+      <h2 id="archive-title">Архив документов</h2>
       <p class="section-text" id="archive-intro"></p>
       <div class="archive-list" id="archive-list"></div>
+    </section>
+
+    <section class="content-section" id="feedback">
+      <div class="section-label">07 / Связь с комитетом</div>
+      <h2>Обратная связь</h2>
+
+      <div class="feedback-box">
+        <p class="feedback-description">
+          Предложения, замечания и обращения можно направить комитету через эту форму.
+        </p>
+
+        <form id="feedback-form">
+          <textarea
+            id="feedback-message"
+            placeholder="Введите текст обращения..."
+            required
+          ></textarea>
+
+          <button class="feedback-button" type="submit">
+            Отправить обращение
+          </button>
+        </form>
+
+        <p class="feedback-note">
+          При отправке откроется почтовое приложение. Адрес отправителя может быть виден получателю.
+        </p>
+      </div>
     </section>
   </main>
 
@@ -523,11 +623,48 @@
   <script>
     const REPO = "klshcomiteeet-rgb/klsh-site";
     const BRANCH = "main";
+    const SITE_PREFIX = "/klsh-site";
+
+    /*
+      Исправление адресов изображений:
+      /uploads/photo.png превращается в
+      /klsh-site/uploads/photo.png
+    */
+
+    function assetPath(path) {
+      if (!path) return "";
+
+      if (/^https?:\/\//i.test(path)) {
+        return path;
+      }
+
+      if (path.startsWith("/klsh-site/")) {
+        return path;
+      }
+
+      if (path.startsWith("/uploads/")) {
+        return SITE_PREFIX + path;
+      }
+
+      if (path.startsWith("uploads/")) {
+        return SITE_PREFIX + "/" + path;
+      }
+
+      if (path.startsWith("/")) {
+        return SITE_PREFIX + path;
+      }
+
+      return SITE_PREFIX + "/" + path.replace(/^\.?\//, "");
+    }
 
     async function loadJSON(path) {
       try {
         const response = await fetch("./" + path + "?v=" + Date.now());
-        if (!response.ok) throw new Error("Не удалось загрузить " + path);
+
+        if (!response.ok) {
+          throw new Error("Не удалось загрузить " + path);
+        }
+
         return await response.json();
       } catch (error) {
         console.warn(error);
@@ -537,18 +674,29 @@
 
     function setText(id, value) {
       const element = document.getElementById(id);
-      if (element && value) element.textContent = value;
+
+      if (element && value !== undefined && value !== null && value !== "") {
+        element.textContent = value;
+      }
     }
 
     function makeElement(tag, className, text) {
       const element = document.createElement(tag);
-      if (className) element.className = className;
-      if (text !== undefined && text !== null) element.textContent = text;
+
+      if (className) {
+        element.className = className;
+      }
+
+      if (text !== undefined && text !== null) {
+        element.textContent = text;
+      }
+
       return element;
     }
 
     async function loadSite() {
       const site = await loadJSON("content/site.json");
+
       if (!site) return;
 
       setText("eyebrow", site.eyebrow);
@@ -563,8 +711,13 @@
 
       if (site.logo) {
         const logo = document.getElementById("site-logo");
-        logo.src = site.logo;
+        logo.src = assetPath(site.logo);
         logo.hidden = false;
+
+        logo.onerror = () => {
+          console.warn("Не удалось загрузить логотип:", logo.src);
+          logo.hidden = true;
+        };
       }
 
       const principles = document.getElementById("principles-list");
@@ -573,11 +726,17 @@
       if (Array.isArray(site.principles)) {
         site.principles.forEach((item, index) => {
           const card = makeElement("article", "principle");
+
           card.append(
-            makeElement("div", "principle-number", String(index + 1).padStart(2, "0")),
+            makeElement(
+              "div",
+              "principle-number",
+              String(index + 1).padStart(2, "0")
+            ),
             makeElement("h3", "", item.title || ""),
             makeElement("p", "", item.text || "")
           );
+
           principles.append(card);
         });
       }
@@ -587,43 +746,63 @@
 
       if (Array.isArray(site.archiveItems)) {
         site.archiveItems.forEach(item => {
-          const row = makeElement("div", "archive-item");
+          const row = makeElement("article", "archive-item");
+
           row.append(
             makeElement("span", "", item.label || "АРХИВ"),
             makeElement("strong", "", item.title || "")
           );
+
           archive.append(row);
         });
+      }
+
+      if (!site.archiveItems || site.archiveItems.length === 0) {
+        archive.append(
+          makeElement("p", "empty", "Документы пока не добавлены.")
+        );
       }
     }
 
     async function loadPositions() {
-      let data = await loadJSON("content/positions.json");
-      if (!data) data = await loadJSON("content/provisions.json");
+      let data = await loadJSON("content/provisions.json");
+
+      if (!data) {
+        data = await loadJSON("content/positions.json");
+      }
 
       const container = document.getElementById("positions-list");
       container.replaceChildren();
 
-      const items = data && Array.isArray(data.items) ? data.items : [];
+      const items = data && Array.isArray(data.items)
+        ? data.items
+        : [];
 
       if (!items.length) {
-        container.append(makeElement("p", "empty", "Материалы пока не опубликованы."));
+        container.append(
+          makeElement("p", "empty", "Материалы пока не опубликованы.")
+        );
         return;
       }
 
       items.forEach((item, index) => {
         const row = makeElement("article", "position");
-        row.append(
-          makeElement("div", "position-number", "§ " + String(index + 1).padStart(2, "0")),
-          (() => {
-            const content = document.createElement("div");
-            content.append(
-              makeElement("h3", "", item.title || ""),
-              makeElement("p", "", item.text || "")
-            );
-            return content;
-          })()
+        const content = document.createElement("div");
+
+        content.append(
+          makeElement("h3", "", item.title || ""),
+          makeElement("p", "", item.text || "")
         );
+
+        row.append(
+          makeElement(
+            "div",
+            "position-number",
+            "§ " + String(index + 1).padStart(2, "0")
+          ),
+          content
+        );
+
         container.append(row);
       });
     }
@@ -631,17 +810,24 @@
     async function loadQuotes() {
       const data = await loadJSON("content/quotes.json");
       const container = document.getElementById("quotes-list");
+
       container.replaceChildren();
 
-      const items = data && Array.isArray(data.items) ? data.items : [];
+      const items = data && Array.isArray(data.items)
+        ? data.items
+        : [];
 
       if (!items.length) {
-        container.append(makeElement("p", "empty", "Цитаты пока не добавлены."));
+        container.append(
+          makeElement("p", "empty", "Цитаты пока не добавлены.")
+        );
         return;
       }
 
       items.forEach(item => {
-        container.append(makeElement("blockquote", "quote", "«" + (item.text || "") + "»"));
+        container.append(
+          makeElement("blockquote", "quote", "«" + (item.text || "") + "»")
+        );
       });
     }
 
@@ -651,13 +837,18 @@
 
       try {
         const response = await fetch(
-          "https://api.github.com/repos/" + REPO +
-          "/contents/content/updates?ref=" + BRANCH
+          "https://api.github.com/repos/" +
+          REPO +
+          "/contents/content/updates?ref=" +
+          BRANCH
         );
 
-        if (!response.ok) throw new Error("Не удалось загрузить обновления");
+        if (!response.ok) {
+          throw new Error("Не удалось загрузить обновления");
+        }
 
         const files = await response.json();
+
         const jsonFiles = files.filter(file =>
           file.type === "file" && file.name.endsWith(".json")
         );
@@ -665,35 +856,53 @@
         const updates = await Promise.all(
           jsonFiles.map(async file => {
             const result = await fetch(file.download_url);
+
             if (!result.ok) return null;
+
             return await result.json();
           })
         );
 
         const validUpdates = updates
           .filter(Boolean)
-          .sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+          .sort((a, b) =>
+            new Date(b.date || 0) - new Date(a.date || 0)
+          );
 
         if (!validUpdates.length) {
-          container.append(makeElement("p", "empty", "Записей пока нет."));
+          container.append(
+            makeElement("p", "empty", "Записей пока нет.")
+          );
           return;
         }
 
         validUpdates.forEach(item => {
           const card = makeElement("article", "update");
+
           const date = item.date || "";
           const category = item.category || "ОБНОВЛЕНИЕ";
 
           card.append(
-            makeElement("div", "update-meta", date + " · " + category),
+            makeElement(
+              "div",
+              "update-meta",
+              date + " · " + category
+            ),
             makeElement("h3", "", item.title || "Без заголовка"),
             makeElement("p", "", item.text || "")
           );
 
           if (item.image) {
             const image = document.createElement("img");
-            image.src = item.image;
+
+            image.src = assetPath(item.image);
             image.alt = item.title || "Фотография к обновлению";
+
+            image.onerror = () => {
+              console.warn("Не удалось загрузить фотографию:", image.src);
+              image.remove();
+            };
+
             card.append(image);
           }
 
@@ -701,9 +910,40 @@
         });
       } catch (error) {
         console.warn(error);
-        container.append(makeElement("p", "empty", "Не удалось загрузить журнал обновлений."));
+
+        container.append(
+          makeElement(
+            "p",
+            "empty",
+            "Не удалось загрузить журнал обновлений."
+          )
+        );
       }
     }
+
+    /* Форма обратной связи */
+
+    document
+      .getElementById("feedback-form")
+      .addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const message = document
+          .getElementById("feedback-message")
+          .value
+          .trim();
+
+        if (!message) return;
+
+        const email = "klsh.committee@proton.me";
+        const subject = encodeURIComponent("Обращение в КЛШ");
+        const body = encodeURIComponent(message);
+
+        window.location.href =
+          "mailto:" + email +
+          "?subject=" + subject +
+          "&body=" + body;
+      });
 
     loadSite();
     loadPositions();
