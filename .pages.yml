@@ -60,3 +60,20 @@ content:
       - name: image
         label: Фотография
         type: image
+  - name: feedback
+    label: Обратная связь
+    type: file
+    path: content/feedback.json
+    fields:
+      - name: title
+        label: Заголовок формы
+        type: string
+      - name: description
+        label: Описание формы
+        type: text
+      - name: buttonText
+        label: Текст кнопки
+        type: string
+      - name: email
+        label: Почта для обращений
+        type: string
