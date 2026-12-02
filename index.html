@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -803,6 +802,23 @@
       color: var(--red);
     }
 
+    footer a {
+      transition: color .2s;
+    }
+
+    footer a:hover {
+      color: var(--cream);
+    }
+
+    .telegram-link {
+      color: var(--red);
+      white-space: nowrap;
+    }
+
+    .telegram-link:hover {
+      color: var(--cream);
+    }
+
     @media (max-width: 700px) {
       header {
         align-items: flex-start;
@@ -882,6 +898,12 @@
       <a href="#archive">Архив дел</a>
       <a href="#registry">Реестр</a>
       <a href="#feedback">Связь</a>
+      <a
+        class="telegram-link"
+        href="https://t.me/KLSH_com"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Telegram ↗</a>
     </nav>
   </header>
 
@@ -1052,6 +1074,14 @@
   <footer>
     <span><strong>КЛШ</strong> · Комитет по ликвидации школьного ученического совета</span>
     <span>Документ подлежит сохранению</span>
+    <span>
+      <a
+        class="telegram-link"
+        href="https://t.me/KLSH_com"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Официальный информационный канал ↗</a>
+    </span>
   </footer>
 
   <script>
