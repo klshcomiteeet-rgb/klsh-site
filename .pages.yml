@@ -34,3 +34,29 @@ content:
           - name: text
             label: Текст цитаты
             type: string
+  - name: updates
+    label: Журнал обновлений
+    type: collection
+    path: content/updates
+    filename: "{primary}.json"
+    view:
+      fields: [date, title, category]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: date
+        label: Дата
+        type: date
+      - name: title
+        label: Заголовок
+        type: string
+      - name: category
+        label: Категория
+        type: string
+      - name: text
+        label: Текст обновления
+        type: text
+      - name: image
+        label: Фотография
+        type: image
