@@ -1,3 +1,4 @@
+
 media:
   input: uploads
   output: /uploads
@@ -7,11 +8,11 @@ content:
     label: Свод положений
     type: file
     path: content/provisions.json
-    format: json
     fields:
       - name: items
         label: Положения
-        type: list
+        type: object
+        list: true
         fields:
           - name: title
             label: Название
@@ -24,11 +25,11 @@ content:
     label: Цитаты КЛШ
     type: file
     path: content/quotes.json
-    format: json
     fields:
       - name: items
         label: Цитаты
-        type: list
+        type: object
+        list: true
         fields:
           - name: text
             label: Текст цитаты
