@@ -7,21 +7,15 @@
 <title>КЛШ — Панель управления</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root {
-  --bg:#111010;
-  --panel:#191616;
-  --panel2:#211c1c;
-  --red:#982b32;
-  --red2:#681d24;
-  --text:#eee6e2;
-  --muted:#a99b97;
-  --line:#392d2d;
-  --green:#66866a;
+:root{
+  --bg:#111010;--panel:#191616;--panel2:#211c1c;
+  --red:#982b32;--red2:#681d24;--text:#eee6e2;
+  --muted:#a99b97;--line:#392d2d;--green:#66866a;
 }
 *{box-sizing:border-box}
 body{
   margin:0;background:var(--bg);color:var(--text);
-  font-family:Arial,sans-serif;min-height:100vh;
+  font-family:Arial,sans-serif;min-height:100vh
 }
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
@@ -29,10 +23,13 @@ button{cursor:pointer}
 header{
   padding:22px 5%;border-bottom:1px solid var(--line);
   display:flex;justify-content:space-between;align-items:center;
-  gap:15px;flex-wrap:wrap;
+  gap:15px;flex-wrap:wrap
 }
 .brand{font-size:19px;font-weight:bold;letter-spacing:2px}
-.brand small{display:block;color:var(--muted);font-size:10px;margin-top:5px;letter-spacing:3px}
+.brand small{
+  display:block;color:var(--muted);font-size:10px;
+  margin-top:5px;letter-spacing:3px
+}
 main{width:min(1200px,92%);margin:35px auto}
 h1{font-size:27px;margin:0 0 8px}
 h2{font-size:19px;margin:0 0 18px}
@@ -40,38 +37,39 @@ p{color:var(--muted);line-height:1.55}
 .muted{color:var(--muted);font-size:13px}
 .panel{
   background:var(--panel);border:1px solid var(--line);
-  border-radius:9px;padding:22px;margin-bottom:20px;
+  border-radius:9px;padding:22px;margin-bottom:20px
 }
 .login{max-width:430px;margin:80px auto}
-label{display:block;font-size:13px;color:var(--muted);margin:15px 0 7px}
+label{
+  display:block;font-size:13px;color:var(--muted);
+  margin:15px 0 7px
+}
 input,textarea,select{
   width:100%;background:#100e0e;color:var(--text);
   border:1px solid var(--line);border-radius:5px;
-  padding:12px;outline:none;
+  padding:12px;outline:none
 }
 input:focus,textarea:focus,select:focus{border-color:var(--red)}
 textarea{min-height:130px;resize:vertical;line-height:1.5}
 button{
   background:var(--red);color:white;border:0;
-  border-radius:5px;padding:11px 16px;
+  border-radius:5px;padding:11px 16px
 }
 button:hover{background:#b23840}
 button.secondary{background:var(--panel2);border:1px solid var(--line)}
 button.danger{background:#672329}
 button:disabled{opacity:.5;cursor:not-allowed}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
-nav{
-  display:flex;gap:7px;flex-wrap:wrap;margin:25px 0;
-}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin:25px 0}
 nav button{background:var(--panel2);border:1px solid var(--line)}
 nav button.active{background:var(--red);border-color:var(--red)}
 .grid{
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:12px;margin:22px 0;
+  gap:12px;margin:22px 0
 }
 .stat{
   background:var(--panel);border:1px solid var(--line);
-  padding:18px;border-radius:8px;
+  padding:18px;border-radius:8px
 }
 .stat strong{font-size:27px;display:block;margin-bottom:7px}
 .stat span{font-size:12px;color:var(--muted)}
@@ -81,23 +79,28 @@ th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}
 th{color:var(--muted);font-weight:normal}
 td button{padding:7px 10px;font-size:12px;margin:2px}
 .hidden{display:none!important}
-.notice{padding:12px;border-radius:5px;background:var(--panel2);color:var(--muted);margin:12px 0}
+.notice{
+  padding:12px;border-radius:5px;background:var(--panel2);
+  color:var(--muted);margin:12px 0
+}
 .error{color:#e58b8b}
 .success{color:#9bc49e}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}
 .form-grid .wide{grid-column:1/-1}
-.item{
-  padding:15px 0;border-bottom:1px solid var(--line);
-}
+.item{padding:15px 0;border-bottom:1px solid var(--line)}
 .item:last-child{border-bottom:0}
 .item-title{font-weight:bold;margin-bottom:6px}
 .pill{
   display:inline-block;padding:4px 8px;border-radius:20px;
   background:var(--panel2);color:#d8b5b5;font-size:11px;
+  margin-right:4px
 }
+.check-label{display:flex;align-items:center;gap:9px}
+.check-label input{width:auto}
+.category-hint{font-size:12px;color:var(--muted);margin-top:7px}
 footer{
   border-top:1px solid var(--line);padding:25px 5%;
-  color:var(--muted);font-size:12px;text-align:center;
+  color:var(--muted);font-size:12px;text-align:center
 }
 @media(max-width:700px){
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -110,6 +113,7 @@ footer{
 </style>
 </head>
 <body>
+
 <div class="topline"></div>
 
 <header>
@@ -121,190 +125,204 @@ footer{
 </header>
 
 <main>
-  <!-- ВХОД -->
-  <section id="loginScreen" class="panel login">
-    <h1>Вход в систему</h1>
-    <p>Панель управления КЛШ. Доступ только для администратора.</p>
-    <form id="loginForm">
-      <label for="email">Электронная почта</label>
-      <input id="email" type="email" autocomplete="username" required>
-      <label for="password">Пароль</label>
-      <input id="password" type="password" autocomplete="current-password" required>
+
+<section id="loginScreen" class="panel login">
+  <h1>Вход в систему</h1>
+  <p>Панель управления КЛШ. Доступ только для администратора.</p>
+  <form id="loginForm">
+    <label for="email">Электронная почта</label>
+    <input id="email" type="email" autocomplete="username" required>
+
+    <label for="password">Пароль</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+
+    <div class="actions">
+      <button type="submit" id="loginButton">Войти</button>
+    </div>
+    <div id="loginMessage" class="notice hidden"></div>
+  </form>
+</section>
+
+<section id="adminScreen" class="hidden">
+  <h1>Панель управления</h1>
+  <p id="adminGreeting">Управление материалами и настройками КЛШ.</p>
+
+  <nav>
+    <button class="active" data-page="dashboard">Главная</button>
+    <button data-page="publications">Публикации</button>
+    <button data-page="interviews">Интервью</button>
+    <button data-page="polls">Опросы</button>
+    <button data-page="statistics">Посещения</button>
+    <button data-page="activity">Журнал действий</button>
+  </nav>
+
+  <section id="page-dashboard" class="admin-page">
+    <div class="grid">
+      <div class="stat"><strong id="statViews">—</strong><span>Посещений</span></div>
+      <div class="stat"><strong id="statContent">—</strong><span>Публикаций</span></div>
+      <div class="stat"><strong id="statInterviews">—</strong><span>Интервью</span></div>
+      <div class="stat"><strong id="statPolls">—</strong><span>Опросов</span></div>
+    </div>
+    <div class="panel">
+      <h2>Последние действия</h2>
+      <div id="recentActivity" class="muted">Загрузка...</div>
+    </div>
+  </section>
+
+  <section id="page-publications" class="admin-page hidden">
+    <div class="panel">
+      <h2>Публикации</h2>
+      <p>Создание и управление материалами.</p>
       <div class="actions">
-        <button type="submit" id="loginButton">Войти</button>
+        <button onclick="newContent('publication')">+ Новая публикация</button>
+        <button class="secondary" onclick="loadContent('publication')">Обновить список</button>
       </div>
-      <div id="loginMessage" class="notice hidden"></div>
-    </form>
+    </div>
+    <div class="panel">
+      <label for="publicationFilter">Фильтр по категории</label>
+      <select id="publicationFilter" onchange="loadContent('publication')">
+        <option value="">Все категории</option>
+        <option value="exposures">Разоблачения</option>
+        <option value="cases">Дела комитета</option>
+        <option value="documents">Постановления</option>
+        <option value="updates">Обновления</option>
+      </select>
+      <div id="publicationList" class="table-wrap">Загрузка...</div>
+    </div>
   </section>
 
-  <!-- ПАНЕЛЬ -->
-  <section id="adminScreen" class="hidden">
-    <h1>Панель управления</h1>
-    <p id="adminGreeting">Управление материалами и настройками КЛШ.</p>
+  <section id="page-interviews" class="admin-page hidden">
+    <div class="panel">
+      <h2>Интервью</h2>
+      <p>Интервью публикуются отдельно от четырёх основных категорий.</p>
+      <button onclick="newContent('interview')">+ Добавить интервью</button>
+    </div>
+    <div class="panel">
+      <div id="interviewList">Загрузка...</div>
+    </div>
+  </section>
 
-    <nav>
-      <button class="active" data-page="dashboard">Главная</button>
-      <button data-page="publications">Публикации</button>
-      <button data-page="interviews">Интервью</button>
-      <button data-page="polls">Опросы</button>
-      <button data-page="statistics">Посещения</button>
-      <button data-page="activity">Журнал действий</button>
-    </nav>
+  <section id="page-editor" class="admin-page hidden">
+    <div class="panel">
+      <h2 id="editorHeading">Новая публикация</h2>
 
-    <!-- ГЛАВНАЯ -->
-    <section id="page-dashboard" class="admin-page">
-      <div class="grid">
-        <div class="stat"><strong id="statViews">—</strong><span>Посещений</span></div>
-        <div class="stat"><strong id="statContent">—</strong><span>Публикаций</span></div>
-        <div class="stat"><strong id="statInterviews">—</strong><span>Интервью</span></div>
-        <div class="stat"><strong id="statPolls">—</strong><span>Опросов</span></div>
-      </div>
-      <div class="panel">
-        <h2>Последние действия</h2>
-        <div id="recentActivity" class="muted">Загрузка...</div>
-      </div>
-    </section>
+      <form id="contentForm">
+        <input type="hidden" id="contentId">
 
-    <!-- ПУБЛИКАЦИИ -->
-    <section id="page-publications" class="admin-page hidden">
-      <div class="panel">
-        <h2>Публикации</h2>
-        <p>Создание и управление материалами КЛШ.</p>
+        <div id="categoryField">
+          <label for="contentCategory">Категория публикации</label>
+          <select id="contentCategory" required>
+            <option value="exposures">Разоблачения</option>
+            <option value="cases">Дела комитета</option>
+            <option value="documents">Постановления</option>
+            <option value="updates">Обновления</option>
+          </select>
+          <div class="category-hint">
+            Выбери одну из четырёх категорий. Интервью добавляются отдельно.
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div>
+            <label for="contentNumber">Номер документа</label>
+            <input id="contentNumber" placeholder="КЛШ-001">
+          </div>
+
+          <div>
+            <label for="contentDate">Дата публикации</label>
+            <input id="contentDate" type="date">
+          </div>
+
+          <div class="wide">
+            <label for="contentTitle">Заголовок</label>
+            <input id="contentTitle" required>
+          </div>
+
+          <div class="wide">
+            <label for="contentText">Полный текст</label>
+            <textarea id="contentText" required></textarea>
+          </div>
+
+          <div class="wide">
+            <label for="contentImage">Ссылка на изображение (необязательно)</label>
+            <input id="contentImage" type="url" placeholder="https://...">
+          </div>
+
+          <div class="wide">
+            <label for="contentMaterials">Материалы и источники (по одному на строку)</label>
+            <textarea id="contentMaterials" placeholder="https://example.com"></textarea>
+          </div>
+
+          <div class="wide">
+            <label for="contentTimeline">Хронология (по одному событию на строку)</label>
+            <textarea id="contentTimeline"></textarea>
+          </div>
+        </div>
+
         <div class="actions">
-          <button onclick="newContent('publication')">+ Новая публикация</button>
-          <button class="secondary" onclick="loadContent('publication')">Обновить список</button>
+          <button type="submit" id="saveContentButton">Сохранить публикацию</button>
+          <button type="button" class="secondary" onclick="cancelEditor()">Отмена</button>
         </div>
-      </div>
-      <div class="panel">
-        <label for="publicationFilter">Категория</label>
-        <select id="publicationFilter" onchange="loadContent('publication')">
-          <option value="">Все категории</option>
-          <option value="exposures">Разоблачения</option>
-          <option value="cases">Дела</option>
-          <option value="documents">Постановления</option>
-          <option value="updates">Обновления</option>
-        </select>
-        <div id="publicationList" class="table-wrap">Загрузка...</div>
-      </div>
-    </section>
-
-    <!-- ИНТЕРВЬЮ -->
-    <section id="page-interviews" class="admin-page hidden">
-      <div class="panel">
-        <h2>Интервью</h2>
-        <p>Здесь хранятся интервью. На сайте они будут открываться отдельными страницами чтения.</p>
-        <button onclick="newContent('interview')">+ Добавить интервью</button>
-      </div>
-      <div class="panel">
-        <div id="interviewList">Загрузка...</div>
-      </div>
-    </section>
-
-    <!-- РЕДАКТОР -->
-    <section id="page-editor" class="admin-page hidden">
-      <div class="panel">
-        <h2 id="editorHeading">Новая публикация</h2>
-        <form id="contentForm">
-          <input type="hidden" id="contentId">
-          <div id="categoryField">
-            <label for="contentCategory">Категория</label>
-            <select id="contentCategory">
-              <option value="exposures">Разоблачения</option>
-              <option value="cases">Дела</option>
-              <option value="documents">Постановления</option>
-              <option value="updates">Обновления</option>
-            </select>
-          </div>
-          <div class="form-grid">
-            <div>
-              <label for="contentNumber">Номер</label>
-              <input id="contentNumber" placeholder="КЛШ-001">
-            </div>
-            <div>
-              <label for="contentDate">Дата</label>
-              <input id="contentDate" type="date">
-            </div>
-            <div class="wide">
-              <label for="contentTitle">Заголовок</label>
-              <input id="contentTitle" required>
-            </div>
-            <div class="wide">
-              <label for="contentText">Полный текст</label>
-              <textarea id="contentText" required></textarea>
-            </div>
-            <div class="wide">
-              <label for="contentImage">Ссылка на изображение (необязательно)</label>
-              <input id="contentImage" type="url" placeholder="https://...">
-            </div>
-            <div class="wide">
-              <label for="contentMaterials">Материалы и источники (по одному на строку)</label>
-              <textarea id="contentMaterials" placeholder="https://example.com"></textarea>
-            </div>
-            <div class="wide">
-              <label for="contentTimeline">Хронология (по одному событию на строку)</label>
-              <textarea id="contentTimeline"></textarea>
-            </div>
-          </div>
-          <div class="actions">
-            <button type="submit" id="saveContentButton">Сохранить</button>
-            <button type="button" class="secondary" onclick="cancelEditor()">Отмена</button>
-          </div>
-          <div id="contentMessage" class="notice hidden"></div>
-        </form>
-      </div>
-    </section>
-
-    <!-- ОПРОСЫ -->
-    <section id="page-polls" class="admin-page hidden">
-      <div class="panel">
-        <h2>Создать опрос</h2>
-        <form id="pollForm">
-          <label for="pollTitle">Вопрос</label>
-          <input id="pollTitle" required>
-          <label for="pollDescription">Описание (необязательно)</label>
-          <textarea id="pollDescription" style="min-height:70px"></textarea>
-          <label for="pollOptions">Варианты ответа — каждый с новой строки</label>
-          <textarea id="pollOptions" required placeholder="Первый вариант&#10;Второй вариант"></textarea>
-          <label><input id="pollMultiple" type="checkbox" style="width:auto"> Разрешить несколько вариантов</label>
-          <div class="actions">
-            <button type="submit">Создать опрос</button>
-          </div>
-          <div id="pollMessage" class="notice hidden"></div>
-        </form>
-      </div>
-      <div class="panel">
-        <h2>Опросы и результаты</h2>
-        <p>Количество голосов и результаты видны только в панели администратора.</p>
-        <div id="pollList">Загрузка...</div>
-      </div>
-    </section>
-
-    <!-- СТАТИСТИКА -->
-    <section id="page-statistics" class="admin-page hidden">
-      <div class="panel">
-        <h2>Посещения сайта</h2>
-        <div class="grid">
-          <div class="stat"><strong id="totalViews">—</strong><span>Всего посещений</span></div>
-          <div class="stat"><strong id="todayViews">—</strong><span>Сегодня</span></div>
-        </div>
-        <button class="secondary" onclick="loadStatistics()">Обновить статистику</button>
-      </div>
-    </section>
-
-    <!-- ЖУРНАЛ -->
-    <section id="page-activity" class="admin-page hidden">
-      <div class="panel">
-        <h2>Журнал действий администратора</h2>
-        <div id="activityList">Загрузка...</div>
-      </div>
-    </section>
+        <div id="contentMessage" class="notice hidden"></div>
+      </form>
+    </div>
   </section>
+
+  <section id="page-polls" class="admin-page hidden">
+    <div class="panel">
+      <h2>Создать опрос</h2>
+      <form id="pollForm">
+        <label for="pollTitle">Вопрос</label>
+        <input id="pollTitle" required>
+
+        <label for="pollDescription">Описание (необязательно)</label>
+        <textarea id="pollDescription" style="min-height:70px"></textarea>
+
+        <label for="pollOptions">Варианты ответа — каждый с новой строки</label>
+        <textarea id="pollOptions" required placeholder="Первый вариант&#10;Второй вариант"></textarea>
+
+        <label class="check-label">
+          <input id="pollMultiple" type="checkbox">
+          Разрешить несколько вариантов
+        </label>
+
+        <div class="actions">
+          <button type="submit" id="createPollButton">Создать опрос</button>
+        </div>
+        <div id="pollMessage" class="notice hidden"></div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>Опросы и результаты</h2>
+      <p>Количество голосов и результаты отображаются только в панели администратора.</p>
+      <div id="pollList">Загрузка...</div>
+    </div>
+  </section>
+
+  <section id="page-statistics" class="admin-page hidden">
+    <div class="panel">
+      <h2>Посещения сайта</h2>
+      <div class="grid">
+        <div class="stat"><strong id="totalViews">—</strong><span>Всего посещений</span></div>
+        <div class="stat"><strong id="todayViews">—</strong><span>Сегодня</span></div>
+      </div>
+      <button class="secondary" onclick="loadStatistics()">Обновить статистику</button>
+    </div>
+  </section>
+
+  <section id="page-activity" class="admin-page hidden">
+    <div class="panel">
+      <h2>Журнал действий администратора</h2>
+      <div id="activityList">Загрузка...</div>
+    </div>
+  </section>
+</section>
 </main>
 
 <footer>КЛШ · Панель управления · Доступ ограничен</footer>
 
 <script>
-
 const SUPABASE_URL = "https://tdmqrgmtdrarleskllhf.supabase.co";
 const SUPABASE_KEY = "sb_publishable_rs_jYfJrbVLag7qeuAOWtg__t_K7Tb9";
 
@@ -315,7 +333,7 @@ let editorMode = "publication";
 
 const categories = {
   exposures: "Разоблачения",
-  cases: "Дела",
+  cases: "Дела комитета",
   documents: "Постановления",
   updates: "Обновления",
   interviews: "Интервью"
@@ -325,7 +343,11 @@ const $ = id => document.getElementById(id);
 
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;"
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
   })[char]);
 }
 
@@ -359,16 +381,22 @@ function arrayToLines(value) {
 }
 
 async function logActivity(action, description = "") {
+  if (!currentUser) return;
+
   const { error } = await db.from("admin_activity").insert({
-    user_id: currentUser?.id || null,
+    user_id: currentUser.id,
     action,
     description
   });
+
   if (error) console.warn("Не удалось записать действие:", error.message);
 }
 
 function showPage(name) {
-  document.querySelectorAll(".admin-page").forEach(page => page.classList.add("hidden"));
+  document.querySelectorAll(".admin-page").forEach(page => {
+    page.classList.add("hidden");
+  });
+
   $("page-" + name).classList.remove("hidden");
 
   document.querySelectorAll("nav button").forEach(button => {
@@ -388,10 +416,10 @@ document.querySelectorAll("nav button").forEach(button => {
 });
 
 async function checkAdmin() {
-  const { data: sessionData } = await db.auth.getSession();
+  const { data: sessionData, error: sessionError } = await db.auth.getSession();
   const session = sessionData?.session;
 
-  if (!session) {
+  if (sessionError || !session) {
     showLogin();
     return;
   }
@@ -410,7 +438,8 @@ async function checkAdmin() {
   $("loginScreen").classList.add("hidden");
   $("adminScreen").classList.remove("hidden");
   $("logoutBtn").classList.remove("hidden");
-  $("adminGreeting").textContent = "Вы вошли как " + (currentUser.email || "администратор");
+  $("adminGreeting").textContent =
+    "Вы вошли как " + (currentUser.email || "администратор");
 
   showPage("dashboard");
 }
@@ -419,11 +448,13 @@ function showLogin(message = "") {
   $("loginScreen").classList.remove("hidden");
   $("adminScreen").classList.add("hidden");
   $("logoutBtn").classList.add("hidden");
+
   if (message) showMessage("loginMessage", message, true);
 }
 
 $("loginForm").addEventListener("submit", async event => {
   event.preventDefault();
+
   $("loginButton").disabled = true;
   $("loginButton").textContent = "Проверка...";
 
@@ -450,7 +481,7 @@ async function logout() {
   showLogin();
 }
 
-db.auth.onAuthStateChange((event, session) => {
+db.auth.onAuthStateChange(event => {
   if (event === "SIGNED_OUT") {
     currentUser = null;
     showLogin();
@@ -460,8 +491,10 @@ db.auth.onAuthStateChange((event, session) => {
 async function loadDashboard() {
   const [views, content, interviews, polls] = await Promise.all([
     db.from("page_views").select("id", { count:"exact", head:true }),
-    db.from("content_items").select("id", { count:"exact", head:true }).neq("category", "interviews"),
-    db.from("content_items").select("id", { count:"exact", head:true }).eq("category", "interviews"),
+    db.from("content_items").select("id", { count:"exact", head:true })
+      .neq("category", "interviews"),
+    db.from("content_items").select("id", { count:"exact", head:true })
+      .eq("category", "interviews"),
     db.from("polls").select("id", { count:"exact", head:true })
   ]);
 
@@ -470,16 +503,24 @@ async function loadDashboard() {
   $("statInterviews").textContent = interviews.count ?? "—";
   $("statPolls").textContent = polls.count ?? "—";
 
-  const { data } = await db.from("admin_activity")
-    .select("*").order("created_at", { ascending:false }).limit(5);
+  const { data, error } = await db.from("admin_activity")
+    .select("*")
+    .order("created_at", { ascending:false })
+    .limit(5);
 
-  $("recentActivity").innerHTML = (data || []).length
+  if (error) {
+    $("recentActivity").textContent = "Не удалось загрузить журнал.";
+    return;
+  }
+
+  $("recentActivity").innerHTML = data?.length
     ? data.map(item => `
       <div class="item">
         <div class="item-title">${escapeHTML(item.action)}</div>
         <div class="muted">${escapeHTML(item.description)}</div>
         <div class="muted">${new Date(item.created_at).toLocaleString("ru-RU")}</div>
-      </div>`).join("")
+      </div>
+    `).join("")
     : "Действий пока нет.";
 }
 
@@ -493,11 +534,17 @@ function newContent(mode) {
   $("contentImage").value = "";
 
   const isInterview = mode === "interview";
+
   $("categoryField").classList.toggle("hidden", isInterview);
-  $("editorHeading").textContent = isInterview ? "Новое интервью" : "Новая публикация";
+  $("editorHeading").textContent =
+    isInterview ? "Новое интервью" : "Новая публикация";
+
   $("contentText").placeholder = isInterview
     ? "Текст интервью. Можно указать вопросы и ответы."
     : "Полный текст публикации";
+
+  $("saveContentButton").textContent =
+    isInterview ? "Сохранить интервью" : "Сохранить публикацию";
 
   hideMessage("contentMessage");
   showPage("editor");
@@ -510,16 +557,23 @@ function cancelEditor() {
 async function loadContent(mode) {
   const isInterview = mode === "interview";
   const target = isInterview ? "interviewList" : "publicationList";
-  const category = isInterview ? "interviews" : $("publicationFilter").value;
 
-  let query = db.from("content_items").select("*")
-    .eq("category", category || "updates")
+  let query = db.from("content_items")
+    .select("*")
     .order("date", { ascending:false });
 
-  if (!isInterview && !category) {
-    query = db.from("content_items").select("*")
-      .neq("category", "interviews")
-      .order("date", { ascending:false });
+  if (isInterview) {
+    query = query.eq("category", "interviews");
+  } else {
+    const category = $("publicationFilter").value;
+
+    if (category) {
+      query = query.eq("category", category);
+    } else {
+      query = query.in("category", [
+        "exposures", "cases", "documents", "updates"
+      ]);
+    }
   }
 
   const { data, error } = await query;
@@ -543,15 +597,18 @@ async function loadContent(mode) {
         ${escapeHTML(categories[item.category] || item.category)}
       </div>
       <div class="actions">
-        <button onclick="editContent('${item.id}')">Изменить</button>
-        <button class="danger" onclick="deleteContent('${item.id}')">Удалить</button>
+        <button onclick="editContent('${escapeHTML(item.id)}')">Изменить</button>
+        <button class="danger" onclick="deleteContent('${escapeHTML(item.id)}','${isInterview ? "interview" : "publication"}')">Удалить</button>
       </div>
-    </div>`).join("");
+    </div>
+  `).join("");
 }
 
 async function editContent(id) {
   const { data, error } = await db.from("content_items")
-    .select("*").eq("id", id).single();
+    .select("*")
+    .eq("id", id)
+    .single();
 
   if (error || !data) {
     alert("Не удалось открыть запись: " + (error?.message || ""));
@@ -571,9 +628,14 @@ async function editContent(id) {
   $("contentTimeline").value = arrayToLines(data.timeline);
 
   $("categoryField").classList.toggle("hidden", editorMode === "interview");
+
   $("editorHeading").textContent = editorMode === "interview"
     ? "Редактирование интервью"
     : "Редактирование публикации";
+
+  $("saveContentButton").textContent = editorMode === "interview"
+    ? "Сохранить интервью"
+    : "Сохранить публикацию";
 
   hideMessage("contentMessage");
   showPage("editor");
@@ -583,6 +645,7 @@ $("contentForm").addEventListener("submit", async event => {
   event.preventDefault();
 
   const id = $("contentId").value;
+
   const category = editorMode === "interview"
     ? "interviews"
     : $("contentCategory").value;
@@ -611,8 +674,11 @@ $("contentForm").addEventListener("submit", async event => {
   $("saveContentButton").disabled = true;
 
   let result;
+
   if (id) {
-    result = await db.from("content_items").update(payload).eq("id", id);
+    result = await db.from("content_items")
+      .update(payload)
+      .eq("id", id);
   } else {
     result = await db.from("content_items").insert(payload);
   }
@@ -624,23 +690,30 @@ $("contentForm").addEventListener("submit", async event => {
     return;
   }
 
-  await logActivity(id ? "Изменение публикации" : "Создание публикации", payload.title);
-  alert("Сохранено.");
+  await logActivity(
+    id ? "Изменение материала" : "Создание материала",
+    payload.title
+  );
+
+  alert("Материал сохранён.");
+
   showPage(editorMode === "interview" ? "interviews" : "publications");
 });
 
-async function deleteContent(id) {
+async function deleteContent(id, mode) {
   if (!confirm("Точно удалить эту запись?")) return;
 
-  const { error } = await db.from("content_items").delete().eq("id", id);
+  const { error } = await db.from("content_items")
+    .delete()
+    .eq("id", id);
 
   if (error) {
     alert("Ошибка удаления: " + error.message);
     return;
   }
 
-  await logActivity("Удаление публикации", id);
-  loadContent(editorMode === "interview" ? "interview" : "publication");
+  await logActivity("Удаление материала", id);
+  loadContent(mode);
 }
 
 $("pollForm").addEventListener("submit", async event => {
@@ -655,15 +728,21 @@ $("pollForm").addEventListener("submit", async event => {
     return;
   }
 
-  const { data: poll, error } = await db.from("polls").insert({
-    title,
-    description,
-    published: true,
-    is_open: true,
-    multiple_choice: $("pollMultiple").checked
-  }).select().single();
+  $("createPollButton").disabled = true;
+
+  const { data: poll, error } = await db.from("polls")
+    .insert({
+      title,
+      description,
+      published: true,
+      is_open: true,
+      multiple_choice: $("pollMultiple").checked
+    })
+    .select()
+    .single();
 
   if (error) {
+    $("createPollButton").disabled = false;
     showMessage("pollMessage", "Ошибка создания опроса: " + error.message, true);
     return;
   }
@@ -674,15 +753,19 @@ $("pollForm").addEventListener("submit", async event => {
     position: index
   }));
 
-  const { error: optionsError } = await db.from("poll_options").insert(optionRows);
+  const { error: optionsError } = await db.from("poll_options")
+    .insert(optionRows);
 
   if (optionsError) {
     await db.from("polls").delete().eq("id", poll.id);
+    $("createPollButton").disabled = false;
     showMessage("pollMessage", "Ошибка добавления вариантов: " + optionsError.message, true);
     return;
   }
 
+  $("createPollButton").disabled = false;
   $("pollForm").reset();
+
   await logActivity("Создание опроса", title);
   showMessage("pollMessage", "Опрос создан и опубликован.");
   loadPolls();
@@ -690,7 +773,8 @@ $("pollForm").addEventListener("submit", async event => {
 
 async function loadPolls() {
   const { data: polls, error } = await db.from("polls")
-    .select("*").order("created_at", { ascending:false });
+    .select("*")
+    .order("created_at", { ascending:false });
 
   if (error) {
     $("pollList").textContent = "Ошибка загрузки опросов: " + error.message;
@@ -702,14 +786,23 @@ async function loadPolls() {
     return;
   }
 
-  const [{ data: options }, { data: votes }] = await Promise.all([
+  const [optionsResult, votesResult] = await Promise.all([
     db.from("poll_options").select("*").order("position"),
     db.from("poll_votes").select("poll_id,option_id")
   ]);
 
+  if (optionsResult.error || votesResult.error) {
+    $("pollList").textContent =
+      "Не удалось загрузить результаты. Проверь права доступа к таблицам опросов.";
+    return;
+  }
+
+  const options = optionsResult.data || [];
+  const votes = votesResult.data || [];
+
   $("pollList").innerHTML = polls.map(poll => {
-    const pollOptions = (options || []).filter(option => option.poll_id === poll.id);
-    const pollVotes = (votes || []).filter(vote => vote.poll_id === poll.id);
+    const pollOptions = options.filter(option => option.poll_id === poll.id);
+    const pollVotes = votes.filter(vote => vote.poll_id === poll.id);
     const total = pollVotes.length;
 
     return `
@@ -720,9 +813,14 @@ async function loadPolls() {
           <span class="pill">${poll.is_open ? "Открыт" : "Закрыт"}</span>
           <span class="pill">${total} голосов</span>
         </p>
+
         ${pollOptions.map(option => {
-          const count = pollVotes.filter(vote => vote.option_id === option.id).length;
+          const count = pollVotes.filter(vote =>
+            vote.option_id === option.id
+          ).length;
+
           const percent = total ? Math.round(count / total * 100) : 0;
+
           return `
             <div style="margin:12px 0">
               <div style="display:flex;justify-content:space-between;gap:10px">
@@ -732,21 +830,29 @@ async function loadPolls() {
               <div style="height:7px;background:#302727;border-radius:5px;margin-top:6px;overflow:hidden">
                 <div style="height:100%;width:${percent}%;background:var(--red)"></div>
               </div>
-            </div>`;
+            </div>
+          `;
         }).join("")}
+
         <div class="actions">
-          <button class="secondary" onclick="togglePoll('${poll.id}',${!poll.is_open})">
+          <button class="secondary"
+            onclick="togglePoll('${escapeHTML(poll.id)}',${!poll.is_open})">
             ${poll.is_open ? "Закрыть опрос" : "Открыть опрос"}
           </button>
-          <button class="danger" onclick="deletePoll('${poll.id}')">Удалить</button>
+          <button class="danger"
+            onclick="deletePoll('${escapeHTML(poll.id)}')">
+            Удалить
+          </button>
         </div>
-      </div>`;
+      </div>
+    `;
   }).join("");
 }
 
 async function togglePoll(id, open) {
   const { error } = await db.from("polls")
-    .update({ is_open: open }).eq("id", id);
+    .update({ is_open: open })
+    .eq("id", id);
 
   if (error) {
     alert("Не удалось изменить опрос: " + error.message);
@@ -760,7 +866,9 @@ async function togglePoll(id, open) {
 async function deletePoll(id) {
   if (!confirm("Удалить опрос вместе с вариантами и голосами?")) return;
 
-  const { error } = await db.from("polls").delete().eq("id", id);
+  const { error } = await db.from("polls")
+    .delete()
+    .eq("id", id);
 
   if (error) {
     alert("Ошибка удаления: " + error.message);
@@ -777,6 +885,7 @@ async function loadStatistics() {
 
   if (error) {
     $("totalViews").textContent = "Ошибка";
+    $("todayViews").textContent = "—";
     return;
   }
 
@@ -793,7 +902,9 @@ async function loadStatistics() {
 
 async function loadActivity() {
   const { data, error } = await db.from("admin_activity")
-    .select("*").order("created_at", { ascending:false }).limit(100);
+    .select("*")
+    .order("created_at", { ascending:false })
+    .limit(100);
 
   if (error) {
     $("activityList").textContent = "Ошибка: " + error.message;
@@ -806,7 +917,8 @@ async function loadActivity() {
         <div class="item-title">${escapeHTML(item.action)}</div>
         <div>${escapeHTML(item.description)}</div>
         <div class="muted">${new Date(item.created_at).toLocaleString("ru-RU")}</div>
-      </div>`).join("")
+      </div>
+    `).join("")
     : "Записей пока нет.";
 }
 
