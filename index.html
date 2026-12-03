@@ -1,432 +1,995 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>КЛШ — Комитет по ликвидации школьного ученического совета</title>
-  <meta name="description" content="Сатирический и развлекательный проект КЛШ.">
+  <meta name="description" content="Официальный архив Комитета по ликвидации школьного ученического совета.">
 
   <style>
     :root {
-      --bg:#111010; --panel:#191616; --red:#982b32;
-      --red-dark:#681d24; --cream:#e7dfd0;
-      --muted:#9c9287; --line:#39302e;
+      --bg: #111010;
+      --panel: #191616;
+      --red: #982b32;
+      --red-dark: #681d24;
+      --cream: #e7dfd0;
+      --muted: #9c9287;
+      --line: #39302e;
     }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    html { scroll-behavior:smooth; scroll-padding-top:110px; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
     body {
-      background:var(--bg); color:var(--cream);
-      font-family:Georgia,"Times New Roman",serif; line-height:1.65;
+      background: var(--bg);
+      color: var(--cream);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.65;
     }
-    body.record-open { overflow:hidden; }
-    a { color:inherit; text-decoration:none; }
-    button,input,textarea { font:inherit; }
-    button { color:inherit; cursor:pointer; }
+
+    body.record-open {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea {
+      font: inherit;
+    }
+
+    button {
+      color: inherit;
+    }
 
     .topline {
-      background:var(--red); color:var(--cream); padding:7px 5%;
-      font:10px Arial,sans-serif; letter-spacing:2px;
-      text-align:center; text-transform:uppercase;
-    }
-    .ticker {
-      overflow:hidden; white-space:nowrap; background:#171313;
-      border-bottom:1px solid var(--line); padding:10px 0;
-      color:var(--cream); font:11px Arial,sans-serif;
-      letter-spacing:1.5px; text-transform:uppercase;
-    }
-    .ticker-track {
-      display:inline-flex; width:max-content;
-      animation:ticker-move 160s linear infinite;
-    }
-    .ticker-track span { padding-right:55px; }
-    @keyframes ticker-move {
-      from { transform:translateX(0); }
-      to { transform:translateX(-50%); }
+      background: var(--red);
+      color: var(--cream);
+      padding: 7px 5%;
+      font: 10px Arial, sans-serif;
+      letter-spacing: 2px;
+      text-align: center;
+      text-transform: uppercase;
     }
 
     header {
-      border-bottom:1px solid var(--line); padding:18px 6%;
-      display:flex; align-items:center; justify-content:space-between;
-      gap:25px; position:sticky; top:0; z-index:20;
-      background:rgba(17,16,16,.96); backdrop-filter:blur(8px);
+      border-bottom: 1px solid var(--line);
+      padding: 18px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(17, 16, 16, .96);
+      backdrop-filter: blur(8px);
     }
-    .brand { display:flex; align-items:center; gap:13px; min-width:100px; }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 180px;
+    }
+
     .brand img {
-      width:43px; height:43px; object-fit:cover;
-      border-radius:50%; border:1px solid var(--red);
+      width: 43px;
+      height: 43px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 1px solid var(--red);
     }
+
     .brand-name {
-      font:bold 17px Arial,sans-serif; letter-spacing:3px;
+      font: bold 17px Arial, sans-serif;
+      letter-spacing: 3px;
     }
+
     nav {
-      display:flex; flex-wrap:wrap; gap:14px;
-      font:10px Arial,sans-serif; letter-spacing:1.2px;
-      text-transform:uppercase; color:var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font: 10px Arial, sans-serif;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      color: var(--muted);
     }
-    nav a:hover,footer a:hover { color:var(--cream); }
-    .telegram-link { color:var(--red); white-space:nowrap; }
+
+    nav a:hover, footer a:hover {
+      color: var(--cream);
+    }
+
+    .telegram-link {
+      color: var(--red);
+      white-space: nowrap;
+      transition: color .2s;
+    }
+
+    .telegram-link:hover {
+      color: var(--cream);
+    }
 
     .hero {
-      min-height:570px; padding:105px 8% 85px;
-      display:flex; flex-direction:column; justify-content:center;
-      position:relative; overflow:hidden;
-      border-bottom:1px solid var(--line);
+      min-height: 570px;
+      padding: 105px 8% 85px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
     }
+
     .hero::before {
-      content:"КЛШ"; position:absolute; right:-25px; bottom:-100px;
-      font:bold clamp(180px,34vw,430px) Arial,sans-serif;
-      color:rgba(152,43,50,.055); pointer-events:none;
+      content: "КЛШ";
+      position: absolute;
+      right: -25px;
+      bottom: -100px;
+      font: bold clamp(180px, 34vw, 430px) Arial, sans-serif;
+      color: rgba(152, 43, 50, .055);
+      pointer-events: none;
     }
-    .eyebrow,.section-label {
-      color:var(--red); font:10px Arial,sans-serif;
-      letter-spacing:4px; text-transform:uppercase; margin-bottom:18px;
+
+    .eyebrow, .section-label {
+      color: var(--red);
+      font: 10px Arial, sans-serif;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
     }
+
     h1 {
-      font:bold clamp(45px,8vw,100px) Arial,sans-serif;
-      letter-spacing:-4px; line-height:.95;
-      max-width:900px; text-transform:uppercase; position:relative;
+      font: bold clamp(45px, 8vw, 100px) Arial, sans-serif;
+      letter-spacing: -4px;
+      line-height: .95;
+      max-width: 900px;
+      text-transform: uppercase;
+      position: relative;
     }
+
     .hero-intro {
-      color:var(--muted); max-width:540px;
-      margin-top:30px; font-size:17px; position:relative;
+      color: var(--muted);
+      max-width: 540px;
+      margin-top: 30px;
+      font-size: 17px;
+      position: relative;
     }
+
     .hero-stamp {
-      display:inline-block; width:fit-content; margin-top:45px;
-      padding:7px 13px; border:1px solid var(--red);
-      color:var(--red); font:10px Arial,sans-serif;
-      letter-spacing:3px; transform:rotate(-2deg);
+      display: inline-block;
+      width: fit-content;
+      margin-top: 45px;
+      padding: 7px 13px;
+      border: 1px solid var(--red);
+      color: var(--red);
+      font: 10px Arial, sans-serif;
+      letter-spacing: 3px;
+      transform: rotate(-2deg);
     }
+
     .motto {
-      background:#171313; padding:28px 8%;
-      text-align:center; border-bottom:1px solid var(--line);
+      background: #171313;
+      padding: 28px 8%;
+      text-align: center;
+      border-bottom: 1px solid var(--line);
     }
-    .eye-mark { width:74px; height:42px; display:block; margin:0 auto; opacity:.68; }
-    .eye-mark svg { width:100%; height:100%; }
-    .eye-mark .outline { fill:none; stroke:var(--red); stroke-width:1.5; }
-    .eye-mark .iris { fill:none; stroke:var(--cream); stroke-width:1.2; }
-    .eye-mark .pupil { fill:var(--red); }
-    .eye-mark .rays { stroke:var(--red); stroke-width:1; opacity:.7; }
+
+    .eye-mark {
+      width: 74px;
+      height: 42px;
+      display: block;
+      margin: 0 auto;
+      opacity: .68;
+    }
+
+    .eye-mark svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .eye-mark .outline {
+      fill: none;
+      stroke: var(--red);
+      stroke-width: 1.5;
+    }
+
+    .eye-mark .iris {
+      fill: none;
+      stroke: var(--cream);
+      stroke-width: 1.2;
+    }
+
+    .eye-mark .pupil {
+      fill: var(--red);
+    }
+
+    .eye-mark .rays {
+      stroke: var(--red);
+      stroke-width: 1;
+      opacity: .7;
+    }
 
     section.content-section {
-      padding:85px 8%; border-bottom:1px solid var(--line);
+      padding: 85px 8%;
+      border-bottom: 1px solid var(--line);
     }
+
     h2 {
-      font:bold clamp(30px,5vw,54px) Arial,sans-serif;
-      letter-spacing:-1.5px; text-transform:uppercase; margin-bottom:28px;
+      font: bold clamp(30px, 5vw, 54px) Arial, sans-serif;
+      letter-spacing: -1.5px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
     }
+
     .section-text {
-      max-width:720px; color:var(--muted);
-      font-size:16px; white-space:pre-line;
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 16px;
+      white-space: pre-line;
     }
+
     .principles-grid {
-      display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-      gap:1px; background:var(--line); border:1px solid var(--line); margin-top:35px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      margin-top: 35px;
     }
-    .principle { background:var(--panel); padding:25px; }
-    .principle-number,.position-number {
-      color:var(--red); font:12px Arial,sans-serif; letter-spacing:2px;
+
+    .principle {
+      background: var(--panel);
+      padding: 25px;
     }
-    .principle h3,.position h3 {
-      font:bold 17px Arial,sans-serif; margin:15px 0 10px; text-transform:uppercase;
+
+    .principle-number, .position-number {
+      color: var(--red);
+      font: 12px Arial, sans-serif;
+      letter-spacing: 2px;
     }
-    .principle p,.position p { color:var(--muted); font-size:14px; white-space:pre-line; }
-    .positions-list { margin-top:30px; border-top:1px solid var(--line); }
+
+    .principle h3, .position h3 {
+      font: bold 17px Arial, sans-serif;
+      margin: 15px 0 10px;
+      text-transform: uppercase;
+    }
+
+    .principle p, .position p {
+      color: var(--muted);
+      font-size: 14px;
+      white-space: pre-line;
+    }
+
+    .positions-list {
+      margin-top: 30px;
+      border-top: 1px solid var(--line);
+    }
+
     .position {
-      padding:23px 0; border-bottom:1px solid var(--line);
-      display:grid; grid-template-columns:55px 1fr; gap:20px;
+      padding: 23px 0;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 55px 1fr;
+      gap: 20px;
     }
+
     .quotes-grid {
-      display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-      gap:15px; margin-top:30px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 15px;
+      margin-top: 30px;
     }
+
     .quote {
-      background:var(--panel); border-left:2px solid var(--red);
-      padding:25px; font-size:17px; font-style:italic;
+      background: var(--panel);
+      border-left: 2px solid var(--red);
+      padding: 25px;
+      font-size: 17px;
+      font-style: italic;
     }
-    .updates-list,.interviews-list,.polls-list {
-      margin-top:30px; display:grid; gap:15px;
+
+    .updates-list {
+      margin-top: 30px;
+      display: grid;
+      gap: 15px;
     }
-    .update,.interview-card,.poll-card {
-      background:var(--panel); border:1px solid var(--line); padding:24px;
+
+    .update {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 24px;
     }
-    .update-meta,.interview-meta,.poll-meta {
-      color:var(--red); font:10px Arial,sans-serif;
-      letter-spacing:2px; text-transform:uppercase; margin-bottom:12px;
+
+    .update-meta {
+      color: var(--red);
+      font: 10px Arial, sans-serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
     }
-    .update h3,.interview-card h3,.poll-card h3 {
-      font:bold 20px Arial,sans-serif; margin-bottom:10px;
+
+    .update h3 {
+      font: bold 20px Arial, sans-serif;
+      margin-bottom: 10px;
     }
-    .update p,.interview-card p,.poll-card p {
-      color:var(--muted); white-space:pre-line; font-size:14px;
+
+    .update p {
+      color: var(--muted);
+      white-space: pre-line;
+      font-size: 14px;
     }
+
     .update img {
-      display:block; width:100%; max-height:400px; object-fit:contain;
-      margin-top:18px; border:1px solid var(--line); background:#0c0b0b;
+      display: block;
+      width: 100%;
+      max-height: 400px;
+      object-fit: contain;
+      margin-top: 18px;
+      border: 1px solid var(--line);
+      background: #0c0b0b;
     }
-    .archive-toolbar,.registry-toolbar {
-      display:flex; flex-wrap:wrap; gap:9px; margin-top:30px; margin-bottom:25px;
+
+    .archive-toolbar, .registry-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 30px;
+      margin-bottom: 25px;
     }
-    .archive-filter,.registry-filter,.archive-action {
-      padding:10px 14px; background:transparent; border:1px solid var(--line);
-      color:var(--muted); font:10px Arial,sans-serif;
-      letter-spacing:1px; text-transform:uppercase; transition:.2s;
+
+    .archive-filter, .registry-filter, .archive-action {
+      padding: 10px 14px;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      cursor: pointer;
+      font: 10px Arial, sans-serif;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: .2s;
     }
-    .archive-filter:hover,.archive-filter.active,
-    .registry-filter:hover,.registry-filter.active,.archive-action:hover {
-      background:var(--red); border-color:var(--red); color:var(--cream);
+
+    .archive-filter:hover, .archive-filter.active,
+    .registry-filter:hover, .registry-filter.active,
+    .archive-action:hover {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--cream);
     }
-    .archive-search,.registry-search {
-      width:100%; max-width:500px; padding:13px 15px;
-      background:#100e0e; color:var(--cream);
-      border:1px solid var(--line); outline:none; font-size:14px;
+
+    .archive-search, .registry-search {
+      width: 100%;
+      max-width: 500px;
+      padding: 13px 15px;
+      background: #100e0e;
+      color: var(--cream);
+      border: 1px solid var(--line);
+      outline: none;
+      font-size: 14px;
     }
-    .archive-search:focus,.registry-search:focus { border-color:var(--red); }
-    .archive-search::placeholder,.registry-search::placeholder,
-    .feedback-box textarea::placeholder { color:#716761; }
-    .archive-list,.registry-list {
-      display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px;
+
+    .archive-search:focus, .registry-search:focus {
+      border-color: var(--red);
     }
-    .archive-item,.registry-item {
-      background:var(--panel); border:1px solid var(--line);
-      border-top:2px solid var(--red); padding:22px; transition:.2s;
+
+    .archive-search::placeholder, .registry-search::placeholder,
+    .feedback-box textarea::placeholder {
+      color: #716761;
     }
-    .archive-item:hover,.registry-item:hover {
-      border-color:var(--red); transform:translateY(-2px);
+
+    .archive-list, .registry-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
     }
-    .archive-meta,.registry-meta {
-      display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
-      color:var(--red); font:10px Arial,sans-serif;
-      letter-spacing:1.5px; text-transform:uppercase; margin-bottom:16px;
+
+    .archive-item, .registry-item {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-top: 2px solid var(--red);
+      padding: 22px;
+      transition: .2s;
     }
-    .archive-item h3,.registry-item h3 {
-      font:bold 17px Arial,sans-serif; text-transform:uppercase; margin-bottom:12px;
+
+    .archive-item:hover, .registry-item:hover {
+      border-color: var(--red);
+      transform: translateY(-2px);
     }
-    .archive-item p,.registry-item p {
-      color:var(--muted); font-size:13px; white-space:pre-line;
+
+    .archive-meta, .registry-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: var(--red);
+      font: 10px Arial, sans-serif;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
     }
+
+    .archive-item h3, .registry-item h3 {
+      font: bold 17px Arial, sans-serif;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .archive-item p, .registry-item p {
+      color: var(--muted);
+      font-size: 13px;
+      white-space: pre-line;
+    }
+
     .archive-stamp {
-      display:inline-block; margin-top:18px; padding:4px 8px;
-      border:1px solid var(--red); color:var(--red);
-      font:9px Arial,sans-serif; letter-spacing:2px; transform:rotate(-2deg);
+      display: inline-block;
+      margin-top: 18px;
+      padding: 4px 8px;
+      border: 1px solid var(--red);
+      color: var(--red);
+      font: 9px Arial, sans-serif;
+      letter-spacing: 2px;
+      transform: rotate(-2deg);
     }
-    .archive-open,.registry-open,.small-button {
-      display:inline-block; margin-top:20px; padding:9px 13px;
-      background:transparent; border:1px solid var(--red); color:var(--cream);
-      font:10px Arial,sans-serif; letter-spacing:1.5px; text-transform:uppercase;
-    }
-    .archive-open:hover,.registry-open:hover,.small-button:hover { background:var(--red); }
-    .archive-empty,.registry-empty,.empty { color:var(--muted); padding:20px 0; font-size:14px; }
 
-    .poll-option {
-      display:flex; align-items:center; gap:10px; margin:12px 0;
-      color:var(--muted); font-size:14px;
+    .archive-open, .registry-open {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 9px 13px;
+      background: transparent;
+      border: 1px solid var(--red);
+      color: var(--cream);
+      cursor: pointer;
+      font: 10px Arial, sans-serif;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: .2s;
     }
-    .poll-option input { accent-color:var(--red); width:16px; height:16px; }
-    .poll-submit {
-      margin-top:12px; padding:11px 17px; background:var(--red);
-      border:0; color:var(--cream); font:10px Arial,sans-serif;
-      letter-spacing:1.5px; text-transform:uppercase;
-    }
-    .poll-submit:disabled { opacity:.45; cursor:not-allowed; }
-    .poll-message { color:var(--muted); font-size:12px; margin-top:10px; }
 
-    .disclaimer {
-      padding:25px 8%; background:#171313;
-      border-top:1px solid var(--line); border-bottom:1px solid var(--line);
-      color:var(--muted); font-size:12px; text-align:center;
+    .archive-open:hover, .registry-open:hover {
+      background: var(--red);
     }
+
+    .archive-empty, .registry-empty, .empty {
+      color: var(--muted);
+      padding: 20px 0;
+      font-size: 14px;
+    }
+
     .statistics-section {
-      padding:65px 8%; border-bottom:1px solid var(--line); background:#151212;
+      padding: 65px 8%;
+      border-bottom: 1px solid var(--line);
+      background: #151212;
     }
+
     .statistics-inner {
-      display:grid; grid-template-columns:1fr auto; align-items:center;
-      gap:35px; max-width:1100px; margin:0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 35px;
+      max-width: 1100px;
+      margin: 0 auto;
     }
+
     .statistics-title {
-      color:var(--red); font:10px Arial,sans-serif;
-      letter-spacing:4px; text-transform:uppercase; margin-bottom:13px;
+      color: var(--red);
+      font: 10px Arial, sans-serif;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 13px;
     }
+
     .statistics-heading {
-      font:bold clamp(25px,4vw,39px) Arial,sans-serif;
-      text-transform:uppercase; margin-bottom:25px;
+      font: bold clamp(25px, 4vw, 39px) Arial, sans-serif;
+      text-transform: uppercase;
+      margin-bottom: 25px;
     }
+
     .statistics-grid {
-      display:grid; grid-template-columns:repeat(4,minmax(90px,1fr)); gap:18px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(100px, 1fr));
+      gap: 18px;
     }
-    .stat-item { border-top:1px solid var(--red-dark); padding-top:12px; }
+
+    .stat-item {
+      border-top: 1px solid var(--red-dark);
+      padding-top: 12px;
+    }
+
     .stat-number {
-      display:block; color:var(--cream); font:bold 30px Arial,sans-serif; margin-bottom:4px;
+      display: block;
+      color: var(--cream);
+      font: bold 30px Arial, sans-serif;
+      margin-bottom: 4px;
     }
+
     .stat-label {
-      color:var(--muted); font:9px Arial,sans-serif;
-      letter-spacing:1.5px; text-transform:uppercase;
+      color: var(--muted);
+      font: 9px Arial, sans-serif;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
     }
+
     .statistics-seal {
-      width:125px; max-width:100%; height:auto; object-fit:contain;
-      opacity:.78; mix-blend-mode:screen;
+      width: 125px;
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
+      opacity: .78;
+      mix-blend-mode: screen;
     }
 
     .record-view {
-      position:fixed; inset:0; z-index:40; overflow-y:auto;
-      background:var(--bg); display:none;
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      overflow-y: auto;
+      background: var(--bg);
+      display: none;
     }
-    .record-view.visible { display:block; }
+
+    .record-view.visible {
+      display: block;
+    }
+
     .record-topline {
-      background:var(--red); padding:8px 8%; color:var(--cream);
-      font:10px Arial,sans-serif; letter-spacing:2px; text-transform:uppercase;
+      background: var(--red);
+      padding: 8px 8%;
+      color: var(--cream);
+      font: 10px Arial, sans-serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
     }
-    .record-inner { max-width:1050px; margin:0 auto; padding:55px 7% 100px; }
+
+    .record-inner {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 55px 7% 100px;
+    }
+
     .record-back {
-      display:inline-block; color:var(--muted); font:11px Arial,sans-serif;
-      letter-spacing:2px; text-transform:uppercase; margin-bottom:55px;
-      border-bottom:1px solid var(--line); padding-bottom:7px;
+      display: inline-block;
+      color: var(--muted);
+      font: 11px Arial, sans-serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 55px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 7px;
     }
-    .record-back:hover { color:var(--cream); border-color:var(--red); }
+
+    .record-back:hover {
+      color: var(--cream);
+      border-color: var(--red);
+    }
+
     .record-number {
-      color:var(--red); font:11px Arial,sans-serif;
-      letter-spacing:4px; margin-bottom:18px; text-transform:uppercase;
+      color: var(--red);
+      font: 11px Arial, sans-serif;
+      letter-spacing: 4px;
+      margin-bottom: 18px;
+      text-transform: uppercase;
     }
+
     .record-title {
-      font:bold clamp(35px,7vw,76px) Arial,sans-serif;
-      line-height:1; letter-spacing:-2px; text-transform:uppercase; margin-bottom:25px;
+      font: bold clamp(35px, 7vw, 76px) Arial, sans-serif;
+      line-height: 1;
+      letter-spacing: -2px;
+      text-transform: uppercase;
+      margin-bottom: 25px;
     }
+
     .record-facts {
-      display:flex; flex-wrap:wrap; gap:12px 30px; padding:18px 0;
-      border-top:1px solid var(--line); border-bottom:1px solid var(--line);
-      color:var(--muted); font:10px Arial,sans-serif;
-      letter-spacing:1.5px; text-transform:uppercase;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 30px;
+      padding: 18px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font: 10px Arial, sans-serif;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
     }
-    .record-facts strong { color:var(--red); font-weight:normal; }
-    .record-block { margin-top:45px; }
+
+    .record-facts strong {
+      color: var(--red);
+      font-weight: normal;
+    }
+
+    .record-block {
+      margin-top: 45px;
+    }
+
     .record-block h3 {
-      color:var(--red); font:11px Arial,sans-serif;
-      letter-spacing:3px; text-transform:uppercase; margin-bottom:17px;
+      color: var(--red);
+      font: 11px Arial, sans-serif;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 17px;
     }
-    .record-block p { color:var(--muted); font-size:16px; white-space:pre-line; }
-    .record-materials,.record-timeline { display:grid; gap:12px; }
+
+    .record-block p {
+      color: var(--muted);
+      font-size: 16px;
+      white-space: pre-line;
+    }
+
+    .record-materials, .record-timeline {
+      display: grid;
+      gap: 12px;
+    }
+
     .record-material {
-      padding:17px; background:var(--panel);
-      border-left:2px solid var(--red); color:var(--muted); font-size:14px;
+      padding: 17px;
+      background: var(--panel);
+      border-left: 2px solid var(--red);
+      color: var(--muted);
+      font-size: 14px;
     }
+
     .record-timeline-item {
-      display:grid; grid-template-columns:120px 1fr; gap:20px;
-      padding:15px 0; border-bottom:1px solid var(--line);
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 20px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--line);
     }
-    .record-timeline-date { color:var(--red); font:10px Arial,sans-serif; letter-spacing:1px; }
-    .record-timeline-text { color:var(--muted); font-size:14px; white-space:pre-line; }
-    .record-result { border:1px solid var(--red); padding:23px; color:var(--cream); white-space:pre-line; }
+
+    .record-timeline-date {
+      color: var(--red);
+      font: 10px Arial, sans-serif;
+      letter-spacing: 1px;
+    }
+
+    .record-timeline-text {
+      color: var(--muted);
+      font-size: 14px;
+      white-space: pre-line;
+    }
+
+    .record-result {
+      border: 1px solid var(--red);
+      padding: 23px;
+      color: var(--cream);
+      white-space: pre-line;
+    }
 
     .watcher {
-      position:fixed; z-index:30; width:88px; height:52px;
-      pointer-events:none; opacity:0; transition:opacity .7s ease;
-      filter:drop-shadow(0 0 9px rgba(152,43,50,.22));
+      position: fixed;
+      z-index: 30;
+      width: 88px;
+      height: 52px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .7s ease;
+      filter: drop-shadow(0 0 9px rgba(152, 43, 50, .22));
     }
-    .watcher.visible { opacity:.78; }
-    .watcher svg { width:100%; height:100%; overflow:visible; }
-    .watcher-eye { transform-origin:center; animation:watcher-blink 5s infinite; }
-    .watcher-outline { fill:#111010; stroke:var(--red); stroke-width:1.8; }
-    .watcher-iris { fill:none; stroke:var(--cream); stroke-width:1.2; }
-    .watcher-pupil { fill:var(--red); }
-    .watcher-lid {
-      fill:var(--bg); stroke:var(--red); stroke-width:1.5;
-      transform-origin:center; transform:scaleY(0); animation:watcher-lid 5s infinite;
-    }
-    @keyframes watcher-blink {
-      0%,43%,49%,100% { transform:scaleY(1); } 46% { transform:scaleY(.08); }
-    }
-    @keyframes watcher-lid {
-      0%,43%,49%,100% { transform:scaleY(0); } 46% { transform:scaleY(1); }
-    }
-    .notice-popup {
-      position:fixed; z-index:60; right:24px; bottom:24px;
-      width:min(320px,calc(100vw - 32px)); min-height:105px;
-      display:flex; align-items:center; gap:15px; padding:17px 38px 17px 17px;
-      background:rgba(25,22,22,.97); border:1px solid var(--red-dark);
-      box-shadow:0 8px 35px rgba(0,0,0,.35); opacity:0; visibility:hidden;
-      transform:translateY(18px); transition:opacity .35s,transform .35s,visibility .35s;
-    }
-    .notice-popup.visible { opacity:1; visibility:visible; transform:translateY(0); }
-    .notice-eye { width:55px; min-width:55px; height:38px; opacity:.85; }
-    .notice-eye svg { width:100%; height:100%; }
-    .notice-eye path { fill:none; stroke:var(--red); stroke-width:2; }
-    .notice-eye circle:first-of-type { fill:none; stroke:var(--cream); stroke-width:1.4; }
-    .notice-eye circle:last-of-type { fill:var(--red); }
-    .notice-label {
-      color:var(--red); font:9px Arial,sans-serif;
-      letter-spacing:2px; text-transform:uppercase; margin-bottom:5px;
-    }
-    .notice-message { color:var(--cream); font-size:13px; line-height:1.4; }
-    .notice-close {
-      position:absolute; top:7px; right:9px; border:0;
-      background:transparent; color:var(--muted); font:18px Arial,sans-serif; padding:3px;
-    }
-    .feedback-callout {
-      max-width:720px; margin-bottom:25px; padding-left:20px; border-left:2px solid var(--red);
-    }
-    .feedback-callout h3 {
-      font:bold 21px Arial,sans-serif; text-transform:uppercase; margin-bottom:9px;
-    }
-    .feedback-callout p { color:var(--muted); font-size:14px; }
-    .feedback-callout strong {
-      display:block; color:var(--cream); font-weight:normal; margin-top:10px;
-    }
-    .feedback-box {
-      max-width:720px; background:var(--panel); border:1px solid var(--line);
-      padding:28px; margin-top:25px;
-    }
-    .feedback-description { color:var(--muted); font-size:14px; margin-bottom:22px; }
-    .feedback-box textarea {
-      width:100%; min-height:150px; resize:vertical; padding:15px;
-      background:#100e0e; color:var(--cream); border:1px solid var(--line);
-      outline:none; font-size:14px;
-    }
-    .feedback-box textarea:focus { border-color:var(--red); }
-    .feedback-button {
-      display:inline-block; margin-top:17px; padding:12px 20px;
-      background:var(--red); color:var(--cream); border:0;
-      font:11px Arial,sans-serif; letter-spacing:2px; text-transform:uppercase;
-    }
-    .feedback-note { color:var(--muted); font-size:11px; margin-top:15px; }
-    footer {
-      padding:40px 8%; display:flex; justify-content:space-between;
-      gap:20px; flex-wrap:wrap; color:var(--muted);
-      font:10px Arial,sans-serif; letter-spacing:2px; text-transform:uppercase;
-    }
-    footer strong { color:var(--red); }
 
-    @media(max-width:700px) {
-      header { align-items:flex-start; flex-direction:column; }
-      nav { gap:12px; }
-      .hero { min-height:480px; padding-top:75px; }
-      h1 { letter-spacing:-2px; }
-      section.content-section { padding:60px 7%; }
-      .feedback-box { padding:18px; }
-      .record-inner { padding-top:35px; }
-      .record-back { margin-bottom:38px; }
-      .record-timeline-item { grid-template-columns:1fr; gap:5px; }
-      .watcher { width:66px; height:40px; }
-      .notice-popup { right:16px; bottom:16px; width:calc(100vw - 32px); }
-      .statistics-inner { grid-template-columns:1fr; }
-      .statistics-seal { width:85px; justify-self:end; grid-row:1; }
-      .statistics-grid { grid-template-columns:repeat(2,minmax(90px,1fr)); gap:12px; }
-      .stat-number { font-size:24px; }
+    .watcher.visible {
+      opacity: .78;
     }
-    @media(prefers-reduced-motion:reduce) {
-      *,*::before,*::after {
-        scroll-behavior:auto!important; animation-duration:.01ms!important;
-        animation-iteration-count:1!important; transition-duration:.01ms!important;
+
+    .watcher svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .watcher-eye {
+      transform-origin: center;
+      animation: watcher-blink 5s infinite;
+    }
+
+    .watcher-outline {
+      fill: #111010;
+      stroke: var(--red);
+      stroke-width: 1.8;
+    }
+
+    .watcher-iris {
+      fill: none;
+      stroke: var(--cream);
+      stroke-width: 1.2;
+    }
+
+    .watcher-pupil {
+      fill: var(--red);
+    }
+
+    .watcher-lid {
+      fill: var(--bg);
+      stroke: var(--red);
+      stroke-width: 1.5;
+      transform-origin: center;
+      transform: scaleY(0);
+      animation: watcher-lid 5s infinite;
+    }
+
+    @keyframes watcher-blink {
+      0%, 43%, 49%, 100% { transform: scaleY(1); }
+      46% { transform: scaleY(.08); }
+    }
+
+    @keyframes watcher-lid {
+      0%, 43%, 49%, 100% { transform: scaleY(0); }
+      46% { transform: scaleY(1); }
+    }
+
+    .notice-popup {
+      position: fixed;
+      z-index: 60;
+      right: 24px;
+      bottom: 24px;
+      width: min(320px, calc(100vw - 32px));
+      min-height: 105px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 17px 38px 17px 17px;
+      background: rgba(25, 22, 22, .97);
+      border: 1px solid var(--red-dark);
+      box-shadow: 0 8px 35px rgba(0, 0, 0, .35);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(18px);
+      transition: opacity .35s ease, transform .35s ease, visibility .35s;
+    }
+
+    .notice-popup.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .notice-eye {
+      width: 55px;
+      min-width: 55px;
+      height: 38px;
+      opacity: .85;
+    }
+
+    .notice-eye svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .notice-eye path {
+      fill: none;
+      stroke: var(--red);
+      stroke-width: 2;
+    }
+
+    .notice-eye circle:first-of-type {
+      fill: none;
+      stroke: var(--cream);
+      stroke-width: 1.4;
+    }
+
+    .notice-eye circle:last-of-type {
+      fill: var(--red);
+    }
+
+    .notice-label {
+      color: var(--red);
+      font: 9px Arial, sans-serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .notice-message {
+      color: var(--cream);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .notice-close {
+      position: absolute;
+      top: 7px;
+      right: 9px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font: 18px Arial, sans-serif;
+      line-height: 1;
+      padding: 3px;
+    }
+
+    .notice-close:hover {
+      color: var(--cream);
+    }
+
+    .feedback-callout {
+      max-width: 720px;
+      margin-bottom: 25px;
+      padding-left: 20px;
+      border-left: 2px solid var(--red);
+    }
+
+    .feedback-callout h3 {
+      font: bold 21px Arial, sans-serif;
+      text-transform: uppercase;
+      margin-bottom: 9px;
+    }
+
+    .feedback-callout p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .feedback-callout strong {
+      display: block;
+      color: var(--cream);
+      font-weight: normal;
+      margin-top: 10px;
+    }
+
+    .feedback-box {
+      max-width: 720px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 28px;
+      margin-top: 25px;
+    }
+
+    .feedback-description {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+
+    .feedback-box textarea {
+      width: 100%;
+      min-height: 150px;
+      resize: vertical;
+      padding: 15px;
+      background: #100e0e;
+      color: var(--cream);
+      border: 1px solid var(--line);
+      outline: none;
+      font-size: 14px;
+    }
+
+    .feedback-box textarea:focus {
+      border-color: var(--red);
+    }
+
+    .feedback-button {
+      display: inline-block;
+      margin-top: 17px;
+      padding: 12px 20px;
+      background: var(--red);
+      color: var(--cream);
+      border: none;
+      cursor: pointer;
+      font: 11px Arial, sans-serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: background .2s;
+    }
+
+    .feedback-button:hover {
+      background: var(--red-dark);
+    }
+
+    .feedback-note {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 15px;
+    }
+
+    footer {
+      padding: 40px 8%;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font: 10px Arial, sans-serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    footer strong {
+      color: var(--red);
+    }
+
+    @media (max-width: 700px) {
+      header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      nav {
+        gap: 12px;
+      }
+
+      .hero {
+        min-height: 480px;
+        padding-top: 75px;
+      }
+
+      h1 {
+        letter-spacing: -2px;
+      }
+
+      section.content-section {
+        padding: 60px 7%;
+      }
+
+      .feedback-box {
+        padding: 18px;
+      }
+
+      .record-inner {
+        padding-top: 35px;
+      }
+
+      .record-back {
+        margin-bottom: 38px;
+      }
+
+      .record-timeline-item {
+        grid-template-columns: 1fr;
+        gap: 5px;
+      }
+
+      .watcher {
+        width: 66px;
+        height: 40px;
+      }
+
+      .notice-popup {
+        right: 16px;
+        bottom: 16px;
+        width: calc(100vw - 32px);
+      }
+
+      .statistics-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .statistics-seal {
+        width: 85px;
+        justify-self: end;
+        grid-row: 1;
+      }
+
+      .statistics-grid {
+        gap: 12px;
+      }
+
+      .stat-number {
+        font-size: 24px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
       }
     }
   </style>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-<body>
-  <div class="topline">внутренний документ · комитет по ликвидации школьного ученического совета</div>
 
-  <div class="ticker" aria-label="Бегущая строка">
-    <div class="ticker-track" id="ticker-track"></div>
+<body>
+  <div class="topline">
+    внутренний документ · комитет по ликвидации школьного ученического совета
   </div>
 
   <header>
@@ -434,15 +997,14 @@
       <img id="site-logo" src="" alt="Логотип КЛШ" hidden>
       <span class="brand-name">КЛШ</span>
     </a>
+
     <nav>
       <a href="#about">О комитете</a>
       <a href="#updates">Обновления</a>
       <a href="#principles">Принципы</a>
       <a href="#positions">Положения</a>
       <a href="#quotes">Цитаты</a>
-      <a href="#archive">Архив</a>
-      <a href="#interviews">Интервью</a>
-      <a href="#polls">Опросы</a>
+      <a href="#archive">Архив дел</a>
       <a href="#registry">Реестр</a>
       <a href="#feedback">Связь</a>
       <a class="telegram-link" href="https://t.me/KLSH_com" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
@@ -478,7 +1040,9 @@
     <section class="content-section" id="updates">
       <div class="section-label">02 / Хроника</div>
       <h2>Журнал обновлений</h2>
-      <div class="updates-list" id="updates-list"><p class="empty">Загрузка журнала...</p></div>
+      <div class="updates-list" id="updates-list">
+        <p class="empty">Загрузка журнала...</p>
+      </div>
     </section>
 
     <section class="content-section" id="principles">
@@ -503,10 +1067,12 @@
       <div class="section-label">06 / Хранилище</div>
       <h2 id="archive-title">Архив дел</h2>
       <p class="section-text" id="archive-intro">Документальная память комитета. Опубликованные материалы сохраняются в реестре.</p>
+
       <div class="archive-toolbar">
         <input class="archive-search" id="archive-search" type="search" placeholder="Поиск по названию, номеру, дате, статусу и содержанию..." aria-label="Поиск по архиву">
         <button class="archive-action" id="random-record" type="button">Открыть случайный документ</button>
       </div>
+
       <div class="archive-toolbar" id="archive-filters">
         <button class="archive-filter active" data-category="all">Все материалы</button>
         <button class="archive-filter" data-category="exposures">Разоблачения</button>
@@ -514,30 +1080,24 @@
         <button class="archive-filter" data-category="documents">Постановления</button>
         <button class="archive-filter" data-category="updates">Обновления</button>
       </div>
-      <div class="archive-list" id="archive-list"><p class="archive-empty">Загрузка архивного реестра...</p></div>
-    </section>
 
-    <section class="content-section" id="interviews">
-      <div class="section-label">07 / Свидетельства</div>
-      <h2>Интервью</h2>
-      <p class="section-text">Публикации и беседы, сохранённые в архиве комитета.</p>
-      <div class="interviews-list" id="interviews-list"><p class="empty">Загрузка интервью...</p></div>
-    </section>
-
-    <section class="content-section" id="polls">
-      <div class="section-label">08 / Голосование</div>
-      <h2>Опросы</h2>
-      <p class="section-text">Голосование открыто для посетителей. Итоги и количество голосов доступны только администрации.</p>
-      <div class="polls-list" id="polls-list"><p class="empty">Загрузка опросов...</p></div>
+      <div class="archive-list" id="archive-list">
+        <p class="archive-empty">Загрузка архивного реестра...</p>
+      </div>
     </section>
 
     <section class="content-section" id="registry">
-      <div class="section-label">09 / Учётная книга</div>
+      <div class="section-label">07 / Учётная книга</div>
       <h2>Реестр документов</h2>
-      <p class="section-text">Систематизированный перечень зарегистрированных материалов комитета. Поиск осуществляется по названию, номеру, дате, статусу, категории и содержанию документа.</p>
+      <p class="section-text">
+        Систематизированный перечень зарегистрированных материалов комитета.
+        Поиск осуществляется по названию, номеру, дате, статусу, категории и содержанию документа.
+      </p>
+
       <div class="registry-toolbar">
         <input class="registry-search" id="registry-search" type="search" placeholder="Поиск по реестру..." aria-label="Поиск по реестру документов">
       </div>
+
       <div class="registry-toolbar" id="registry-filters">
         <button class="registry-filter active" data-category="all">Все документы</button>
         <button class="registry-filter" data-category="exposures">Разоблачения</button>
@@ -545,43 +1105,65 @@
         <button class="registry-filter" data-category="documents">Постановления</button>
         <button class="registry-filter" data-category="updates">Обновления</button>
       </div>
-      <div class="registry-list" id="registry-list"><p class="registry-empty">Загрузка реестра...</p></div>
+
+      <div class="registry-list" id="registry-list">
+        <p class="registry-empty">Загрузка реестра...</p>
+      </div>
     </section>
 
     <section class="content-section" id="feedback">
-      <div class="section-label">10 / Связь с комитетом</div>
+      <div class="section-label">08 / Связь с комитетом</div>
       <h2>Обратная связь</h2>
+
       <div class="feedback-callout">
         <h3>Вам известно нечто?</h3>
-        <p>Если вам известны обстоятельства, связанные с деятельностью ШУС, вы располагаете документами или хотите сообщить о проблеме — направьте информацию комитету.</p>
+        <p>
+          Если вам известны обстоятельства, связанные с деятельностью ШУС,
+          вы располагаете документами или хотите сообщить о проблеме —
+          направьте информацию комитету.
+        </p>
         <strong>Каждое обращение подлежит рассмотрению.</strong>
       </div>
+
       <div class="feedback-box">
-        <p class="feedback-description">Предложения, замечания и обращения можно направить комитету через эту форму. Не указывайте чужие личные данные, если это не необходимо для рассмотрения обращения.</p>
+        <p class="feedback-description">
+          Предложения, замечания и обращения можно направить комитету через эту форму.
+          Не указывайте чужие личные данные, если это не необходимо для рассмотрения обращения.
+        </p>
+
         <form id="feedback-form">
           <textarea id="feedback-message" placeholder="Введите текст обращения..." required></textarea>
           <button class="feedback-button" type="submit">Отправить обращение</button>
         </form>
-        <p class="feedback-note">При отправке откроется почтовое приложение. Адрес отправителя может быть виден получателю.</p>
+
+        <p class="feedback-note">
+          При отправке откроется почтовое приложение. Адрес отправителя может быть виден получателю.
+        </p>
       </div>
     </section>
-
-    <div class="disclaimer">
-      КЛШ — сатирический и развлекательный проект, созданный в юмористических целях. Все представленные материалы, заявления, образы и формулировки являются частью художественной концепции проекта. Сайт не представляет собой официальный орган управления, не обладает административными полномочиями и не претендует на статус официального источника информации.
-    </div>
 
     <section class="statistics-section" id="statistics">
       <div class="statistics-inner">
         <div>
-          <div class="statistics-title">11 / Состояние архива</div>
+          <div class="statistics-title">09 / Состояние архива</div>
           <h2 class="statistics-heading">Сводка комитета</h2>
+
           <div class="statistics-grid">
-            <div class="stat-item"><span class="stat-number" id="stat-documents">—</span><span class="stat-label">Документов</span></div>
-            <div class="stat-item"><span class="stat-number" id="stat-updates">—</span><span class="stat-label">Обновлений</span></div>
-            <div class="stat-item"><span class="stat-number" id="stat-visits">—</span><span class="stat-label">Посещений</span></div>
-            <div class="stat-item"><span class="stat-number" id="stat-last-date">—</span><span class="stat-label">Последняя запись</span></div>
+            <div class="stat-item">
+              <span class="stat-number" id="stat-documents">—</span>
+              <span class="stat-label">Документов</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number" id="stat-updates">—</span>
+              <span class="stat-label">Обновлений</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number" id="stat-last-date">—</span>
+              <span class="stat-label">Последняя запись</span>
+            </div>
           </div>
         </div>
+
         <img class="statistics-seal" src="https://raw.githubusercontent.com/klshcomiteeet-rgb/klsh-site/main/uploads/IMG_4444.PNG" alt="Печать КЛШ" loading="lazy">
       </div>
     </section>
@@ -610,7 +1192,8 @@
     <div class="notice-eye" aria-hidden="true">
       <svg viewBox="0 0 100 60">
         <path d="M5 30 Q50 -5 95 30 Q50 65 5 30Z"/>
-        <circle cx="50" cy="30" r="14"/><circle cx="50" cy="30" r="6"/>
+        <circle cx="50" cy="30" r="14"/>
+        <circle cx="50" cy="30" r="6"/>
       </svg>
     </div>
     <div>
@@ -623,30 +1206,24 @@
   <footer>
     <span><strong>КЛШ</strong> · Комитет по ликвидации школьного ученического совета</span>
     <span>Документ подлежит сохранению</span>
-    <span><a class="telegram-link" href="https://t.me/KLSH_com" target="_blank" rel="noopener noreferrer">Информационный канал ↗</a></span>
+    <span><a class="telegram-link" href="https://t.me/KLSH_com" target="_blank" rel="noopener noreferrer">Официальный информационный канал ↗</a></span>
   </footer>
 
   <script>
     "use strict";
 
-    /* НАСТРОЙКИ */
+    /* ОСНОВНЫЕ НАСТРОЙКИ */
+
     const REPO = "klshcomiteeet-rgb/klsh-site";
     const BRANCH = "main";
     const SITE_PREFIX = "/klsh-site";
     const UPDATE_INTERVAL = 60000;
-    const AUTO_ARCHIVE_MS = 24 * 60 * 60 * 1000;
-
-    const SUPABASE_URL = "https://tdmqrgmtdrarleskllhf.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_rs_jYfJrbVLag7qeuAOWtg__t_K7Tb9";
-    const db = window.supabase
-      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
-      : null;
 
     let allUpdates = [];
     let archiveRecords = [];
-    let interviewRecords = [];
     let activeArchiveCategory = "all";
     let activeRegistryCategory = "all";
+
     let knownUpdateIds = null;
     let knownArchiveIds = null;
     let refreshRunning = false;
@@ -656,12 +1233,13 @@
     let noticeIsVisible = false;
 
     const categoryNames = {
-      exposures:"РАЗОБЛАЧЕНИЕ",
-      cases:"ДЕЛО КОМИТЕТА",
-      documents:"ПОСТАНОВЛЕНИЕ",
-      updates:"ИСТОРИЯ ОБНОВЛЕНИЙ",
-      interviews:"ИНТЕРВЬЮ"
+      exposures: "РАЗОБЛАЧЕНИЕ",
+      cases: "ДЕЛО КОМИТЕТА",
+      documents: "ПОСТАНОВЛЕНИЕ",
+      updates: "ИСТОРИЯ ОБНОВЛЕНИЙ"
     };
+
+    /* ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ */
 
     function assetPath(path) {
       if (!path) return "";
@@ -673,14 +1251,16 @@
       return SITE_PREFIX + "/" + path.replace(/^\.?\//, "");
     }
 
-    function makeElement(tag,className,text) {
+    function makeElement(tag, className, text) {
       const element = document.createElement(tag);
       if (className) element.className = className;
-      if (text !== undefined && text !== null) element.textContent = text;
+      if (text !== undefined && text !== null) {
+        element.textContent = text;
+      }
       return element;
     }
 
-    function setText(id,value) {
+    function setText(id, value) {
       const element = document.getElementById(id);
       if (element && value !== undefined && value !== null && value !== "") {
         element.textContent = value;
@@ -688,26 +1268,39 @@
     }
 
     function safeStorageGet(key) {
-      try { return localStorage.getItem(key); } catch { return null; }
+      try {
+        return localStorage.getItem(key);
+      } catch {
+        return null;
+      }
     }
-    function safeStorageSet(key,value) {
-      try { localStorage.setItem(key,value); } catch {}
+
+    function safeStorageSet(key, value) {
+      try {
+        localStorage.setItem(key, value);
+      } catch {
+        // Сайт продолжает работать и без localStorage.
+      }
     }
 
     function normalizeSearch(value) {
-      return String(value || "").toLowerCase().replace(/ё/g,"е").replace(/\s+/g," ").trim();
+      return String(value || "")
+        .toLowerCase()
+        .replace(/ё/g, "е")
+        .replace(/\s+/g, " ")
+        .trim();
     }
 
     function getCategory(item) {
-      return item.archiveCategory || item.categoryKey || item.category || "documents";
+      return item.archiveCategory || item.categoryKey || "documents";
     }
 
-    function getRecordNumber(item,index) {
-      return item.number || "КЛШ-" + String(index+1).padStart(3,"0");
+    function getRecordNumber(item, index) {
+      return item.number || "КЛШ-" + String(index + 1).padStart(3, "0");
     }
 
     function getItemId(item) {
-      return String(item._id || item._slug || item.number || item.slug || item.title || "");
+      return String(item._slug || item.number || item.slug || item.title || "");
     }
 
     function getIds(items) {
@@ -715,67 +1308,88 @@
     }
 
     function sortByDate(items) {
-      return [...items].sort((a,b) => {
-        const first = new Date(a.date || a.created_at || 0).getTime() || 0;
-        const second = new Date(b.date || b.created_at || 0).getTime() || 0;
-        return second-first;
+      return [...items].sort((a, b) => {
+        const first = new Date(a.date || 0).getTime() || 0;
+        const second = new Date(b.date || 0).getTime() || 0;
+        return second - first;
       });
     }
 
-    function isAutomaticallyArchived(item) {
-      if (item.archived === true) return true;
-      if (item.category !== "updates" && item.archiveCategory !== "updates") return false;
-
-      if (item.created_at) {
-        const created = new Date(item.created_at).getTime();
-        return Number.isFinite(created) && Date.now()-created >= AUTO_ARCHIVE_MS;
-      }
-
-      if (item.date) {
-        const date = new Date(item.date + "T00:00:00").getTime();
-        return Number.isFinite(date) && Date.now()-date >= AUTO_ARCHIVE_MS;
-      }
-
-      return false;
-    }
+    /* ЗАГРУЗКА JSON И GITHUB */
 
     async function loadJSON(path) {
       try {
-        const response = await fetch("./"+path+"?v="+Date.now(),{cache:"no-store"});
-        if (!response.ok) throw new Error("Не удалось загрузить "+path);
+        const response = await fetch("./" + path + "?v=" + Date.now(), {
+          cache: "no-store"
+        });
+
+        if (!response.ok) {
+          throw new Error("Не удалось загрузить " + path);
+        }
+
         return await response.json();
-      } catch(error) {
+      } catch (error) {
         console.warn(error);
         return null;
       }
     }
 
     async function getGitHubFolder(path) {
-      const url = "https://api.github.com/repos/"+REPO+"/contents/"+path+"?ref="+BRANCH+"&_="+Date.now();
-      const response = await fetch(url,{
-        cache:"no-store",
-        headers:{"Accept":"application/vnd.github+json"}
+      const url =
+        "https://api.github.com/repos/" +
+        REPO +
+        "/contents/" +
+        path +
+        "?ref=" +
+        BRANCH +
+        "&_=" +
+        Date.now();
+
+      const response = await fetch(url, {
+        cache: "no-store",
+        headers: {
+          "Accept": "application/vnd.github+json"
+        }
       });
-      if (!response.ok) throw new Error("Не удалось получить папку "+path);
+
+      if (!response.ok) {
+        throw new Error("Не удалось получить папку " + path);
+      }
+
       const result = await response.json();
       return Array.isArray(result) ? result : [];
     }
 
     async function readJsonFiles(files) {
       const jsonFiles = files.filter(file =>
-        file.type === "file" && file.name.toLowerCase().endsWith(".json")
+        file.type === "file" &&
+        file.name.toLowerCase().endsWith(".json")
       );
-      const results = await Promise.all(jsonFiles.map(async file => {
-        try {
-          const response = await fetch(file.download_url+"?_="+Date.now(),{cache:"no-store"});
-          if (!response.ok) return null;
-          const data = await response.json();
-          return {...data,_filename:file.name,_slug:file.name.replace(/\.json$/i,""),_source:"github"};
-        } catch(error) {
-          console.warn("Ошибка чтения файла:",file.name,error);
-          return null;
-        }
-      }));
+
+      const results = await Promise.all(
+        jsonFiles.map(async file => {
+          try {
+            const response = await fetch(
+              file.download_url + "?_=" + Date.now(),
+              { cache: "no-store" }
+            );
+
+            if (!response.ok) return null;
+
+            const data = await response.json();
+
+            return {
+              ...data,
+              _filename: file.name,
+              _slug: file.name.replace(/\.json$/i, "")
+            };
+          } catch (error) {
+            console.warn("Ошибка чтения файла:", file.name, error);
+            return null;
+          }
+        })
+      );
+
       return results.filter(Boolean);
     }
 
@@ -784,26 +1398,21 @@
       return await readJsonFiles(files);
     }
 
-    /* ДАЛЬШЕ ПРОДОЛЖЕНИЕ В ЧАСТИ 2 */
-  </script>
-</body>
-</html>
-
-    /* ДАННЫЕ САЙТА ИЗ PAGES CMS */
+    /* ДАННЫЕ САЙТА */
 
     async function loadSite() {
       const site = await loadJSON("content/site.json");
       if (!site) return;
 
-      setText("eyebrow",site.eyebrow);
-      setText("headline",site.headline);
-      setText("intro",site.intro);
-      setText("about-title",site.aboutTitle);
-      setText("about-text",site.aboutText);
-      setText("principles-title",site.principlesTitle);
-      setText("positions-title",site.positionsTitle);
-      setText("archive-title",site.archiveTitle);
-      setText("archive-intro",site.archiveIntro);
+      setText("eyebrow", site.eyebrow);
+      setText("headline", site.headline);
+      setText("intro", site.intro);
+      setText("about-title", site.aboutTitle);
+      setText("about-text", site.aboutText);
+      setText("principles-title", site.principlesTitle);
+      setText("positions-title", site.positionsTitle);
+      setText("archive-title", site.archiveTitle);
+      setText("archive-intro", site.archiveIntro);
 
       if (site.logo) {
         const logo = document.getElementById("site-logo");
@@ -812,46 +1421,53 @@
         logo.onerror = () => { logo.hidden = true; };
       }
 
-      const container = document.getElementById("principles-list");
-      container.replaceChildren();
+      const principles = document.getElementById("principles-list");
+      principles.replaceChildren();
 
       if (Array.isArray(site.principles)) {
-        site.principles.forEach((item,index) => {
-          const card = makeElement("article","principle");
+        site.principles.forEach((item, index) => {
+          const card = makeElement("article", "principle");
           card.append(
-            makeElement("div","principle-number",String(index+1).padStart(2,"0")),
-            makeElement("h3","",item.title || ""),
-            makeElement("p","",item.text || "")
+            makeElement("div", "principle-number", String(index + 1).padStart(2, "0")),
+            makeElement("h3", "", item.title || ""),
+            makeElement("p", "", item.text || "")
           );
-          container.append(card);
+          principles.append(card);
         });
       }
     }
 
     async function loadPositions() {
       let data = await loadJSON("content/provisions.json");
-      if (!data) data = await loadJSON("content/positions.json");
+
+      if (!data) {
+        data = await loadJSON("content/positions.json");
+      }
 
       const container = document.getElementById("positions-list");
       container.replaceChildren();
 
       const items = data && Array.isArray(data.items) ? data.items : [];
+
       if (!items.length) {
-        container.append(makeElement("p","empty","Материалы пока не опубликованы."));
+        container.append(makeElement("p", "empty", "Материалы пока не опубликованы."));
         return;
       }
 
-      items.forEach((item,index) => {
-        const row = makeElement("article","position");
+      items.forEach((item, index) => {
+        const row = makeElement("article", "position");
         const content = document.createElement("div");
+
         content.append(
-          makeElement("h3","",item.title || ""),
-          makeElement("p","",item.text || "")
+          makeElement("h3", "", item.title || ""),
+          makeElement("p", "", item.text || "")
         );
+
         row.append(
-          makeElement("div","position-number","§ "+String(index+1).padStart(2,"0")),
+          makeElement("div", "position-number", "§ " + String(index + 1).padStart(2, "0")),
           content
         );
+
         container.append(row);
       });
     }
@@ -862,81 +1478,16 @@
       container.replaceChildren();
 
       const items = data && Array.isArray(data.items) ? data.items : [];
+
       if (!items.length) {
-        container.append(makeElement("p","empty","Цитаты пока не добавлены."));
+        container.append(makeElement("p", "empty", "Цитаты пока не добавлены."));
         return;
       }
 
       items.forEach(item => {
-        container.append(makeElement("blockquote","quote","«"+(item.text || "")+"»"));
-      });
-    }
-
-    /* БЕГУЩАЯ СТРОКА */
-
-    const slogans = [
-      "комитет видит всё. комитет помнит всё.",
-      "один комитет — одна воля — одна цель.",
-      "сомнение есть начало предательства.",
-      "народ един, комитет непогрешим.",
-      "дисциплина — мать порядка, порядок — отец власти.",
-      "будущее принадлежит тем, кто его контролирует.",
-      "ни шага без согласования с комитетом.",
-      "верность идее измеряется отсутствием вопросов.",
-      "власть не требует объяснений.",
-      "комитет не ошибается — история ошибается.",
-      "око не спит, пока спит народ.",
-      "над каждым из нас есть тот, кто наблюдает.",
-      "трижды отвергший истину однажды увидит её.",
-      "великое око освещает путь трудящихся.",
-      "не бойся тьмы — бойся остаться незамеченным.",
-      "там, где заканчивается свет, начинается наблюдение.",
-      "всё тайное однажды станет достоянием комитета.",
-      "свидетель молчит, но око говорит.",
-      "один глаз видит больше тысячи свидетелей.",
-      "мы не скрываемся от света. мы и есть свет.",
-      "красная звезда горит даже в аду.",
-      "да здравствует новый порядок — во веки веков.",
-      "пламя революции не знает покоя.",
-      "пять концов — одна воля.",
-      "пусть старый мир обратится в пепел.",
-      "слава тем, кто переступил порог.",
-      "под красным знаменем, под чёрным небом.",
-      "революция требует не веры, а преданности.",
-      "да будет воля комитета превыше всего.",
-      "ад не страшен тем, кто служит идее.",
-      "отличник дисциплины — опора государства.",
-      "перемена закончится, контроль останется.",
-      "учись, товарищ: за тобой наблюдают.",
-      "незнание правил не освобождает от подчинения.",
-      "школьный совет временен, комитет вечен.",
-      "каждый дневник — свидетельство эпохи.",
-      "плохая успеваемость — временно, идеологическая бдительность — навсегда.",
-      "не прогуливай историю. история следит за тобой.",
-      "твой голос принадлежит будущему. твоё будущее принадлежит комитету.",
-      "четыре стены, четыре буквы, одна идеология.",
-      "мы пришли не просить разрешения.",
-      "старый порядок должен уступить место новому.",
-      "молчание — тоже форма согласия.",
-      "свобода есть осознанное подчинение.",
-      "кто контролирует настоящее, тот переписывает прошлое.",
-      "пусть каждый коридор станет территорией революции.",
-      "не существует нейтральных — существуют ещё не определившиеся.",
-      "история запомнит каждого. комитет — тем более.",
-      "от школьного хаоса к абсолютному порядку.",
-      "клш — не организация. клш — неизбежность."
-    ];
-
-    function renderTicker() {
-      const track = document.getElementById("ticker-track");
-      const line = slogans.map(text => "<span></span>").join("");
-      track.replaceChildren();
-
-      [0,1].forEach(() => {
-        slogans.forEach(slogan => {
-          const span = makeElement("span","",slogan+"  ·  ");
-          track.append(span);
-        });
+        container.append(
+          makeElement("blockquote", "quote", "«" + (item.text || "") + "»")
+        );
       });
     }
 
@@ -960,6 +1511,7 @@
         "И увидел комитет, что посетитель вошёл",
         "Присутствие зафиксировано. Добро пожаловать"
       ],
+
       document: [
         "И увидел я, что запись внесена",
         "Новая глава внесена в летопись",
@@ -977,6 +1529,7 @@
         "И да будет сей документ доступен свидетелям",
         "Новая запись утверждена центральным комитетом"
       ],
+
       archive: [
         "Ничто не сокрыто, что не открылось бы",
         "Книга памяти пополнена новыми свидетельствами",
@@ -994,6 +1547,7 @@
         "Реестр дополнен. Доступ открыт",
         "История получила продолжение"
       ],
+
       general: [
         "Око видит. Комитет помнит",
         "Порядок есть порядок",
@@ -1016,6 +1570,7 @@
         "За каждой записью стоит свидетель",
         "Комитет помнит даже то, что забыли вы"
       ],
+
       warning: [
         "Бодрствуйте, ибо не знаете часа",
         "Внимание. Порядок подлежит пересмотру",
@@ -1048,30 +1603,38 @@
     function choosePhrase(group) {
       const phrases = notificationGroups[group] || [];
       if (!phrases.length) return "";
-      const last = safeStorageGet("klsh-last-notice");
-      const available = phrases.filter(phrase => phrase !== last);
-      const phrase = (available.length ? available : phrases)[
-        Math.floor(Math.random()*(available.length ? available : phrases).length)
-      ];
-      safeStorageSet("klsh-last-notice",phrase);
+
+      const lastPhrase = safeStorageGet("klsh-last-notice");
+      const available = phrases.filter(phrase => phrase !== lastPhrase);
+      const selection = available.length ? available : phrases;
+      const phrase = selection[Math.floor(Math.random() * selection.length)];
+
+      safeStorageSet("klsh-last-notice", phrase);
       return phrase;
     }
 
-    function showNotice(group,customMessage) {
+    function showNotice(group, customMessage) {
       if (noticeIsVisible || document.hidden) return false;
+
       const labels = {
-        opening:"Первое посещение",document:"Новый документ",
-        archive:"Пополнение архива",general:"Сообщение комитета",
-        warning:"Важное уведомление"
+        opening: "Первое посещение",
+        document: "Новый документ",
+        archive: "Пополнение архива",
+        general: "Сообщение комитета",
+        warning: "Важное уведомление"
       };
+
       const phrase = customMessage || choosePhrase(group);
       if (!phrase) return false;
+
       noticeLabel.textContent = labels[group] || "Сообщение комитета";
       noticeMessage.textContent = phrase;
       noticePopup.classList.add("visible");
       noticeIsVisible = true;
+
       clearTimeout(noticeHideTimer);
-      noticeHideTimer = setTimeout(hideNotice,6000);
+      noticeHideTimer = setTimeout(hideNotice, 6000);
+
       return true;
     }
 
@@ -1081,158 +1644,54 @@
       clearTimeout(noticeHideTimer);
     }
 
-    noticeClose.addEventListener("click",hideNotice);
+    noticeClose.addEventListener("click", hideNotice);
 
     function startGeneralNotices() {
       clearTimeout(generalNoticeTimer);
-      function next() {
+
+      function scheduleNext() {
         generalNoticeTimer = setTimeout(() => {
-          if (!document.hidden && !noticeIsVisible &&
-              !document.body.classList.contains("record-open")) {
+          if (
+            !document.hidden &&
+            !noticeIsVisible &&
+            !document.body.classList.contains("record-open")
+          ) {
             showNotice("general");
           }
-          next();
-        },45000+Math.random()*45000);
-      }
-      next();
-    }
 
-    /* ПРЕОБРАЗОВАНИЕ ЗАПИСЕЙ SUPABASE */
-
-    function mapSupabaseItem(row) {
-      return {
-        ...row,
-        _id:row.id,
-        _source:"supabase",
-        archiveCategory:row.category === "updates" && isAutomaticallyArchived(row)
-          ? "updates" : row.category,
-        preview:row.preview || "",
-        text:row.text || "",
-        date:row.date || (row.created_at ? row.created_at.slice(0,10) : ""),
-        materials:Array.isArray(row.materials) ? row.materials : [],
-        timeline:Array.isArray(row.timeline) ? row.timeline : []
-      };
-    }
-
-    function publicationKey(item) {
-      const number = normalizeSearch(item.number || "");
-      if (number) return "number:"+number;
-      const slug = normalizeSearch(item._slug || item.slug || "");
-      if (slug) return "slug:"+slug;
-      return "title:"+normalizeSearch(item.title)+"|"+String(item.date || "");
-    }
-
-    function mergePublications(oldItems,newItems) {
-      const map = new Map();
-      oldItems.forEach(item => map.set(publicationKey(item),item));
-      newItems.forEach(item => map.set(publicationKey(item),item));
-      return [...map.values()];
-    }
-
-    /* ЗАГРУЗКА ПУБЛИКАЦИЙ ИЗ ОБОИХ ИСТОЧНИКОВ */
-
-    async function fetchPublications() {
-      const [updateEntries,archiveEntries] = await Promise.all([
-        loadFolder("content/updates"),
-        loadFolder("content/archive").catch(error => {
-          console.info("Папка content/archive пока не создана.",error);
-          return [];
-        })
-      ]);
-
-      let databaseItems = [];
-      if (db) {
-        const {data,error} = await db
-          .from("content_items")
-          .select("*")
-          .eq("published",true);
-
-        if (error) {
-          console.warn("Supabase: не удалось загрузить публикации.",error);
-        } else {
-          databaseItems = (data || []).map(mapSupabaseItem);
-        }
+          scheduleNext();
+        }, 45000 + Math.random() * 45000);
       }
 
-      const jsonActiveUpdates = updateEntries.filter(item =>
-        item.archived !== true && !isAutomaticallyArchived(item)
-      );
-
-      const jsonArchivedUpdates = updateEntries
-        .filter(item => item.archived === true || isAutomaticallyArchived(item))
-        .map(item => ({
-          ...item,
-          archiveCategory:"updates",
-          status:item.status || "ПЕРЕНЕСЕНО В АРХИВ"
-        }));
-
-      const databaseUpdates = databaseItems.filter(item => item.category === "updates");
-      const databaseInterviews = databaseItems.filter(item => item.category === "interviews");
-      const databaseArchive = databaseItems.filter(item =>
-        item.category !== "updates" && item.category !== "interviews"
-      );
-
-      const databaseActiveUpdates = databaseUpdates.filter(item =>
-        !isAutomaticallyArchived(item)
-      );
-
-      const databaseArchivedUpdates = databaseUpdates
-        .filter(isAutomaticallyArchived)
-        .map(item => ({
-          ...item,
-          archiveCategory:"updates",
-          status:item.status || "АВТОМАТИЧЕСКИ ПЕРЕНЕСЕНО В АРХИВ"
-        }));
-
-      const oldArchive = [
-        ...archiveEntries,
-        ...jsonArchivedUpdates
-      ];
-
-      const combinedArchive = mergePublications(
-        oldArchive,
-        [...databaseArchive,...databaseArchivedUpdates]
-      );
-
-      const combinedUpdates = mergePublications(
-        jsonActiveUpdates,
-        databaseActiveUpdates
-      );
-
-      const interviews = databaseInterviews;
-
-      return {
-        allUpdates:sortByDate([...combinedUpdates,...jsonArchivedUpdates]),
-        activeUpdates:sortByDate(combinedUpdates),
-        archiveRecords:sortByDate(combinedArchive),
-        interviews:sortByDate(interviews),
-        activeUpdateIds:getIds(combinedUpdates),
-        archiveIds:getIds(combinedArchive)
-      };
+      scheduleNext();
     }
 
-    /* ОТОБРАЖЕНИЕ ОБНОВЛЕНИЙ */
+    /* ЖУРНАЛ ОБНОВЛЕНИЙ */
 
     function renderUpdates() {
       const container = document.getElementById("updates-list");
       container.replaceChildren();
 
-      const active = sortByDate(allUpdates.filter(item =>
-        !item.archived && !isAutomaticallyArchived(item)
-      ));
+      const activeUpdates = sortByDate(
+        allUpdates.filter(item => item.archived !== true)
+      );
 
-      if (!active.length) {
-        container.append(makeElement("p","empty","Записей пока нет."));
+      if (!activeUpdates.length) {
+        container.append(makeElement("p", "empty", "Записей пока нет."));
         return;
       }
 
-      active.forEach(item => {
-        const card = makeElement("article","update");
+      activeUpdates.forEach(item => {
+        const card = makeElement("article", "update");
+
         card.append(
-          makeElement("div","update-meta",
-            (item.date || "")+" · "+(item.category || "ОБНОВЛЕНИЕ")),
-          makeElement("h3","",item.title || "Без заголовка"),
-          makeElement("p","",item.text || "")
+          makeElement(
+            "div",
+            "update-meta",
+            (item.date || "") + " · " + (item.category || "ОБНОВЛЕНИЕ")
+          ),
+          makeElement("h3", "", item.title || "Без заголовка"),
+          makeElement("p", "", item.text || "")
         );
 
         if (item.image) {
@@ -1243,84 +1702,86 @@
           image.onerror = () => image.remove();
           card.append(image);
         }
-        container.append(card);
-      });
-    }
 
-    /* ИНТЕРВЬЮ */
-
-    function renderInterviews() {
-      const container = document.getElementById("interviews-list");
-      container.replaceChildren();
-
-      if (!interviewRecords.length) {
-        container.append(makeElement("p","empty","Интервью пока не опубликованы."));
-        return;
-      }
-
-      interviewRecords.forEach(item => {
-        const card = makeElement("article","interview-card");
-        card.append(
-          makeElement("div","interview-meta","ИНТЕРВЬЮ · "+(item.date || "")),
-          makeElement("h3","",item.title || "Без заголовка"),
-          makeElement("p","",item.preview || "Открыть полную публикацию.")
-        );
-        const button = makeElement("button","archive-open","Читать интервью");
-        button.type = "button";
-        button.addEventListener("click",() => openRecord(item));
-        card.append(button);
         container.append(card);
       });
     }
 
     /* АРХИВ И РЕЕСТР */
 
-    function recordMatchesSearch(item,query) {
+    function recordMatchesSearch(item, query) {
       if (!query) return true;
+
       const category = getCategory(item);
+
       const searchable = [
-        item.title,item.number,item.date,item.preview,item.summary,
-        item.text,item.description,item.status,item.category,
-        item.archiveCategory,categoryNames[category]
+        item.title,
+        item.number,
+        item.date,
+        item.preview,
+        item.summary,
+        item.text,
+        item.description,
+        item.status,
+        item.category,
+        item.archiveCategory,
+        categoryNames[category]
       ].join(" ");
+
       return normalizeSearch(searchable).includes(query);
     }
 
     function renderArchive() {
       const container = document.getElementById("archive-list");
-      const search = normalizeSearch(document.getElementById("archive-search").value);
+      const search = normalizeSearch(
+        document.getElementById("archive-search").value
+      );
+
       container.replaceChildren();
 
       const records = archiveRecords.filter(item => {
         const category = getCategory(item);
-        const matchesCategory = activeArchiveCategory === "all" ||
+        const categoryMatch =
+          activeArchiveCategory === "all" ||
           category === activeArchiveCategory;
-        return matchesCategory && recordMatchesSearch(item,search);
+
+        return categoryMatch && recordMatchesSearch(item, search);
       });
 
       if (!records.length) {
-        container.append(makeElement("p","archive-empty","По вашему запросу ничего не найдено."));
+        container.append(
+          makeElement("p", "archive-empty", "По вашему запросу ничего не найдено.")
+        );
         return;
       }
 
-      records.forEach((item,index) => {
-        const card = makeElement("article","archive-item");
+      records.forEach((item, index) => {
+        const card = makeElement("article", "archive-item");
         const category = getCategory(item);
-        const meta = makeElement("div","archive-meta");
+        const meta = makeElement("div", "archive-meta");
+
         meta.append(
-          makeElement("span","",getRecordNumber(item,index)),
-          makeElement("span","",item.date || "ДАТА НЕ УКАЗАНА")
+          makeElement("span", "", getRecordNumber(item, index)),
+          makeElement("span", "", item.date || "ДАТА НЕ УКАЗАНА")
         );
+
         card.append(
           meta,
-          makeElement("h3","",item.title || "Документ без названия"),
-          makeElement("p","",item.preview || item.text || ""),
-          makeElement("span","archive-stamp",item.status || "СОХРАНЕНО")
+          makeElement("h3", "", item.title || "Документ без названия"),
+          makeElement("p", "", item.preview || item.text || ""),
+          makeElement("span", "archive-stamp", item.status || "СОХРАНЕНО")
         );
-        const button = makeElement("button","archive-open",
-          category === "cases" || category === "exposures" ? "Открыть дело" : "Открыть документ");
+
+        const button = makeElement(
+          "button",
+          "archive-open",
+          category === "cases" || category === "exposures"
+            ? "Открыть дело"
+            : "Открыть документ"
+        );
+
         button.type = "button";
-        button.addEventListener("click",() => openRecord(item));
+        button.addEventListener("click", () => openRecord(item));
         card.append(button);
         container.append(card);
       });
@@ -1328,77 +1789,134 @@
 
     function renderRegistry() {
       const container = document.getElementById("registry-list");
-      const search = normalizeSearch(document.getElementById("registry-search").value);
+      const search = normalizeSearch(
+        document.getElementById("registry-search").value
+      );
+
       container.replaceChildren();
 
       const records = archiveRecords.filter(item => {
         const category = getCategory(item);
-        const matchesCategory = activeRegistryCategory === "all" ||
+        const categoryMatch =
+          activeRegistryCategory === "all" ||
           category === activeRegistryCategory;
-        return matchesCategory && recordMatchesSearch(item,search);
+
+        return categoryMatch && recordMatchesSearch(item, search);
       });
 
       if (!records.length) {
-        container.append(makeElement("p","registry-empty","По вашему запросу ничего не найдено."));
+        container.append(
+          makeElement("p", "registry-empty", "По вашему запросу ничего не найдено.")
+        );
         return;
       }
 
-      records.forEach((item,index) => {
-        const card = makeElement("article","registry-item");
+      records.forEach((item, index) => {
+        const card = makeElement("article", "registry-item");
         const category = getCategory(item);
-        const meta = makeElement("div","registry-meta");
+        const meta = makeElement("div", "registry-meta");
+
         meta.append(
-          makeElement("span","",getRecordNumber(item,index)),
-          makeElement("span","",item.date || "БЕЗ ДАТЫ")
+          makeElement("span", "", getRecordNumber(item, index)),
+          makeElement("span", "", item.date || "БЕЗ ДАТЫ")
         );
+
         card.append(
           meta,
-          makeElement("h3","",item.title || "Документ без названия"),
-          makeElement("p","",categoryNames[category] || "ДОКУМЕНТ"),
-          makeElement("p","",item.preview || item.text || "Описание отсутствует."),
-          makeElement("span","archive-stamp",item.status || "СОХРАНЕНО")
+          makeElement("h3", "", item.title || "Документ без названия"),
+          makeElement("p", "", categoryNames[category] || "ДОКУМЕНТ"),
+          makeElement("p", "", item.preview || item.text || "Описание отсутствует."),
+          makeElement("span", "archive-stamp", item.status || "СОХРАНЕНО")
         );
-        const button = makeElement("button","registry-open",
-          category === "cases" || category === "exposures" ? "Открыть дело" : "Открыть документ");
+
+        const button = makeElement(
+          "button",
+          "registry-open",
+          category === "cases" || category === "exposures"
+            ? "Открыть дело"
+            : "Открыть документ"
+        );
+
         button.type = "button";
-        button.addEventListener("click",() => openRecord(item));
+        button.addEventListener("click", () => openRecord(item));
         card.append(button);
         container.append(card);
       });
     }
 
+    /* ЗАГРУЗКА ВСЕХ ПУБЛИКАЦИЙ */
+
+    async function fetchPublications() {
+      const [updateEntries, archiveEntries] = await Promise.all([
+        loadFolder("content/updates"),
+        loadFolder("content/archive").catch(error => {
+          console.info("Папка content/archive пока не создана.", error);
+          return [];
+        })
+      ]);
+
+      const activeUpdates = updateEntries.filter(
+        item => item.archived !== true
+      );
+
+      const archivedUpdates = updateEntries
+        .filter(item => item.archived === true)
+        .map(item => ({
+          ...item,
+          archiveCategory: "updates",
+          status: item.status || "ПЕРЕНЕСЕНО В АРХИВ"
+        }));
+
+      const documents = [
+        ...archiveEntries,
+        ...archivedUpdates
+      ];
+
+      return {
+        allUpdates: sortByDate(updateEntries),
+        archiveRecords: sortByDate(documents),
+        activeUpdateIds: getIds(activeUpdates),
+        archiveIds: getIds(documents)
+      };
+    }
+
     function updateStatistics() {
-      const documentCount = archiveRecords.filter(item =>
-        getCategory(item) !== "updates"
+      const documentCount = archiveRecords.filter(
+        item => getCategory(item) !== "updates"
       ).length;
-      const updateCount = allUpdates.filter(item =>
-        !item.archived && !isAutomaticallyArchived(item)
+
+      const updateCount = allUpdates.filter(
+        item => item.archived !== true
       ).length;
 
       const dates = [
         ...archiveRecords.map(item => item.date),
         ...allUpdates.map(item => item.date)
-      ].filter(Boolean).map(date => ({
-        original:date,parsed:new Date(date)
-      })).filter(item => !Number.isNaN(item.parsed.getTime()))
-        .sort((a,b) => b.parsed-a.parsed);
+      ]
+        .filter(Boolean)
+        .map(date => ({
+          original: date,
+          parsed: new Date(date)
+        }))
+        .filter(item => !Number.isNaN(item.parsed.getTime()))
+        .sort((a, b) => b.parsed - a.parsed);
 
-      setText("stat-documents",String(documentCount));
-      setText("stat-updates",String(updateCount));
-      setText("stat-last-date",dates.length ? dates[0].original : "—");
+      setText("stat-documents", String(documentCount));
+      setText("stat-updates", String(updateCount));
+      setText("stat-last-date", dates.length ? dates[0].original : "—");
     }
 
     function renderAllPublications() {
       renderUpdates();
       renderArchive();
       renderRegistry();
-      renderInterviews();
       updateStatistics();
       handleRecordRoute();
     }
 
-    async function refreshPublications(isInitial=false) {
+    async function refreshPublications(isInitial = false) {
       if (refreshRunning) return;
+
       refreshRunning = true;
 
       try {
@@ -1410,30 +1928,51 @@
         } else {
           const previousUpdates = JSON.parse(knownUpdateIds || "[]");
           const previousArchive = JSON.parse(knownArchiveIds || "[]");
-          const hasNewUpdate = data.activeUpdateIds.some(id => !previousUpdates.includes(id));
-          const hasNewArchive = data.archiveIds.some(id => !previousArchive.includes(id));
+
+          const hasNewUpdate = data.activeUpdateIds.some(
+            id => !previousUpdates.includes(id)
+          );
+
+          const hasNewArchive = data.archiveIds.some(
+            id => !previousArchive.includes(id)
+          );
+
           knownUpdateIds = JSON.stringify(data.activeUpdateIds);
           knownArchiveIds = JSON.stringify(data.archiveIds);
 
           allUpdates = data.allUpdates;
           archiveRecords = data.archiveRecords;
-          interviewRecords = data.interviews;
           renderAllPublications();
 
-          if (hasNewUpdate) showNotice("document");
-          else if (hasNewArchive) showNotice("archive");
+          if (hasNewUpdate) {
+            showNotice("document");
+          } else if (hasNewArchive) {
+            showNotice("archive");
+          }
+
           return;
         }
 
         allUpdates = data.allUpdates;
         archiveRecords = data.archiveRecords;
-        interviewRecords = data.interviews;
         renderAllPublications();
-      } catch(error) {
-        console.warn("Не удалось обновить публикации:",error);
+
+      } catch (error) {
+        console.warn("Не удалось обновить публикации:", error);
+
         if (!allUpdates.length) {
           document.getElementById("updates-list").replaceChildren(
-            makeElement("p","empty","Не удалось загрузить журнал обновлений.")
+            makeElement("p", "empty", "Не удалось загрузить журнал обновлений.")
+          );
+        }
+
+        if (!archiveRecords.length) {
+          document.getElementById("archive-list").replaceChildren(
+            makeElement("p", "archive-empty", "Не удалось загрузить архив.")
+          );
+
+          document.getElementById("registry-list").replaceChildren(
+            makeElement("p", "registry-empty", "Не удалось загрузить реестр.")
           );
         }
       } finally {
@@ -1442,18 +1981,73 @@
     }
 
     function startPublicationMonitoring() {
+      // Проверка запускается сразу после первой загрузки.
       refreshPublications(false);
+
+      // Повторная проверка раз в минуту.
       setInterval(() => {
-        if (!document.hidden) refreshPublications(false);
-      },UPDATE_INTERVAL);
+        if (!document.hidden) {
+          refreshPublications(false);
+        }
+      }, UPDATE_INTERVAL);
     }
 
-    /* ОТКРЫТИЕ ДОКУМЕНТОВ И ИНТЕРВЬЮ */
+    /* ФИЛЬТРЫ И ПОИСК */
 
-    function addRecordTextBlock(container,title,text) {
+    document.getElementById("archive-filters").addEventListener("click", event => {
+      const button = event.target.closest("[data-category]");
+      if (!button) return;
+
+      activeArchiveCategory = button.dataset.category;
+
+      document.querySelectorAll(".archive-filter").forEach(item => {
+        item.classList.remove("active");
+      });
+
+      button.classList.add("active");
+      renderArchive();
+    });
+
+    document.getElementById("registry-filters").addEventListener("click", event => {
+      const button = event.target.closest("[data-category]");
+      if (!button) return;
+
+      activeRegistryCategory = button.dataset.category;
+
+      document.querySelectorAll(".registry-filter").forEach(item => {
+        item.classList.remove("active");
+      });
+
+      button.classList.add("active");
+      renderRegistry();
+    });
+
+    document.getElementById("archive-search").addEventListener("input", renderArchive);
+    document.getElementById("registry-search").addEventListener("input", renderRegistry);
+
+    document.getElementById("random-record").addEventListener("click", () => {
+      if (!archiveRecords.length) {
+        showNotice("general", "Архив пока не содержит опубликованных документов.");
+        return;
+      }
+
+      const item = archiveRecords[
+        Math.floor(Math.random() * archiveRecords.length)
+      ];
+
+      openRecord(item);
+    });
+
+    /* ОТДЕЛЬНЫЕ СТРАНИЦЫ ДЕЛ */
+
+    function addRecordTextBlock(container, title, text) {
       if (!text) return;
-      const block = makeElement("section","record-block");
-      block.append(makeElement("h3","",title),makeElement("p","",text));
+
+      const block = makeElement("section", "record-block");
+      block.append(
+        makeElement("h3", "", title),
+        makeElement("p", "", text)
+      );
       container.append(block);
     }
 
@@ -1462,85 +2056,120 @@
       container.replaceChildren();
 
       const category = getCategory(item);
+      const number = item.number || "БЕЗ НОМЕРА";
+
       container.append(
-        makeElement("div","record-number",
-          (item.number || "БЕЗ НОМЕРА")+" / "+(categoryNames[category] || "ДЕЛО")),
-        makeElement("h1","record-title",item.title || "Без названия")
+        makeElement(
+          "div",
+          "record-number",
+          number + " / " + (categoryNames[category] || "ДЕЛО")
+        ),
+        makeElement("h1", "record-title", item.title || "Без названия")
       );
 
-      const facts = makeElement("div","record-facts");
+      const facts = makeElement("div", "record-facts");
       facts.append(
-        makeElement("span","","ДАТА: "),
-        makeElement("strong","",item.date || "НЕ УКАЗАНА"),
-        makeElement("span","","СТАТУС: "),
-        makeElement("strong","",item.status || "В АРХИВЕ")
+        makeElement("span", "", "ДАТА: "),
+        makeElement("strong", "", item.date || "НЕ УКАЗАНА"),
+        makeElement("span", "", "СТАТУС: "),
+        makeElement("strong", "", item.status || "В АРХИВЕ")
       );
       container.append(facts);
 
-      addRecordTextBlock(container,"Краткое описание",item.preview || item.summary || "");
-      addRecordTextBlock(container,"Текст документа",item.text || item.description || "");
+      addRecordTextBlock(
+        container,
+        "Краткое описание",
+        item.preview || item.summary || ""
+      );
+
+      addRecordTextBlock(
+        container,
+        "Текст документа",
+        item.text || item.description || ""
+      );
 
       if (Array.isArray(item.materials) && item.materials.length) {
-        const block = makeElement("section","record-block");
-        block.append(makeElement("h3","","Материалы дела"));
-        const list = makeElement("div","record-materials");
+        const block = makeElement("section", "record-block");
+        block.append(makeElement("h3", "", "Материалы дела"));
+
+        const list = makeElement("div", "record-materials");
+
         item.materials.forEach(material => {
-          const text = typeof material === "string" ? material :
-            material.title || material.text || "";
-          if (text) list.append(makeElement("div","record-material",text));
+          const text = typeof material === "string"
+            ? material
+            : material.title || material.text || "";
+
+          if (text) {
+            list.append(makeElement("div", "record-material", text));
+          }
         });
+
         block.append(list);
         container.append(block);
       }
 
       if (Array.isArray(item.timeline) && item.timeline.length) {
-        const block = makeElement("section","record-block");
-        block.append(makeElement("h3","","Хронология"));
-        const list = makeElement("div","record-timeline");
+        const block = makeElement("section", "record-block");
+        block.append(makeElement("h3", "", "Хронология"));
+
+        const list = makeElement("div", "record-timeline");
+
         item.timeline.forEach(entry => {
-          const row = makeElement("div","record-timeline-item");
+          const row = makeElement("div", "record-timeline-item");
+
           row.append(
-            makeElement("div","record-timeline-date",entry.date || ""),
-            makeElement("div","record-timeline-text",entry.text || "")
+            makeElement("div", "record-timeline-date", entry.date || ""),
+            makeElement("div", "record-timeline-text", entry.text || "")
           );
+
           list.append(row);
         });
+
         block.append(list);
         container.append(block);
       }
 
       if (item.result) {
-        const block = makeElement("section","record-block");
+        const block = makeElement("section", "record-block");
         block.append(
-          makeElement("h3","","Итог"),
-          makeElement("div","record-result",item.result)
+          makeElement("h3", "", "Итог"),
+          makeElement("div", "record-result", item.result)
         );
         container.append(block);
       }
 
       const view = document.getElementById("record-view");
       view.classList.add("visible");
-      view.setAttribute("aria-hidden","false");
+      view.setAttribute("aria-hidden", "false");
       document.body.classList.add("record-open");
       view.scrollTop = 0;
 
-      const slug = item._slug || item.slug || item.id || item._id || "";
+      const slug = item._slug || item.slug || "";
       if (slug) {
-        history.replaceState(null,"","#record/"+encodeURIComponent(slug));
+        history.replaceState(
+          null,
+          "",
+          "#record/" + encodeURIComponent(slug)
+        );
       }
     }
 
     function closeRecord() {
       const view = document.getElementById("record-view");
       view.classList.remove("visible");
-      view.setAttribute("aria-hidden","true");
+      view.setAttribute("aria-hidden", "true");
       document.body.classList.remove("record-open");
     }
 
     function handleRecordRoute() {
       let hash = location.hash || "";
-      try { hash = decodeURIComponent(hash); }
-      catch { closeRecord(); return; }
+
+      try {
+        hash = decodeURIComponent(hash);
+      } catch {
+        closeRecord();
+        return;
+      }
 
       if (!hash.startsWith("#record/")) {
         closeRecord();
@@ -1548,221 +2177,29 @@
       }
 
       const slug = hash.slice("#record/".length);
-      const item = [...archiveRecords,...interviewRecords].find(record =>
-        record._slug === slug || record.slug === slug ||
-        record.id === slug || record._id === slug
+
+      const item = archiveRecords.find(record =>
+        record._slug === slug || record.slug === slug
       );
 
-      if (item) openRecord(item);
-      else closeRecord();
-    }
-
-    window.addEventListener("hashchange",handleRecordRoute);
-    document.querySelector(".record-back").addEventListener("click",closeRecord);
-
-    /* ОПРОСЫ */
-
-    function getVoterToken() {
-      let token = safeStorageGet("klsh-voter-token");
-      if (token) return token;
-
-      if (window.crypto && crypto.randomUUID) {
-        token = crypto.randomUUID();
+      if (item) {
+        openRecord(item);
       } else {
-        token = "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,char => {
-          const random = Math.random()*16|0;
-          return (char === "x" ? random : (random&3|8)).toString(16);
-        });
-      }
-
-      safeStorageSet("klsh-voter-token",token);
-      return token;
-    }
-
-    function pollAlreadyVoted(pollId) {
-      const voted = safeStorageGet("klsh-voted-polls");
-      try { return (JSON.parse(voted || "[]")).includes(pollId); }
-      catch { return false; }
-    }
-
-    function markPollVoted(pollId) {
-      let voted = [];
-      try { voted = JSON.parse(safeStorageGet("klsh-voted-polls") || "[]"); }
-      catch {}
-      if (!voted.includes(pollId)) voted.push(pollId);
-      safeStorageSet("klsh-voted-polls",JSON.stringify(voted));
-    }
-
-    async function loadPolls() {
-      const container = document.getElementById("polls-list");
-      container.replaceChildren();
-
-      if (!db) {
-        container.append(makeElement("p","empty","Сервис опросов временно недоступен."));
-        return;
-      }
-
-      const {data:polls,error} = await db
-        .from("polls")
-        .select("*")
-        .eq("published",true)
-        .eq("is_open",true)
-        .order("created_at",{ascending:false});
-
-      if (error) {
-        console.warn("Ошибка загрузки опросов:",error);
-        container.append(makeElement("p","empty","Не удалось загрузить опросы."));
-        return;
-      }
-
-      if (!polls || !polls.length) {
-        container.append(makeElement("p","empty","Сейчас открытых опросов нет."));
-        return;
-      }
-
-      for (const poll of polls) {
-        const card = makeElement("article","poll-card");
-        card.append(
-          makeElement("div","poll-meta","ОТКРЫТЫЙ ОПРОС"),
-          makeElement("h3","",poll.title),
-          makeElement("p","",poll.description || "")
-        );
-
-        const {data:options,error:optionsError} = await db
-          .from("poll_options")
-          .select("id,title,position")
-          .eq("poll_id",poll.id)
-          .order("position",{ascending:true});
-
-        if (optionsError || !options || !options.length) {
-          card.append(makeElement("p","poll-message","Варианты ответа пока не загружены."));
-          container.append(card);
-          continue;
-        }
-
-        const form = document.createElement("form");
-        const alreadyVoted = pollAlreadyVoted(poll.id);
-
-        options.forEach(option => {
-          const label = makeElement("label","poll-option");
-          const input = document.createElement("input");
-          input.type = poll.multiple_choice ? "checkbox" : "radio";
-          input.name = "poll-"+poll.id;
-          input.value = option.id;
-          input.disabled = alreadyVoted;
-          label.append(input,makeElement("span","",option.title));
-          form.append(label);
-        });
-
-        const submit = makeElement("button","poll-submit",
-          alreadyVoted ? "Голос учтён" : "Отправить голос");
-        submit.type = "submit";
-        submit.disabled = alreadyVoted;
-        form.append(submit);
-
-        const message = makeElement("p","poll-message",
-          alreadyVoted ? "С этого браузера голос уже отправлен." : "");
-        form.append(message);
-
-        form.addEventListener("submit",async event => {
-          event.preventDefault();
-          if (pollAlreadyVoted(poll.id)) return;
-
-          const selected = [...form.querySelectorAll("input:checked")];
-          if (!selected.length) {
-            message.textContent = "Сначала выберите вариант ответа.";
-            return;
-          }
-
-          submit.disabled = true;
-          message.textContent = "Отправка голоса...";
-
-          const token = getVoterToken();
-          const votes = selected.map(input => ({
-            poll_id:poll.id,
-            option_id:input.value,
-            voter_token:token
-          }));
-
-          const {error:voteError} = await db.from("poll_votes").insert(votes);
-
-          if (voteError) {
-            console.warn("Не удалось записать голос:",voteError);
-            message.textContent = "Не удалось отправить голос. Попробуйте позже.";
-            submit.disabled = false;
-            return;
-          }
-
-          markPollVoted(poll.id);
-          message.textContent = "Ваш голос принят. Спасибо за участие.";
-          submit.textContent = "Голос учтён";
-          form.querySelectorAll("input").forEach(input => input.disabled = true);
-        });
-
-        card.append(form);
-        container.append(card);
+        closeRecord();
       }
     }
 
-    /* СЧЁТЧИК ПОСЕЩЕНИЙ */
+    window.addEventListener("hashchange", handleRecordRoute);
 
-    async function registerVisit() {
-      if (!db) return;
-
-      const {error} = await db.from("page_views").insert({});
-      if (error) {
-        console.warn("Не удалось записать посещение:",error);
-        return;
-      }
-
-      // Число показывается только через отдельную безопасную RPC-функцию.
-      // Доступ к строкам page_views посетителям не предоставляется.
-      const {data,countError} = await db.rpc("public_page_view_count");
-      if (!countError && data !== null && data !== undefined) {
-        setText("stat-visits",String(data));
-      }
-    }
-
-    /* ФИЛЬТРЫ И ПОИСК */
-
-    document.getElementById("archive-filters").addEventListener("click",event => {
-      const button = event.target.closest("[data-category]");
-      if (!button) return;
-      activeArchiveCategory = button.dataset.category;
-      document.querySelectorAll(".archive-filter").forEach(item =>
-        item.classList.remove("active")
-      );
-      button.classList.add("active");
-      renderArchive();
-    });
-
-    document.getElementById("registry-filters").addEventListener("click",event => {
-      const button = event.target.closest("[data-category]");
-      if (!button) return;
-      activeRegistryCategory = button.dataset.category;
-      document.querySelectorAll(".registry-filter").forEach(item =>
-        item.classList.remove("active")
-      );
-      button.classList.add("active");
-      renderRegistry();
-    });
-
-    document.getElementById("archive-search").addEventListener("input",renderArchive);
-    document.getElementById("registry-search").addEventListener("input",renderRegistry);
-
-    document.getElementById("random-record").addEventListener("click",() => {
-      if (!archiveRecords.length) {
-        showNotice("general","Архив пока не содержит опубликованных документов.");
-        return;
-      }
-      const item = archiveRecords[Math.floor(Math.random()*archiveRecords.length)];
-      openRecord(item);
+    document.querySelector(".record-back").addEventListener("click", () => {
+      closeRecord();
     });
 
     /* ОБРАТНАЯ СВЯЗЬ */
 
-    document.getElementById("feedback-form").addEventListener("submit",event => {
+    document.getElementById("feedback-form").addEventListener("submit", event => {
       event.preventDefault();
+
       const message = document.getElementById("feedback-message").value.trim();
       if (!message) return;
 
@@ -1770,20 +2207,23 @@
       const subject = encodeURIComponent("Обращение в КЛШ");
       const body = encodeURIComponent(message);
 
-      window.location.href = "mailto:"+email+"?subject="+subject+"&body="+body;
+      window.location.href =
+        "mailto:" + email +
+        "?subject=" + subject +
+        "&body=" + body;
     });
 
     /* ГЛАЗ-НАБЛЮДАТЕЛЬ */
 
     const watcher = document.getElementById("watcher");
 
-    function randomBetween(min,max) {
-      return Math.random()*(max-min)+min;
+    function randomBetween(min, max) {
+      return Math.random() * (max - min) + min;
     }
 
     function scheduleWatcher(delay) {
       clearTimeout(watcherTimer);
-      watcherTimer = setTimeout(showWatcher,delay);
+      watcherTimer = setTimeout(showWatcher, delay);
     }
 
     function showWatcher() {
@@ -1795,55 +2235,56 @@
       const margin = 25;
       const width = watcher.offsetWidth || 88;
       const height = watcher.offsetHeight || 52;
-      const maxX = Math.max(margin,window.innerWidth-width-margin);
-      const maxY = Math.max(margin,window.innerHeight-height-margin);
 
-      watcher.style.left = randomBetween(margin,maxX)+"px";
-      watcher.style.top = randomBetween(margin,maxY)+"px";
+      const maxX = Math.max(margin, window.innerWidth - width - margin);
+      const maxY = Math.max(margin, window.innerHeight - height - margin);
+
+      watcher.style.left = randomBetween(margin, maxX) + "px";
+      watcher.style.top = randomBetween(margin, maxY) + "px";
       watcher.classList.add("visible");
+
+      const visibleTime = randomBetween(6500, 9500);
 
       setTimeout(() => {
         watcher.classList.remove("visible");
-        scheduleWatcher(randomBetween(4500,11000));
-      },randomBetween(6500,9500));
+        scheduleWatcher(randomBetween(4500, 11000));
+      }, visibleTime);
     }
 
-    /* ВОЗВРАЩЕНИЕ НА ВКЛАДКУ */
+    /* ПОВЕДЕНИЕ ПРИ ВОЗВРАЩЕНИИ НА ВКЛАДКУ */
 
-    document.addEventListener("visibilitychange",() => {
+    document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
         watcher.classList.remove("visible");
         hideNotice();
       } else {
         refreshPublications(false);
-        loadPolls();
       }
     });
 
     /* ЗАПУСК */
 
     async function init() {
-      renderTicker();
-
       await Promise.all([
         loadSite(),
         loadPositions(),
         loadQuotes(),
-        refreshPublications(true),
-        loadPolls()
+        refreshPublications(true)
       ]);
 
-      registerVisit();
       handleRecordRoute();
 
       if (!sessionStorage.getItem("klsh-opening-shown")) {
-        sessionStorage.setItem("klsh-opening-shown","true");
-        setTimeout(() => showNotice("opening"),1800);
+        sessionStorage.setItem("klsh-opening-shown", "true");
+        setTimeout(() => showNotice("opening"), 1800);
       }
 
       startGeneralNotices();
       startPublicationMonitoring();
-      scheduleWatcher(randomBetween(2500,7000));
+      scheduleWatcher(randomBetween(2500, 7000));
     }
 
     init();
+  </script>
+</body>
+</html>
