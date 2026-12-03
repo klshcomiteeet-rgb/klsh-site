@@ -151,6 +151,9 @@ footer{
     <button class="active" data-page="dashboard">Главная</button>
     <button data-page="publications">Публикации</button>
     <button data-page="interviews">Интервью</button>
+    <button data-page="quotes">Цитаты</button>
+    <button data-page="provisions">Положения</button>
+    <button data-page="principles">Принципы</button>
     <button data-page="polls">Опросы</button>
     <button data-page="statistics">Посещения</button>
     <button data-page="activity">Журнал действий</button>
@@ -199,6 +202,74 @@ footer{
     </div>
     <div class="panel">
       <div id="interviewList">Загрузка...</div>
+    </div>
+  </section>
+
+  <!-- ЦИТАТЫ -->
+  <section id="page-quotes" class="admin-page hidden">
+    <div class="panel">
+      <h2>Цитаты</h2>
+      <p>Добавление, редактирование и удаление цитат.</p>
+      <button onclick="newStaticItem('quotes')">+ Добавить цитату</button>
+    </div>
+    <div class="panel">
+      <div id="quotesList">Загрузка...</div>
+    </div>
+  </section>
+
+  <!-- ПОЛОЖЕНИЯ -->
+  <section id="page-provisions" class="admin-page hidden">
+    <div class="panel">
+      <h2>Положения</h2>
+      <p>Управление сводом положений комитета.</p>
+      <button onclick="newStaticItem('provisions')">+ Добавить положение</button>
+    </div>
+    <div class="panel">
+      <div id="provisionsList">Загрузка...</div>
+    </div>
+  </section>
+
+  <!-- ПРИНЦИПЫ -->
+  <section id="page-principles" class="admin-page hidden">
+    <div class="panel">
+      <h2>Принципы</h2>
+      <p>Управление принципами комитета.</p>
+      <button onclick="newStaticItem('principles')">+ Добавить принцип</button>
+    </div>
+    <div class="panel">
+      <div id="principlesList">Загрузка...</div>
+    </div>
+  </section>
+
+  <!-- РЕДАКТОР СТАТИЧЕСКИХ РАЗДЕЛОВ -->
+  <section id="page-static-editor" class="admin-page hidden">
+    <div class="panel">
+      <h2 id="staticEditorHeading">Новая запись</h2>
+      <form id="staticForm">
+        <input type="hidden" id="staticCategory">
+        <input type="hidden" id="staticId">
+
+        <div id="staticTitleField">
+          <label for="staticTitle">Заголовок</label>
+          <input id="staticTitle">
+        </div>
+
+        <div>
+          <label id="staticTextLabel" for="staticText">Текст</label>
+          <textarea id="staticText" required></textarea>
+        </div>
+
+        <div id="staticAuthorField">
+          <label for="staticAuthor">Автор (необязательно)</label>
+          <input id="staticAuthor">
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="saveStaticButton">Сохранить</button>
+          <button type="button" class="secondary" onclick="cancelStaticEditor()">Отмена</button>
+        </div>
+        <div id="staticMessage" class="notice hidden"></div>
+      </form>
     </div>
   </section>
 
@@ -330,6 +401,7 @@ const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let currentUser = null;
 let editorMode = "publication";
+let staticEditorMode = "quotes";
 
 const categories = {
   exposures: "Разоблачения",
@@ -337,6 +409,33 @@ const categories = {
   documents: "Постановления",
   updates: "Обновления",
   interviews: "Интервью"
+};
+
+const staticSections = {
+  quotes: {
+    title: "Цитата",
+    list: "quotesList",
+    heading: "Цитаты",
+    titleField: false,
+    authorField: true,
+    textLabel: "Текст цитаты"
+  },
+  provisions: {
+    title: "Положение",
+    list: "provisionsList",
+    heading: "Положения",
+    titleField: true,
+    authorField: false,
+    textLabel: "Текст положения"
+  },
+  principles: {
+    title: "Принцип",
+    list: "principlesList",
+    heading: "Принципы",
+    titleField: true,
+    authorField: false,
+    textLabel: "Описание принципа"
+  }
 };
 
 const $ = id => document.getElementById(id);
@@ -397,7 +496,8 @@ function showPage(name) {
     page.classList.add("hidden");
   });
 
-  $("page-" + name).classList.remove("hidden");
+  const target = $("page-" + name);
+  if (target) target.classList.remove("hidden");
 
   document.querySelectorAll("nav button").forEach(button => {
     button.classList.toggle("active", button.dataset.page === name);
@@ -406,6 +506,9 @@ function showPage(name) {
   if (name === "dashboard") loadDashboard();
   if (name === "publications") loadContent("publication");
   if (name === "interviews") loadContent("interview");
+  if (name === "quotes") loadStaticContent("quotes");
+  if (name === "provisions") loadStaticContent("provisions");
+  if (name === "principles") loadStaticContent("principles");
   if (name === "polls") loadPolls();
   if (name === "statistics") loadStatistics();
   if (name === "activity") loadActivity();
@@ -523,6 +626,8 @@ async function loadDashboard() {
     `).join("")
     : "Действий пока нет.";
 }
+
+/* ПУБЛИКАЦИИ И ИНТЕРВЬЮ */
 
 function newContent(mode) {
   editorMode = mode;
@@ -716,6 +821,263 @@ async function deleteContent(id, mode) {
   loadContent(mode);
 }
 
+/* ЦИТАТЫ, ПОЛОЖЕНИЯ И ПРИНЦИПЫ */
+
+/*
+  В site_content сохраняются отдельные записи:
+  content_key = quotes / provisions / principles
+  content = { items: [...] }
+
+  Для каждого раздела используется собственный ключ.
+*/
+
+function normalizeStaticItems(content) {
+  if (Array.isArray(content)) return content;
+  if (content && Array.isArray(content.items)) return content.items;
+  return [];
+}
+
+async function getStaticRecord(key) {
+  const { data, error } = await db.from("site_content")
+    .select("id, content_key, content")
+    .eq("content_key", key)
+    .order("updated_at", { ascending:false })
+    .limit(1);
+
+  if (error) throw error;
+
+  return data?.[0] || null;
+}
+
+async function loadStaticContent(key) {
+  const config = staticSections[key];
+  const target = $(config.list);
+
+  target.textContent = "Загрузка...";
+
+  try {
+    const record = await getStaticRecord(key);
+    const items = normalizeStaticItems(record?.content);
+
+    if (!items.length) {
+      target.innerHTML = '<div class="notice">Записей пока нет. Можно добавить первую.</div>';
+      return;
+    }
+
+    target.innerHTML = items.map((item, index) => {
+      const text = typeof item === "string" ? item : (item.text || "");
+      const title = typeof item === "string"
+        ? "Запись " + (index + 1)
+        : (item.title || item.author || "Запись " + (index + 1));
+      const author = typeof item === "object" ? (item.author || "") : "";
+
+      return `
+        <div class="item">
+          <div class="item-title">${escapeHTML(title)}</div>
+          <div>${escapeHTML(text)}</div>
+          ${author ? `<div class="muted">Автор: ${escapeHTML(author)}</div>` : ""}
+          <div class="actions">
+            <button onclick="editStaticItem('${key}',${index})">Изменить</button>
+            <button class="danger" onclick="deleteStaticItem('${key}',${index})">Удалить</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  } catch (error) {
+    target.textContent = "Ошибка загрузки: " + error.message;
+  }
+}
+
+function newStaticItem(key) {
+  staticEditorMode = key;
+  $("staticForm").reset();
+  $("staticCategory").value = key;
+  $("staticId").value = "";
+
+  const config = staticSections[key];
+
+  $("staticEditorHeading").textContent = "Новая запись: " + config.heading;
+  $("staticTitleField").classList.toggle("hidden", !config.titleField);
+  $("staticAuthorField").classList.toggle("hidden", !config.authorField);
+  $("staticTextLabel").textContent = config.textLabel;
+  $("saveStaticButton").textContent = "Сохранить";
+
+  hideMessage("staticMessage");
+  showPage("static-editor");
+}
+
+async function editStaticItem(key, index) {
+  try {
+    const record = await getStaticRecord(key);
+    if (!record) {
+      alert("Раздел пока не сохранён.");
+      return;
+    }
+
+    const items = normalizeStaticItems(record.content);
+    const item = items[index];
+
+    if (!item) {
+      alert("Запись не найдена.");
+      return;
+    }
+
+    staticEditorMode = key;
+    $("staticCategory").value = key;
+    $("staticId").value = String(index);
+
+    const config = staticSections[key];
+
+    $("staticEditorHeading").textContent = "Редактирование: " + config.heading;
+    $("staticTitleField").classList.toggle("hidden", !config.titleField);
+    $("staticAuthorField").classList.toggle("hidden", !config.authorField);
+    $("staticTextLabel").textContent = config.textLabel;
+
+    if (typeof item === "string") {
+      $("staticTitle").value = "";
+      $("staticText").value = item;
+      $("staticAuthor").value = "";
+    } else {
+      $("staticTitle").value = item.title || "";
+      $("staticText").value = item.text || "";
+      $("staticAuthor").value = item.author || "";
+    }
+
+    $("saveStaticButton").textContent = "Сохранить изменения";
+    hideMessage("staticMessage");
+    showPage("static-editor");
+  } catch (error) {
+    alert("Не удалось открыть запись: " + error.message);
+  }
+}
+
+async function saveStaticItems(key, items) {
+  const record = await getStaticRecord(key);
+  const payload = {
+    content: { items },
+    updated_at: new Date().toISOString()
+  };
+
+  if (record) {
+    const { error } = await db.from("site_content")
+      .update(payload)
+      .eq("id", record.id);
+
+    if (error) throw error;
+  } else {
+    const { error } = await db.from("site_content")
+      .insert({
+        content_key: key,
+        ...payload
+      });
+
+    if (error) throw error;
+  }
+}
+
+$("staticForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const key = $("staticCategory").value;
+  const config = staticSections[key];
+
+  if (!config) {
+    showMessage("staticMessage", "Неизвестный раздел.", true);
+    return;
+  }
+
+  const text = $("staticText").value.trim();
+  const title = $("staticTitle").value.trim();
+  const author = $("staticAuthor").value.trim();
+  const indexValue = $("staticId").value;
+
+  if (!text) {
+    showMessage("staticMessage", "Заполни текст.", true);
+    return;
+  }
+
+  if (config.titleField && !title) {
+    showMessage("staticMessage", "Заполни заголовок.", true);
+    return;
+  }
+
+  const item = key === "quotes"
+    ? { text, author }
+    : { title, text };
+
+  $("saveStaticButton").disabled = true;
+
+  try {
+    const record = await getStaticRecord(key);
+    const items = normalizeStaticItems(record?.content);
+
+    const isEditing = indexValue !== "";
+
+    if (isEditing) {
+      const index = Number(indexValue);
+
+      if (!Number.isInteger(index) || index < 0 || index >= items.length) {
+        throw new Error("Не удалось определить редактируемую запись.");
+      }
+
+      items[index] = item;
+    } else {
+      items.push(item);
+    }
+
+    await saveStaticItems(key, items);
+
+    await logActivity(
+      isEditing ? "Изменение раздела" : "Добавление в раздел",
+      config.heading + ": " + (title || text.slice(0, 70))
+    );
+
+    showMessage("staticMessage", "Запись успешно сохранена.");
+    $("saveStaticButton").disabled = false;
+
+    setTimeout(() => showPage(key), 500);
+  } catch (error) {
+    $("saveStaticButton").disabled = false;
+    showMessage("staticMessage", "Ошибка сохранения: " + error.message, true);
+  }
+});
+
+async function deleteStaticItem(key, index) {
+  const config = staticSections[key];
+
+  if (!confirm("Удалить эту запись?")) return;
+
+  try {
+    const record = await getStaticRecord(key);
+
+    if (!record) throw new Error("Раздел не найден.");
+
+    const items = normalizeStaticItems(record.content);
+
+    if (!items[index]) throw new Error("Запись не найдена.");
+
+    const removed = items.splice(index, 1)[0];
+
+    await saveStaticItems(key, items);
+
+    const description = typeof removed === "string"
+      ? removed.slice(0, 70)
+      : (removed.title || removed.text || "").slice(0, 70);
+
+    await logActivity("Удаление записи", config.heading + ": " + description);
+
+    loadStaticContent(key);
+  } catch (error) {
+    alert("Ошибка удаления: " + error.message);
+  }
+}
+
+function cancelStaticEditor() {
+  showPage(staticEditorMode);
+}
+
+/* ОПРОСЫ */
+
 $("pollForm").addEventListener("submit", async event => {
   event.preventDefault();
 
@@ -879,6 +1241,8 @@ async function deletePoll(id) {
   loadPolls();
 }
 
+/* СТАТИСТИКА */
+
 async function loadStatistics() {
   const { count, error } = await db.from("page_views")
     .select("id", { count:"exact", head:true });
@@ -899,6 +1263,8 @@ async function loadStatistics() {
   $("totalViews").textContent = count ?? 0;
   $("todayViews").textContent = todayError ? "—" : (today ?? 0);
 }
+
+/* ЖУРНАЛ ДЕЙСТВИЙ */
 
 async function loadActivity() {
   const { data, error } = await db.from("admin_activity")
