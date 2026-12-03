@@ -1639,110 +1639,224 @@
 
     /* ДАННЫЕ САЙТА */
 
-    async function loadSite() {
-      const site = await loadJSON("content/site.json");
-      if (!site) return;
+    async function loadSupabaseSiteContent(key) {
+  try {
+    const rows = await supabaseGet(
+      "site_content",
+      "select=content&content_key=eq." +
+        encodeURIComponent(key) +
+        "&order=updated_at.desc&limit=1"
+    );
 
-      setText("eyebrow", site.eyebrow);
-      setText("headline", site.headline);
-      setText("intro", site.intro);
-      setText("about-title", site.aboutTitle);
-      setText("about-text", site.aboutText);
-      setText("principles-title", site.principlesTitle);
-      setText("positions-title", site.positionsTitle);
-      setText("archive-title", site.archiveTitle);
-      // Старый текст-заглушка из site.json намеренно не используется.
-      setText("archive-intro", "Опубликованные материалы, документы и история обновлений проекта.");
+    if (!Array.isArray(rows) || !rows.length) return [];
 
-      if (site.logo) {
-        const logo = document.getElementById("site-logo");
-        logo.src = assetPath(site.logo);
-        logo.hidden = false;
-        logo.onerror = () => { logo.hidden = true; };
-      }
+    const content = rows[0].content;
 
-      const principles = document.getElementById("principles-list");
-      principles.replaceChildren();
+    if (Array.isArray(content)) return content;
+    if (content && Array.isArray(content.items)) return content.items;
 
-      if (Array.isArray(site.principles)) {
-        site.principles.forEach((item, index) => {
-          const card = makeElement("article", "principle");
-          card.append(
-            makeElement("div", "principle-number", String(index + 1).padStart(2, "0")),
-            makeElement("h3", "", item.title || ""),
-            makeElement("p", "", item.text || "")
-          );
-          principles.append(card);
-        });
-      }
+    return [];
+  } catch (error) {
+    console.warn("Не удалось загрузить site_content (" + key + "):", error);
+    return [];
+  }
+}
+
+function mergeStaticItems(legacyItems, supabaseItems, type) {
+  const result = [];
+  const seen = new Set();
+
+  [...(legacyItems || []), ...(supabaseItems || [])].forEach(item => {
+    if (!item || typeof item !== "object") return;
+
+    const identity = type === "quotes"
+      ? normalizeSearch(item.text)
+      : normalizeSearch(item.title);
+
+    const secondary = normalizeSearch(item.text);
+    const key = identity + "|" + secondary;
+
+    if (!identity && !secondary) return;
+    if (seen.has(key)) return;
+
+    seen.add(key);
+    result.push(item);
+  });
+
+  return result;
+}
+   async function loadSite() {
+  const [site, supabasePrinciples] = await Promise.all([
+    loadJSON("content/site.json"),
+    loadSupabaseSiteContent("principles")
+  ]);
+
+  if (site) {
+    setText("eyebrow", site.eyebrow);
+    setText("headline", site.headline);
+    setText("intro", site.intro);
+    setText("about-title", site.aboutTitle);
+    setText("about-text", site.aboutText);
+    setText("principles-title", site.principlesTitle);
+    setText("positions-title", site.positionsTitle);
+    setText("archive-title", site.archiveTitle);
+
+    setText(
+      "archive-intro",
+      "Опубликованные материалы, документы и история обновлений проекта."
+    );
+
+    if (site.logo) {
+      const logo = document.getElementById("site-logo");
+      logo.src = assetPath(site.logo);
+      logo.hidden = false;
+      logo.onerror = () => { logo.hidden = true; };
     }
+  }
+
+  const legacyPrinciples =
+    site && Array.isArray(site.principles)
+      ? site.principles
+      : [];
+
+  const principles = mergeStaticItems(
+    legacyPrinciples,
+    supabasePrinciples,
+    "principles"
+  );
+
+  const container = document.getElementById("principles-list");
+  container.replaceChildren();
+
+  if (!principles.length) {
+    container.append(
+      makeElement("p", "empty", "Принципы пока не опубликованы.")
+    );
+    return;
+  }
+
+  principles.forEach((item, index) => {
+    const card = makeElement("article", "principle");
+
+    card.append(
+      makeElement(
+        "div",
+        "principle-number",
+        String(index + 1).padStart(2, "0")
+      ),
+      makeElement("h3", "", item.title || ""),
+      makeElement("p", "", item.text || "")
+    );
+
+    container.append(card);
+  });
+}
 
     async function loadPositions() {
+  const [legacyData, supabaseProvisions] = await Promise.all([
+    (async () => {
       let data = await loadJSON("content/provisions.json");
 
       if (!data) {
         data = await loadJSON("content/positions.json");
       }
 
-      const container = document.getElementById("positions-list");
-      container.replaceChildren();
+      return data;
+    })(),
+    loadSupabaseSiteContent("provisions")
+  ]);
 
-      const items = Array.isArray(data)
-        ? data
-        : data && Array.isArray(data.items)
-          ? data.items
-          : data && Array.isArray(data.positions)
-            ? data.positions
-            : data && Array.isArray(data.provisions)
-              ? data.provisions
-              : [];
+  const container = document.getElementById("positions-list");
+  container.replaceChildren();
 
-      if (!items.length) {
-        container.append(makeElement("p", "empty", "Материалы пока не опубликованы."));
-        return;
-      }
-
-      items.forEach((item, index) => {
-        const row = makeElement("article", "position");
-        const content = document.createElement("div");
-
-        content.append(
-          makeElement("h3", "", item.title || ""),
-          makeElement("p", "", item.text || "")
-        );
-
-        row.append(
-          makeElement("div", "position-number", "§ " + String(index + 1).padStart(2, "0")),
-          content
-        );
-
-        container.append(row);
-      });
-    }
-
-    async function loadQuotes() {
-      const data = await loadJSON("content/quotes.json");
-      const container = document.getElementById("quotes-list");
-      container.replaceChildren();
-
-      const items = Array.isArray(data)
-        ? data
-        : data && Array.isArray(data.items)
-          ? data.items
+  const legacyItems = Array.isArray(legacyData)
+    ? legacyData
+    : legacyData && Array.isArray(legacyData.items)
+      ? legacyData.items
+      : legacyData && Array.isArray(legacyData.positions)
+        ? legacyData.positions
+        : legacyData && Array.isArray(legacyData.provisions)
+          ? legacyData.provisions
           : [];
 
-      if (!items.length) {
-        container.append(makeElement("p", "empty", "Цитаты пока не добавлены."));
-        return;
-      }
+  const items = mergeStaticItems(
+    legacyItems,
+    supabaseProvisions,
+    "provisions"
+  );
 
-      items.forEach(item => {
-        container.append(
-          makeElement("blockquote", "quote", "«" + (item.text || "") + "»")
-        );
-      });
+  if (!items.length) {
+    container.append(
+      makeElement("p", "empty", "Материалы пока не опубликованы.")
+    );
+    return;
+  }
+
+  items.forEach((item, index) => {
+    const row = makeElement("article", "position");
+    const content = document.createElement("div");
+
+    content.append(
+      makeElement("h3", "", item.title || ""),
+      makeElement("p", "", item.text || "")
+    );
+
+    row.append(
+      makeElement(
+        "div",
+        "position-number",
+        "§ " + String(index + 1).padStart(2, "0")
+      ),
+      content
+    );
+
+    container.append(row);
+  });
+}
+    async function loadQuotes() {
+  const [legacyData, supabaseQuotes] = await Promise.all([
+    loadJSON("content/quotes.json"),
+    loadSupabaseSiteContent("quotes")
+  ]);
+
+  const container = document.getElementById("quotes-list");
+  container.replaceChildren();
+
+  const legacyItems = Array.isArray(legacyData)
+    ? legacyData
+    : legacyData && Array.isArray(legacyData.items)
+      ? legacyData.items
+      : [];
+
+  const items = mergeStaticItems(
+    legacyItems,
+    supabaseQuotes,
+    "quotes"
+  );
+
+  if (!items.length) {
+    container.append(
+      makeElement("p", "empty", "Цитаты пока не добавлены.")
+    );
+    return;
+  }
+
+  items.forEach(item => {
+    const quote = makeElement(
+      "blockquote",
+      "quote",
+      "«" + (item.text || "") + "»"
+    );
+
+    if (item.author) {
+      quote.append(
+        makeElement("div", "quote-author", "— " + item.author)
+      );
     }
 
+    container.append(quote);
+  });
+}
 
     /* БЕГУЩАЯ СТРОКА */
 
