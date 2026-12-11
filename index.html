@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -906,6 +907,8 @@
       color: var(--red);
     }
 
+
+
     .legacy-positions {
       margin-top: 45px;
       padding-top: 28px;
@@ -923,7 +926,7 @@
       margin: 0;
       font-size: 15px;
     }
-
+\n    /* БЕГУЩАЯ СТРОКА */
     .ticker {
       overflow: hidden;
       white-space: nowrap;
@@ -1055,6 +1058,10 @@
       text-transform: none;
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-track { animation: none; }
+    }
+
     @media (max-width: 700px) {
       header {
         align-items: flex-start;
@@ -1142,6 +1149,8 @@
     сатирический проект · комитет по ликвидации школьного ученического совета
   </div>
 
+  
+
   <header>
     <a class="brand" href="#home">
       <img id="site-logo" src="" alt="Логотип КЛШ" hidden>
@@ -1212,22 +1221,10 @@
         <div class="section-label">АРХИВНАЯ РЕДАКЦИЯ</div>
         <h3>Формулировки ранней редакции</h3>
         <div class="positions-list">
-          <article class="position">
-            <div class="position-number">§ 01</div>
-            <div><h3>Не сотвори себе председателя.</h3></div>
-          </article>
-          <article class="position">
-            <div class="position-number">§ 02</div>
-            <div><h3>Не принимай единогласие за единство.</h3></div>
-          </article>
-          <article class="position">
-            <div class="position-number">§ 03</div>
-            <div><h3>Не поклоняйся рукотворным идолам.</h3></div>
-          </article>
-          <article class="position">
-            <div class="position-number">§ 04</div>
-            <div><h3>Свободный выбор — основа единогласия.</h3></div>
-          </article>
+          <article class="position"><div class="position-number">§ 01</div><div><h3>Не сотвори себе председателя.</h3></div></article>
+          <article class="position"><div class="position-number">§ 02</div><div><h3>Не принимай единогласие за единство.</h3></div></article>
+          <article class="position"><div class="position-number">§ 03</div><div><h3>Не поклоняйся рукотворным идолам.</h3></div></article>
+          <article class="position"><div class="position-number">§ 04</div><div><h3>Свободный выбор — основа единогласия.</h3></div></article>
         </div>
       </div>
     </section>
@@ -1238,6 +1235,7 @@
       <div class="quotes-grid" id="quotes-list"></div>
     </section>
 
+    
     <section class="content-section" id="interviews">
       <div class="section-label">06 / Свидетельства</div>
       <h2>Интервью</h2>
@@ -1262,13 +1260,7 @@
       <p class="section-text" id="archive-intro">Опубликованные материалы, документы и история обновлений проекта.</p>
 
       <div class="archive-toolbar">
-        <input
-          class="archive-search"
-          id="archive-search"
-          type="search"
-          placeholder="Поиск по названию, номеру, дате, статусу и содержанию..."
-          aria-label="Поиск по архиву"
-        >
+        <input class="archive-search" id="archive-search" type="search" placeholder="Поиск по названию, номеру, дате, статусу и содержанию..." aria-label="Поиск по архиву">
         <button class="archive-action" id="random-record" type="button">Открыть случайный документ</button>
       </div>
 
@@ -1294,13 +1286,7 @@
       </p>
 
       <div class="registry-toolbar">
-        <input
-          class="registry-search"
-          id="registry-search"
-          type="search"
-          placeholder="Поиск по реестру..."
-          aria-label="Поиск по реестру документов"
-        >
+        <input class="registry-search" id="registry-search" type="search" placeholder="Поиск по реестру..." aria-label="Поиск по реестру документов">
       </div>
 
       <div class="registry-toolbar" id="registry-filters">
@@ -1350,7 +1336,7 @@
     <section class="statistics-section" id="statistics">
       <div class="statistics-inner">
         <div>
-          <div class="statistics-title">Состояние архива</div>
+          <div class="statistics-title">09 / Состояние архива</div>
           <h2 class="statistics-heading">Сводка комитета</h2>
 
           <div class="statistics-grid">
@@ -1373,12 +1359,7 @@
           </div>
         </div>
 
-        <img
-          class="statistics-seal"
-          src="https://raw.githubusercontent.com/klshcomiteeet-rgb/klsh-site/main/uploads/IMG_4444.PNG"
-          alt="Печать КЛШ"
-          loading="lazy"
-        >
+        <img class="statistics-seal" src="https://raw.githubusercontent.com/klshcomiteeet-rgb/klsh-site/main/uploads/IMG_4444.PNG" alt="Печать КЛШ" loading="lazy">
       </div>
     </section>
   </main>
@@ -1420,460 +1401,243 @@
   <footer>
     <span><strong>КЛШ</strong> · Комитет по ликвидации школьного ученического совета</span>
     <span>Документ подлежит сохранению</span>
-    <span>
-      <a class="telegram-link" href="https://t.me/KLSH_com" target="_blank" rel="noopener noreferrer">
-        Информационный канал проекта ↗
-      </a>
-    </span>
-    <p class="disclaimer">
-      КЛШ — сатирический и развлекательный проект, созданный в юмористических целях.
-      Все представленные материалы, заявления, образы и формулировки являются частью
-      художественной концепции проекта. Сайт не представляет собой официальный орган
-      управления, не обладает административными полномочиями и не претендует на статус
-      официального источника информации.
-    </p>
+    <span><a class="telegram-link" href="https://t.me/KLSH_com" target="_blank" rel="noopener noreferrer">Информационный канал проекта ↗</a></span>
+    <p class="disclaimer">КЛШ — сатирический и развлекательный проект, созданный в юмористических целях. Все представленные материалы, заявления, образы и формулировки являются частью художественной концепции проекта. Сайт не представляет собой официальный орган управления, не обладает административными полномочиями и не претендует на статус официального источника информации.</p>
   </footer>
 
-<script>
-"use strict";
-
-/* =========================================================
-   1. НАСТРОЙКИ
-========================================================= */
-
-const REPO = "klshcomiteeet-rgb/klsh-site";
-const BRANCH = "main";
-const SITE_PREFIX = "/klsh-site";
-
-const UPDATE_INTERVAL = 60000;
-const FOLDER_LISTING_INTERVAL = 10 * 60 * 1000;
-const AUTO_ARCHIVE_AFTER = 24 * 60 * 60 * 1000;
-
-const SUPABASE_URL = "https://tdmqrgmtdrarleskllhf.supabase.co";
-const SUPABASE_KEY = "sb_publishable_rs_jYfJrbVLag7qeuAOWtg__t_K7Tb9";
-
-let allUpdates = [];
-let archiveRecords = [];
-let interviewRecords = [];
-let publicPolls = [];
-
-let activeArchiveCategory = "all";
-let activeRegistryCategory = "all";
-
-let knownUpdateIds = null;
-let knownArchiveIds = null;
-let refreshRunning = false;
-
-let noticeHideTimer = null;
-let generalNoticeTimer = null;
-let watcherTimer = null;
-let noticeIsVisible = false;
-
-const folderListingCache = new Map();
-const folderListingRetryAfter = new Map();
-
-const categoryNames = {
-  exposures: "РАЗОБЛАЧЕНИЕ",
-  cases: "ДЕЛО КОМИТЕТА",
-  documents: "ПОСТАНОВЛЕНИЕ",
-  updates: "ИСТОРИЯ ОБНОВЛЕНИЙ",
-  interviews: "ИНТЕРВЬЮ"
-};
-
-
-/* =========================================================
-   2. ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
-========================================================= */
-
-function assetPath(path) {
-  if (!path) return "";
-
-  if (/^https?:\/\//i.test(path)) return path;
-  if (path.startsWith("/klsh-site/")) return path;
-  if (path.startsWith("/uploads/")) return SITE_PREFIX + path;
-  if (path.startsWith("uploads/")) return SITE_PREFIX + "/" + path;
-  if (path.startsWith("/")) return SITE_PREFIX + path;
-
-  return SITE_PREFIX + "/" + path.replace(/^\.?\//, "");
-}
-
-function makeElement(tag, className, text) {
-  const element = document.createElement(tag);
-
-  if (className) {
-    element.className = className;
-  }
-
-  if (text !== undefined && text !== null) {
-    element.textContent = text;
-  }
-
-  return element;
-}
-
-function setText(id, value) {
-  const element = document.getElementById(id);
-
-  if (
-    element &&
-    value !== undefined &&
-    value !== null &&
-    value !== ""
-  ) {
-    element.textContent = value;
-  }
-}
-
-function safeStorageGet(key) {
-  try {
-    return localStorage.getItem(key);
-  } catch {
-    return null;
-  }
-}
-
-function safeStorageSet(key, value) {
-  try {
-    localStorage.setItem(key, value);
-  } catch {
-    // Сайт работает и без localStorage.
-  }
-}
-
-function normalizeSearch(value) {
-  return String(value || "")
-    .toLowerCase()
-    .replace(/ё/g, "е")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function firstValue(...values) {
-  return values.find(value =>
-    value !== undefined &&
-    value !== null &&
-    String(value).trim() !== ""
-  );
-}
-
-
-/* =========================================================
-   3. НОРМАЛИЗАЦИЯ КАТЕГОРИЙ
-========================================================= */
-
-function getCategory(item) {
-  if (!item) return "documents";
-
-  const raw = firstValue(
-    item.archiveCategory,
-    item.categoryKey,
-    item.category,
-    item.Category,
-    item["Категория"]
-  );
-
-  const value = normalizeSearch(raw || "documents");
-
-  const aliases = {
-    "разоблачения": "exposures",
-    "разоблачение": "exposures",
-    "exposures": "exposures",
-    "exposure": "exposures",
-
-    "дела": "cases",
-    "дело": "cases",
-    "дело комитета": "cases",
-    "дела комитета": "cases",
-    "cases": "cases",
-    "case": "cases",
-
-    "постановления": "documents",
-    "постановление": "documents",
-    "документы": "documents",
-    "документ": "documents",
-    "documents": "documents",
-    "document": "documents",
-
-    "обновления": "updates",
-    "обновление": "updates",
-    "журнал обновлений": "updates",
-    "updates": "updates",
-    "update": "updates",
-
-    "интервью": "interviews",
-    "interviews": "interviews",
-    "interview": "interviews"
-  };
-
-  return aliases[value] || value;
-}
-
-
-/* =========================================================
-   4. ДАТЫ И АВТОМАТИЧЕСКИЙ АРХИВ
-========================================================= */
-
-/*
-  Приоритет времени:
-  1. created_at из Supabase;
-  2. published_at;
-  3. createdAt / publishedAt;
-  4. дата документа.
-
-  Если у GitHub-файла нет времени создания, используется его дата.
-  Это не позволяет старым записям без created_at оставаться в журнале навсегда.
-*/
-
-function parsePublicationDate(value) {
-  if (!value) return null;
-
-  if (typeof value === "number") {
-    return Number.isFinite(value) ? value : null;
-  }
-
-  const text = String(value).trim();
-
-  if (!text) return null;
-
-  // Формат ДД.ММ.ГГГГ
-  const russianDate = text.match(/^(\d{1,2})[./](\d{1,2})[./](\d{4})$/);
-
-  if (russianDate) {
-    const day = Number(russianDate[1]);
-    const month = Number(russianDate[2]) - 1;
-    const year = Number(russianDate[3]);
-
-    const date = new Date(year, month, day);
-
-    return Number.isFinite(date.getTime())
-      ? date.getTime()
-      : null;
-  }
-
-  const timestamp = new Date(text).getTime();
-
-  return Number.isFinite(timestamp) ? timestamp : null;
-}
-
-function getPublicationTimestamp(item) {
-  if (!item) return null;
-
-  const exactTimestamp = firstValue(
-    item.created_at,
-    item.published_at,
-    item.createdAt,
-    item.publishedAt
-  );
-
-  if (exactTimestamp) {
-    const parsed = parsePublicationDate(exactTimestamp);
-
-    if (parsed !== null) return parsed;
-  }
-
-  const dateValue = firstValue(
-    item.date,
-    item.Date,
-    item.publication_date
-  );
-
-  return parsePublicationDate(dateValue);
-}
-
-function isOlderThanArchiveLimit(item) {
-  const timestamp = getPublicationTimestamp(item);
-
-  if (timestamp === null) {
-    return false;
-  }
-
-  return Date.now() - timestamp >= AUTO_ARCHIVE_AFTER;
-}
-
-function sortByDate(items) {
-  return [...items].sort((a, b) => {
-    const first = getPublicationTimestamp(a) || 0;
-    const second = getPublicationTimestamp(b) || 0;
-
-    return second - first;
-  });
-}
-
-function getRecordNumber(item, index) {
-  return firstValue(
-    item.number,
-    item.Number,
-    item["Число"],
-    "КЛШ-" + String(index + 1).padStart(3, "0")
-  );
-}
-
-function getItemId(item) {
-  return [
-    getCategory(item),
-    normalizeSearch(item.number || item.Number || ""),
-    normalizeSearch(item.title || item.Title || ""),
-    String(item.date || item.Date || "").slice(0, 10)
-  ].join("|");
-}
-
-function getIds(items) {
-  return items
-    .map(getItemId)
-    .filter(Boolean)
-    .sort();
-}
-
-
-/* =========================================================
-   5. ЗАГРУЗКА JSON И GITHUB
-========================================================= */
-
-async function loadJSON(path) {
-  try {
-    const response = await fetch("./" + path + "?v=" + Date.now(), {
-      cache: "no-store"
-    });
-
-    if (!response.ok) {
-      throw new Error("Не удалось загрузить " + path);
+  <script>
+    "use strict";
+
+    /* ОСНОВНЫЕ НАСТРОЙКИ */
+
+    const REPO = "klshcomiteeet-rgb/klsh-site";
+    const BRANCH = "main";
+    const SITE_PREFIX = "/klsh-site";
+    const UPDATE_INTERVAL = 60000;
+    const FOLDER_LISTING_INTERVAL = 10 * 60 * 1000;
+    const AUTO_ARCHIVE_AFTER = 24 * 60 * 60 * 1000;
+
+    // Публичный ключ Supabase предназначен для клиентского доступа с RLS.
+    // Секретные ключи service_role на сайт добавлять нельзя.
+    const SUPABASE_URL = "https://tdmqrgmtdrarleskllhf.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_rs_jYfJrbVLag7qeuAOWtg__t_K7Tb9";
+
+    let allUpdates = [];
+    let archiveRecords = [];
+    let interviewRecords = [];
+    let publicPolls = [];
+    let activeArchiveCategory = "all";
+    let activeRegistryCategory = "all";
+
+    let knownUpdateIds = null;
+    let knownArchiveIds = null;
+    let refreshRunning = false;
+    let noticeHideTimer = null;
+    let generalNoticeTimer = null;
+    let watcherTimer = null;
+    let noticeIsVisible = false;
+
+    const categoryNames = {
+      exposures: "РАЗОБЛАЧЕНИЕ",
+      cases: "ДЕЛО КОМИТЕТА",
+      documents: "ПОСТАНОВЛЕНИЕ",
+      updates: "ИСТОРИЯ ОБНОВЛЕНИЙ",
+      interviews: "ИНТЕРВЬЮ"
+    };
+
+    /* ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ */
+
+    function assetPath(path) {
+      if (!path) return "";
+      if (/^https?:\/\//i.test(path)) return path;
+      if (path.startsWith("/klsh-site/")) return path;
+      if (path.startsWith("/uploads/")) return SITE_PREFIX + path;
+      if (path.startsWith("uploads/")) return SITE_PREFIX + "/" + path;
+      if (path.startsWith("/")) return SITE_PREFIX + path;
+      return SITE_PREFIX + "/" + path.replace(/^\.?\//, "");
     }
 
-    return await response.json();
-  } catch (error) {
-    console.warn(error);
-    return null;
-  }
-}
-
-async function getGitHubFolder(path) {
-  const cached = folderListingCache.get(path);
-
-  if (
-    cached &&
-    Date.now() - cached.loadedAt < FOLDER_LISTING_INTERVAL
-  ) {
-    return cached.files;
-  }
-
-  const retryAfter = folderListingRetryAfter.get(path) || 0;
-
-  if (Date.now() < retryAfter) {
-    if (cached) return cached.files;
-
-    throw new Error("Временная пауза перед повторным запросом папки " + path);
-  }
-
-  const url =
-    "https://api.github.com/repos/" +
-    REPO +
-    "/contents/" +
-    path +
-    "?ref=" +
-    BRANCH +
-    "&_=" +
-    Date.now();
-
-  const response = await fetch(url, {
-    cache: "no-store",
-    headers: {
-      "Accept": "application/vnd.github+json"
-    }
-  });
-
-  if (!response.ok) {
-    folderListingRetryAfter.set(
-      path,
-      Date.now() + FOLDER_LISTING_INTERVAL
-    );
-
-    if (cached) {
-      cached.loadedAt = Date.now();
-      return cached.files;
+    function makeElement(tag, className, text) {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      if (text !== undefined && text !== null) {
+        element.textContent = text;
+      }
+      return element;
     }
 
-    throw new Error("Не удалось получить папку " + path);
-  }
+    function setText(id, value) {
+      const element = document.getElementById(id);
+      if (element && value !== undefined && value !== null && value !== "") {
+        element.textContent = value;
+      }
+    }
 
-  const result = await response.json();
-  const files = Array.isArray(result) ? result : [];
-
-  folderListingCache.set(path, {
-    files,
-    loadedAt: Date.now()
-  });
-
-  folderListingRetryAfter.delete(path);
-
-  return files;
-}
-
-async function readJsonFiles(files) {
-  const jsonFiles = files.filter(file =>
-    file.type === "file" &&
-    file.name.toLowerCase().endsWith(".json")
-  );
-
-  const results = await Promise.all(
-    jsonFiles.map(async file => {
+    function safeStorageGet(key) {
       try {
-        const response = await fetch(
-          file.download_url + "?_=" + Date.now(),
-          { cache: "no-store" }
-        );
-
-        if (!response.ok) return null;
-
-        const data = await response.json();
-
-        return {
-          ...data,
-          _filename: file.name,
-          _slug: file.name.replace(/\.json$/i, ""),
-          _source: "github"
-        };
-      } catch (error) {
-        console.warn("Ошибка чтения файла:", file.name, error);
+        return localStorage.getItem(key);
+      } catch {
         return null;
       }
-    })
-  );
-
-  return results.filter(Boolean);
-}
-
-async function loadFolder(path) {
-  const files = await getGitHubFolder(path);
-  return await readJsonFiles(files);
-}
-
-
-/* =========================================================
-   6. SUPABASE
-========================================================= */
-
-async function supabaseGet(table, query) {
-  const response = await fetch(
-    SUPABASE_URL + "/rest/v1/" + table + "?" + query,
-    {
-      headers: {
-        "apikey": SUPABASE_KEY,
-        "Authorization": "Bearer " + SUPABASE_KEY
-      },
-      cache: "no-store"
     }
-  );
 
-  if (!response.ok) {
-    const details = await response.text();
+    function safeStorageSet(key, value) {
+      try {
+        localStorage.setItem(key, value);
+      } catch {
+        // Сайт продолжает работать и без localStorage.
+      }
+    }
 
-    throw new Error("Supabase " + table + ": " + details);
-  }
+    function normalizeSearch(value) {
+      return String(value || "")
+        .toLowerCase()
+        .replace(/ё/g, "е")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
 
-  return await response.json();
-}
+    function getCategory(item) {
+      const raw = item.archiveCategory || item.categoryKey || item.category || "documents";
+      const value = String(raw).toLowerCase().trim();
+      const aliases = {
+        "разоблачения": "exposures",
+        "разоблачение": "exposures",
+        "дела": "cases",
+        "дело комитета": "cases",
+        "постановления": "documents",
+        "документы": "documents",
+        "обновления": "updates",
+        "интервью": "interviews"
+      };
+      return aliases[value] || value;
+    }
 
-async function loadSupabaseSiteContent(key) {
+    function getRecordNumber(item, index) {
+      return item.number || "КЛШ-" + String(index + 1).padStart(3, "0");
+    }
+
+    function getItemId(item) {
+      return String(item._slug || item.number || item.slug || item.title || "");
+    }
+
+    function getIds(items) {
+      return items.map(getItemId).filter(Boolean).sort();
+    }
+
+    function sortByDate(items) {
+      return [...items].sort((a, b) => {
+        const first = new Date(a.date || 0).getTime() || 0;
+        const second = new Date(b.date || 0).getTime() || 0;
+        return second - first;
+      });
+    }
+
+    /* ЗАГРУЗКА JSON И GITHUB */
+
+    async function loadJSON(path) {
+      try {
+        const response = await fetch("./" + path + "?v=" + Date.now(), {
+          cache: "no-store"
+        });
+
+        if (!response.ok) {
+          throw new Error("Не удалось загрузить " + path);
+        }
+
+        return await response.json();
+      } catch (error) {
+        console.warn(error);
+        return null;
+      }
+    }
+
+    async function getGitHubFolder(path) {
+      const cached = folderListingCache.get(path);
+      if (cached && Date.now() - cached.loadedAt < FOLDER_LISTING_INTERVAL) {
+        return cached.files;
+      }
+
+      const retryAfter = folderListingRetryAfter.get(path) || 0;
+      if (Date.now() < retryAfter) {
+        if (cached) return cached.files;
+        throw new Error("Временная пауза перед повторным запросом папки " + path);
+      }
+
+      const url =
+        "https://api.github.com/repos/" +
+        REPO +
+        "/contents/" +
+        path +
+        "?ref=" +
+        BRANCH +
+        "&_=" +
+        Date.now();
+
+      const response = await fetch(url, {
+        cache: "no-store",
+        headers: {
+          "Accept": "application/vnd.github+json"
+        }
+      });
+
+      if (!response.ok) {
+        folderListingRetryAfter.set(path, Date.now() + FOLDER_LISTING_INTERVAL);
+        if (cached) {
+          cached.loadedAt = Date.now();
+          return cached.files;
+        }
+        throw new Error("Не удалось получить папку " + path);
+      }
+
+      const result = await response.json();
+      const files = Array.isArray(result) ? result : [];
+      folderListingCache.set(path, { files, loadedAt: Date.now() });
+      folderListingRetryAfter.delete(path);
+      return files;
+    }
+
+    async function readJsonFiles(files) {
+      const jsonFiles = files.filter(file =>
+        file.type === "file" &&
+        file.name.toLowerCase().endsWith(".json")
+      );
+
+      const results = await Promise.all(
+        jsonFiles.map(async file => {
+          try {
+            const response = await fetch(
+              file.download_url + "?_=" + Date.now(),
+              { cache: "no-store" }
+            );
+
+            if (!response.ok) return null;
+
+            const data = await response.json();
+
+            return {
+              ...data,
+              _filename: file.name,
+              _slug: file.name.replace(/\.json$/i, "")
+            };
+          } catch (error) {
+            console.warn("Ошибка чтения файла:", file.name, error);
+            return null;
+          }
+        })
+      );
+
+      return results.filter(Boolean);
+    }
+
+    async function loadFolder(path) {
+      const files = await getGitHubFolder(path);
+      return await readJsonFiles(files);
+    }
+
+    /* ДАННЫЕ САЙТА */
+
+    async function loadSupabaseSiteContent(key) {
   try {
     const rows = await supabaseGet(
       "site_content",
@@ -1891,42 +1655,10 @@ async function loadSupabaseSiteContent(key) {
 
     return [];
   } catch (error) {
-    console.warn(
-      "Не удалось загрузить site_content (" + key + "):",
-      error
-    );
-
+    console.warn("Не удалось загрузить site_content (" + key + "):", error);
     return [];
   }
 }
-
-async function loadSupabasePublications() {
-  try {
-    const rows = await supabaseGet(
-      "content_items",
-      "select=*&published=eq.true&order=created_at.desc"
-    );
-
-    return rows.map(item => ({
-      ...item,
-      _source: "supabase",
-      _slug: item.id ? "supabase-" + item.id : undefined,
-      archiveCategory: item.category
-    }));
-  } catch (error) {
-    console.warn(
-      "Supabase публикации недоступны; продолжаем с GitHub:",
-      error
-    );
-
-    return [];
-  }
-}
-
-
-/* =========================================================
-   7. ОБЪЕДИНЕНИЕ СТАТИЧЕСКИХ МАТЕРИАЛОВ
-========================================================= */
 
 function mergeStaticItems(legacyItems, supabaseItems, type) {
   const result = [];
@@ -1951,13 +1683,7 @@ function mergeStaticItems(legacyItems, supabaseItems, type) {
 
   return result;
 }
-
-
-/* =========================================================
-   8. ДАННЫЕ САЙТА
-========================================================= */
-
-async function loadSite() {
+   async function loadSite() {
   const [site, supabasePrinciples] = await Promise.all([
     loadJSON("content/site.json"),
     loadSupabaseSiteContent("principles")
@@ -1973,14 +1699,16 @@ async function loadSite() {
     setText("positions-title", site.positionsTitle);
     setText("archive-title", site.archiveTitle);
 
+    setText(
+      "archive-intro",
+      "Опубликованные материалы, документы и история обновлений проекта."
+    );
+
     if (site.logo) {
       const logo = document.getElementById("site-logo");
-
       logo.src = assetPath(site.logo);
       logo.hidden = false;
-      logo.onerror = () => {
-        logo.hidden = true;
-      };
+      logo.onerror = () => { logo.hidden = true; };
     }
   }
 
@@ -2022,7 +1750,7 @@ async function loadSite() {
   });
 }
 
-async function loadPositions() {
+    async function loadPositions() {
   const [legacyData, supabaseProvisions] = await Promise.all([
     (async () => {
       let data = await loadJSON("content/provisions.json");
@@ -2083,8 +1811,7 @@ async function loadPositions() {
     container.append(row);
   });
 }
-
-async function loadQuotes() {
+    async function loadQuotes() {
   const [legacyData, supabaseQuotes] = await Promise.all([
     loadJSON("content/quotes.json"),
     loadSupabaseSiteContent("quotes")
@@ -2129,478 +1856,472 @@ async function loadQuotes() {
   });
 }
 
+  
 
-/* =========================================================
-   9. УВЕДОМЛЕНИЯ
-========================================================= */
+    /* УВЕДОМЛЕНИЯ */
 
-const notificationGroups = {
-  opening: [
-    "И да будет записано в книгу памяти",
-    "Врата открыты для ищущих",
-    "И вошёл свидетель в пределы архива",
-    "Да начнётся новое свидетельство",
-    "Всякий входящий оставляет след",
-    "Доступ к материалам разрешён",
-    "И было отмечено присутствие",
-    "Центральный комитет приветствует свидетеля",
-    "Наблюдатель прибыл",
-    "Книга открыта. Запись продолжается",
-    "Всё начинается с ознакомления",
-    "Да откроется архив перед глазами",
-    "Свидетель допущен к материалам",
-    "И увидел комитет, что посетитель вошёл",
-    "Присутствие зафиксировано. Добро пожаловать"
-  ],
+    const notificationGroups = {
+      opening: [
+        "И да будет записано в книгу памяти",
+        "Врата открыты для ищущих",
+        "И вошёл свидетель в пределы архива",
+        "Да начнётся новое свидетельство",
+        "Всякий входящий оставляет след",
+        "Доступ к материалам разрешён",
+        "И было отмечено присутствие",
+        "Центральный комитет приветствует свидетеля",
+        "Наблюдатель прибыл",
+        "Книга открыта. Запись продолжается",
+        "Всё начинается с ознакомления",
+        "Да откроется архив перед глазами",
+        "Свидетель допущен к материалам",
+        "И увидел комитет, что посетитель вошёл",
+        "Присутствие зафиксировано. Добро пожаловать"
+      ],
 
-  document: [
-    "И увидел я, что запись внесена",
-    "Новая глава внесена в летопись",
-    "И было положено свидетельство на стол комиссии",
-    "Постановление обрело письменную форму",
-    "Да будет известно всем заинтересованным",
-    "Запись завершена. Печать поставлена",
-    "Ещё одно свидетельство против забвения",
-    "И открылся новый лист архивной книги",
-    "Документ получил статус официального",
-    "Слова обрели постоянное место в архиве",
-    "Написанное не подлежит забвению",
-    "Комиссия постановила: сохранить",
-    "Свидетельство принято и запечатано",
-    "И да будет сей документ доступен свидетелям",
-    "Новая запись утверждена центральным комитетом"
-  ],
+      document: [
+        "И увидел я, что запись внесена",
+        "Новая глава внесена в летопись",
+        "И было положено свидетельство на стол комиссии",
+        "Постановление обрело письменную форму",
+        "Да будет известно всем заинтересованным",
+        "Запись завершена. Печать поставлена",
+        "Ещё одно свидетельство против забвения",
+        "И открылся новый лист архивной книги",
+        "Документ получил статус официального",
+        "Слова обрели постоянное место в архиве",
+        "Написанное не подлежит забвению",
+        "Комиссия постановила: сохранить",
+        "Свидетельство принято и запечатано",
+        "И да будет сей документ доступен свидетелям",
+        "Новая запись утверждена центральным комитетом"
+      ],
 
-  archive: [
-    "Ничто не сокрыто, что не открылось бы",
-    "Книга памяти пополнена новыми свидетельствами",
-    "Архив расширен. История продолжается",
-    "И открылось то, что прежде было сокрыто",
-    "Новые сведения внесены в общий реестр",
-    "Пыль стряхнута. Записи восстановлены",
-    "Забытое возвращается в письменный оборот",
-    "Сокрытое обретает своё место",
-    "Архив не знает окончательной редакции",
-    "И прибавилось свидетельств в книге",
-    "Материалы систематизированы и сохранены",
-    "Новая информация достигла хранилища",
-    "Ни одна запись не должна исчезнуть",
-    "Реестр дополнен. Доступ открыт",
-    "История получила продолжение"
-  ],
+      archive: [
+        "Ничто не сокрыто, что не открылось бы",
+        "Книга памяти пополнена новыми свидетельствами",
+        "Архив расширен. История продолжается",
+        "И открылось то, что прежде было сокрыто",
+        "Новые сведения внесены в общий реестр",
+        "Пыль стряхнута. Записи восстановлены",
+        "Забытое возвращается в письменный оборот",
+        "Сокрытое обретает своё место",
+        "Архив не знает окончательной редакции",
+        "И прибавилось свидетельств в книге",
+        "Материалы систематизированы и сохранены",
+        "Новая информация достигла хранилища",
+        "Ни одна запись не должна исчезнуть",
+        "Реестр дополнен. Доступ открыт",
+        "История получила продолжение"
+      ],
 
-  general: [
-    "Око видит. Комитет помнит",
-    "Порядок есть порядок",
-    "Истина не нуждается в разрешении",
-    "Всякая система однажды отвечает за свои действия",
-    "Комитет продолжает свою деятельность",
-    "Помни о том, что написано",
-    "История наблюдает за своими участниками",
-    "Никакое дело не забыто",
-    "Глаз обращён на происходящее",
-    "Память комитета не имеет срока давности",
-    "Да свершится записанное",
-    "Свидетели приходят и уходят. Записи остаются",
-    "Ничто не происходит вне внимания",
-    "Центральный комитет не дремлет",
-    "Каждому делу — своё место в истории",
-    "Молчание не является доказательством отсутствия",
-    "Пусть свидетельство пребудет в веках",
-    "Система функционирует в штатном режиме",
-    "За каждой записью стоит свидетель",
-    "Комитет помнит даже то, что забыли вы"
-  ],
+      general: [
+        "Око видит. Комитет помнит",
+        "Порядок есть порядок",
+        "Истина не нуждается в разрешении",
+        "Всякая система однажды отвечает за свои действия",
+        "Комитет продолжает свою деятельность",
+        "Помни о том, что написано",
+        "История наблюдает за своими участниками",
+        "Никакое дело не забыто",
+        "Глаз обращён на происходящее",
+        "Память комитета не имеет срока давности",
+        "Да свершится записанное",
+        "Свидетели приходят и уходят. Записи остаются",
+        "Ничто не происходит вне внимания",
+        "Центральный комитет не дремлет",
+        "Каждому делу — своё место в истории",
+        "Молчание не является доказательством отсутствия",
+        "Пусть свидетельство пребудет в веках",
+        "Система функционирует в штатном режиме",
+        "За каждой записью стоит свидетель",
+        "Комитет помнит даже то, что забыли вы"
+      ],
 
-  warning: [
-    "Бодрствуйте, ибо не знаете часа",
-    "Внимание. Порядок подлежит пересмотру",
-    "Ибо близок час свидетельства",
-    "Настоящее сообщение требует ознакомления",
-    "Да не останется никто неосведомлённым",
-    "Обнаружено отклонение от установленного порядка",
-    "И будет раскрыто сокрытое",
-    "Внимание. Комиссия приступила к рассмотрению",
-    "Не всякое молчание является согласием",
-    "Последующее уведомление отменяет предыдущее",
-    "Свидетели предупреждены. Записи сохранены",
-    "И содрогнётся установленный порядок",
-    "Доступ к отдельным материалам временно ограничен",
-    "Внимание. Изменения вступили в силу",
-    "Да будет услышано последнее предупреждение",
-    "Старое постановление более не действительно",
-    "Не пренебрегайте опубликованным свидетельством",
-    "Настоящее положение требует внимания всех свидетелей",
-    "И наступит время дать ответ за содеянное",
-    "Внимание. Центральный комитет сделал заявление"
-  ]
-};
+      warning: [
+        "Бодрствуйте, ибо не знаете часа",
+        "Внимание. Порядок подлежит пересмотру",
+        "Ибо близок час свидетельства",
+        "Настоящее сообщение требует ознакомления",
+        "Да не останется никто неосведомлённым",
+        "Обнаружено отклонение от установленного порядка",
+        "И будет раскрыто сокрытое",
+        "Внимание. Комиссия приступила к рассмотрению",
+        "Не всякое молчание является согласием",
+        "Последующее уведомление отменяет предыдущее",
+        "Свидетели предупреждены. Записи сохранены",
+        "И содрогнётся установленный порядок",
+        "Доступ к отдельным материалам временно ограничен",
+        "Внимание. Изменения вступили в силу",
+        "Да будет услышано последнее предупреждение",
+        "Старое постановление более не действительно",
+        "Не пренебрегайте опубликованным свидетельством",
+        "Настоящее положение требует внимания всех свидетелей",
+        "И наступит время дать ответ за содеянное",
+        "Внимание. Центральный комитет сделал заявление"
+      ]
+    };
 
-const noticePopup = document.getElementById("notice-popup");
-const noticeMessage = document.getElementById("notice-message");
-const noticeLabel = document.getElementById("notice-label");
-const noticeClose = document.getElementById("notice-close");
+    const noticePopup = document.getElementById("notice-popup");
+    const noticeMessage = document.getElementById("notice-message");
+    const noticeLabel = document.getElementById("notice-label");
+    const noticeClose = document.getElementById("notice-close");
 
-function choosePhrase(group) {
-  const phrases = notificationGroups[group] || [];
+    function choosePhrase(group) {
+      const phrases = notificationGroups[group] || [];
+      if (!phrases.length) return "";
 
-  if (!phrases.length) return "";
+      const lastPhrase = safeStorageGet("klsh-last-notice");
+      const available = phrases.filter(phrase => phrase !== lastPhrase);
+      const selection = available.length ? available : phrases;
+      const phrase = selection[Math.floor(Math.random() * selection.length)];
 
-  const lastPhrase = safeStorageGet("klsh-last-notice");
-  const available = phrases.filter(phrase => phrase !== lastPhrase);
-  const selection = available.length ? available : phrases;
+      safeStorageSet("klsh-last-notice", phrase);
+      return phrase;
+    }
 
-  const phrase = selection[
-    Math.floor(Math.random() * selection.length)
-  ];
+    function showNotice(group, customMessage) {
+      if (noticeIsVisible || document.hidden) return false;
 
-  safeStorageSet("klsh-last-notice", phrase);
+      const labels = {
+        opening: "Первое посещение",
+        document: "Новый документ",
+        archive: "Пополнение архива",
+        general: "Сообщение комитета",
+        warning: "Важное уведомление"
+      };
 
-  return phrase;
-}
+      const phrase = customMessage || choosePhrase(group);
+      if (!phrase) return false;
 
-function showNotice(group, customMessage) {
-  if (noticeIsVisible || document.hidden) return false;
+      noticeLabel.textContent = labels[group] || "Сообщение комитета";
+      noticeMessage.textContent = phrase;
+      noticePopup.classList.add("visible");
+      noticeIsVisible = true;
 
-  const labels = {
-    opening: "Первое посещение",
-    document: "Новый документ",
-    archive: "Пополнение архива",
-    general: "Сообщение комитета",
-    warning: "Важное уведомление"
-  };
+      clearTimeout(noticeHideTimer);
+      noticeHideTimer = setTimeout(hideNotice, 6000);
 
-  const phrase = customMessage || choosePhrase(group);
+      return true;
+    }
 
-  if (!phrase) return false;
+    function hideNotice() {
+      noticePopup.classList.remove("visible");
+      noticeIsVisible = false;
+      clearTimeout(noticeHideTimer);
+    }
 
-  noticeLabel.textContent = labels[group] || "Сообщение комитета";
-  noticeMessage.textContent = phrase;
+    noticeClose.addEventListener("click", hideNotice);
 
-  noticePopup.classList.add("visible");
-  noticeIsVisible = true;
+    function startGeneralNotices() {
+      clearTimeout(generalNoticeTimer);
 
-  clearTimeout(noticeHideTimer);
-  noticeHideTimer = setTimeout(hideNotice, 6000);
+      function scheduleNext() {
+        generalNoticeTimer = setTimeout(() => {
+          if (
+            !document.hidden &&
+            !noticeIsVisible &&
+            !document.body.classList.contains("record-open")
+          ) {
+            showNotice("general");
+          }
 
-  return true;
-}
-
-function hideNotice() {
-  noticePopup.classList.remove("visible");
-  noticeIsVisible = false;
-
-  clearTimeout(noticeHideTimer);
-}
-
-noticeClose.addEventListener("click", hideNotice);
-
-function startGeneralNotices() {
-  clearTimeout(generalNoticeTimer);
-
-  function scheduleNext() {
-    generalNoticeTimer = setTimeout(() => {
-      if (
-        !document.hidden &&
-        !noticeIsVisible &&
-        !document.body.classList.contains("record-open")
-      ) {
-        showNotice("general");
+          scheduleNext();
+        }, 45000 + Math.random() * 45000);
       }
 
       scheduleNext();
-    }, 45000 + Math.random() * 45000);
-  }
-
-  scheduleNext();
-}
-
-
-/* =========================================================
-   10. ЖУРНАЛ ОБНОВЛЕНИЙ
-========================================================= */
-
-function renderUpdates() {
-  const container = document.getElementById("updates-list");
-  container.replaceChildren();
-
-  const activeUpdates = sortByDate(
-    allUpdates.filter(item => !isOlderThanArchiveLimit(item))
-  );
-
-  if (!activeUpdates.length) {
-    container.append(
-      makeElement("p", "empty", "Записей пока нет.")
-    );
-
-    return;
-  }
-
-  activeUpdates.forEach(item => {
-    const card = makeElement("article", "update");
-
-    card.append(
-      makeElement(
-        "div",
-        "update-meta",
-        (item.date || "") + " · " +
-          (item.categoryLabel ||
-            categoryNames[getCategory(item)] ||
-            "ОБНОВЛЕНИЕ")
-      ),
-      makeElement("h3", "", item.title || "Без заголовка"),
-      makeElement("p", "", item.text || item.preview || "")
-    );
-
-    if (item.image) {
-      const image = document.createElement("img");
-
-      image.src = assetPath(item.image);
-      image.alt = item.title || "Фотография к обновлению";
-      image.loading = "lazy";
-      image.onerror = () => image.remove();
-
-      card.append(image);
     }
 
-    container.append(card);
-  });
-}
+    /* ЖУРНАЛ ОБНОВЛЕНИЙ */
 
-
-/* =========================================================
-   11. ИНТЕРВЬЮ
-========================================================= */
-
-function renderInterviews() {
-  const container = document.getElementById("interviews-list");
-
-  if (!container) return;
-
-  container.replaceChildren();
-
-  if (!interviewRecords.length) {
-    container.append(
-      makeElement("p", "empty", "Опубликованных интервью пока нет.")
-    );
-
-    return;
-  }
-
-  sortByDate(interviewRecords).forEach(item => {
-    const card = makeElement("article", "interview-card");
-
-    card.append(
-      makeElement(
-        "div",
-        "interview-meta",
-        (item.date || "ДАТА НЕ УКАЗАНА") + " · ИНТЕРВЬЮ"
-      ),
-      makeElement(
-        "h3",
-        "",
-        item.title || "Интервью без заголовка"
-      ),
-      makeElement(
-        "p",
-        "",
-        item.preview || item.summary || ""
-      )
-    );
-
-    if (item.image) {
-      const image = document.createElement("img");
-
-      image.src = assetPath(item.image);
-      image.alt = item.title || "Изображение к интервью";
-      image.loading = "lazy";
-
-      image.style.cssText =
-        "display:block;width:100%;max-height:380px;object-fit:contain;margin-top:16px;";
-
-      image.onerror = () => image.remove();
-
-      card.append(image);
+    function isOlderThanArchiveLimit(item) {
+      if (item.archived === true) return true;
+      const parsed = new Date(item.date || item.created_at || 0).getTime();
+      return Number.isFinite(parsed) && parsed > 0 &&
+        Date.now() - parsed >= AUTO_ARCHIVE_AFTER;
     }
 
-    const button = makeElement(
-      "button",
-      "archive-open",
-      "Открыть интервью"
-    );
+    function renderUpdates() {
+      const container = document.getElementById("updates-list");
+      container.replaceChildren();
 
-    button.type = "button";
-    button.addEventListener("click", () => openRecord(item));
-
-    card.append(button);
-    container.append(card);
-  });
-}
-
-
-/* =========================================================
-   12. ОПРОСЫ
-========================================================= */
-
-function getVoterToken() {
-  let token = safeStorageGet("klsh-voter-token");
-
-  if (token) return token;
-
-  if (
-    window.crypto &&
-    typeof window.crypto.randomUUID === "function"
-  ) {
-    token = window.crypto.randomUUID();
-  } else {
-    token = "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, char => {
-      const random = Math.random() * 16 | 0;
-
-      return (
-        char === "x"
-          ? random
-          : (random & 3 | 8)
-      ).toString(16);
-    });
-  }
-
-  safeStorageSet("klsh-voter-token", token);
-
-  return token;
-}
-
-function pollAlreadyVoted(pollId) {
-  try {
-    const voted = JSON.parse(
-      safeStorageGet("klsh-voted-polls") || "[]"
-    );
-
-    return voted.includes(String(pollId));
-  } catch {
-    return false;
-  }
-}
-
-function markPollVoted(pollId) {
-  let voted = [];
-
-  try {
-    voted = JSON.parse(
-      safeStorageGet("klsh-voted-polls") || "[]"
-    );
-  } catch {
-    voted = [];
-  }
-
-  if (!voted.includes(String(pollId))) {
-    voted.push(String(pollId));
-  }
-
-  safeStorageSet(
-    "klsh-voted-polls",
-    JSON.stringify(voted)
-  );
-}
-
-async function renderPolls() {
-  const container = document.getElementById("polls-list");
-
-  if (!container) return;
-
-  container.replaceChildren();
-
-  if (!publicPolls.length) {
-    container.append(
-      makeElement("p", "empty", "Открытых опросов пока нет.")
-    );
-
-    return;
-  }
-
-  publicPolls.forEach(poll => {
-    const card = makeElement("article", "poll-card");
-    const title = makeElement("h3", "", poll.title || "Опрос");
-
-    const description = makeElement(
-      "p",
-      "poll-description",
-      poll.description || ""
-    );
-
-    const form = document.createElement("form");
-    const optionsBox = makeElement("div", "poll-options");
-    const note = makeElement("p", "poll-note", "");
-    const submit = makeElement(
-      "button",
-      "poll-submit",
-      "Отправить голос"
-    );
-
-    submit.type = "submit";
-
-    const voted = pollAlreadyVoted(poll.id);
-    const choices = [];
-
-    (poll.options || []).forEach(option => {
-      const label = makeElement("label", "poll-option");
-      const input = document.createElement("input");
-
-      input.type = poll.multiple_choice
-        ? "checkbox"
-        : "radio";
-
-      input.name = "poll-" + poll.id;
-      input.value = String(option.id);
-      input.disabled = voted;
-
-      label.append(
-        input,
-        makeElement("span", "", option.title || "Вариант")
+      const activeUpdates = sortByDate(
+        allUpdates.filter(item => !isOlderThanArchiveLimit(item))
       );
 
-      optionsBox.append(label);
-      choices.push(input);
-    });
-
-    if (voted) {
-      note.textContent =
-        "Ваш голос уже учтён на этом устройстве.";
-
-      submit.disabled = true;
-    } else {
-      note.textContent =
-        "Результаты голосования публично не отображаются.";
-    }
-
-    form.append(optionsBox, submit, note);
-
-    form.addEventListener("submit", async event => {
-      event.preventDefault();
-
-      const selected = choices
-        .filter(input => input.checked)
-        .map(input => input.value);
-
-      if (!selected.length) {
-        note.textContent =
-          "Сначала выберите вариант ответа.";
-
+      if (!activeUpdates.length) {
+        container.append(makeElement("p", "empty", "Записей пока нет."));
         return;
       }
 
-      submit.disabled = true;
-      note.textContent = "Голос отправляется...";
+      activeUpdates.forEach(item => {
+        const card = makeElement("article", "update");
 
-      const rows = selected.map(optionId => ({
-        poll_id: poll.id,
-        option_id: optionId,
-        voter_token: getVoterToken()
-      }));
+        card.append(
+          makeElement(
+            "div",
+            "update-meta",
+            (item.date || "") + " · " + (item.categoryLabel || categoryNames[getCategory(item)] || "ОБНОВЛЕНИЕ")
+          ),
+          makeElement("h3", "", item.title || "Без заголовка"),
+          makeElement("p", "", item.text || item.preview || "")
+        );
 
+        if (item.image) {
+          const image = document.createElement("img");
+          image.src = assetPath(item.image);
+          image.alt = item.title || "Фотография к обновлению";
+          image.loading = "lazy";
+          image.onerror = () => image.remove();
+          card.append(image);
+        }
+
+        container.append(card);
+      });
+    }
+
+    function renderInterviews() {
+      const container = document.getElementById("interviews-list");
+      if (!container) return;
+      container.replaceChildren();
+
+      if (!interviewRecords.length) {
+        container.append(makeElement("p", "empty", "Опубликованных интервью пока нет."));
+        return;
+      }
+
+      sortByDate(interviewRecords).forEach(item => {
+        const card = makeElement("article", "interview-card");
+        card.append(
+          makeElement("div", "interview-meta", (item.date || "ДАТА НЕ УКАЗАНА") + " · ИНТЕРВЬЮ"),
+          makeElement("h3", "", item.title || "Интервью без заголовка"),
+          makeElement("p", "", item.preview || item.summary || "")
+        );
+
+        if (item.image) {
+          const image = document.createElement("img");
+          image.src = assetPath(item.image);
+          image.alt = item.title || "Изображение к интервью";
+          image.loading = "lazy";
+          image.style.cssText = "display:block;width:100%;max-height:380px;object-fit:contain;margin-top:16px;";
+          image.onerror = () => image.remove();
+          card.append(image);
+        }
+
+        const button = makeElement("button", "archive-open", "Открыть интервью");
+        button.type = "button";
+        button.addEventListener("click", () => openRecord(item));
+        card.append(button);
+        container.append(card);
+      });
+    }
+
+
+    /* ОПРОСЫ */
+
+    function getVoterToken() {
+      let token = safeStorageGet("klsh-voter-token");
+      if (token) return token;
+
+      if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        token = window.crypto.randomUUID();
+      } else {
+        token = "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, char => {
+          const random = Math.random() * 16 | 0;
+          return (char === "x" ? random : (random & 3 | 8)).toString(16);
+        });
+      }
+
+      safeStorageSet("klsh-voter-token", token);
+      return token;
+    }
+
+    function pollAlreadyVoted(pollId) {
       try {
-        const response = await fetch(
-          SUPABASE_URL + "/rest/v1/poll_votes",
-          {
+        const voted = JSON.parse(safeStorageGet("klsh-voted-polls") || "[]");
+        return voted.includes(String(pollId));
+      } catch {
+        return false;
+      }
+    }
+
+    function markPollVoted(pollId) {
+      let voted = [];
+      try {
+        voted = JSON.parse(safeStorageGet("klsh-voted-polls") || "[]");
+      } catch {
+        voted = [];
+      }
+      if (!voted.includes(String(pollId))) voted.push(String(pollId));
+      safeStorageSet("klsh-voted-polls", JSON.stringify(voted));
+    }
+
+    async function renderPolls() {
+      const container = document.getElementById("polls-list");
+      if (!container) return;
+      container.replaceChildren();
+
+      if (!publicPolls.length) {
+        container.append(makeElement("p", "empty", "Открытых опросов пока нет."));
+        return;
+      }
+
+      publicPolls.forEach(poll => {
+        const card = makeElement("article", "poll-card");
+        const title = makeElement("h3", "", poll.title || "Опрос");
+        const description = makeElement("p", "poll-description", poll.description || "");
+        const form = document.createElement("form");
+        const optionsBox = makeElement("div", "poll-options");
+        const note = makeElement("p", "poll-note", "");
+        const submit = makeElement("button", "poll-submit", "Отправить голос");
+        submit.type = "submit";
+
+        const voted = pollAlreadyVoted(poll.id);
+        const choices = [];
+
+        (poll.options || []).forEach(option => {
+          const label = makeElement("label", "poll-option");
+          const input = document.createElement("input");
+          input.type = poll.multiple_choice ? "checkbox" : "radio";
+          input.name = "poll-" + poll.id;
+          input.value = String(option.id);
+          input.disabled = voted;
+          label.append(input, makeElement("span", "", option.title || "Вариант"));
+          optionsBox.append(label);
+          choices.push(input);
+        });
+
+        if (voted) {
+          note.textContent = "Ваш голос уже учтён на этом устройстве.";
+          submit.disabled = true;
+        } else {
+          note.textContent = "Результаты голосования публично не отображаются.";
+        }
+
+        form.append(optionsBox, submit, note);
+        form.addEventListener("submit", async event => {
+          event.preventDefault();
+          const selected = choices.filter(input => input.checked).map(input => input.value);
+
+          if (!selected.length) {
+            note.textContent = "Сначала выберите вариант ответа.";
+            return;
+          }
+
+          submit.disabled = true;
+          note.textContent = "Голос отправляется...";
+
+          const rows = selected.map(optionId => ({
+            poll_id: poll.id,
+            option_id: optionId,
+            voter_token: getVoterToken()
+          }));
+
+          try {
+            const response = await fetch(SUPABASE_URL + "/rest/v1/poll_votes", {
+              method: "POST",
+              headers: {
+                "apikey": SUPABASE_KEY,
+                "Authorization": "Bearer " + SUPABASE_KEY,
+                "Content-Type": "application/json",
+                "Prefer": "return=minimal"
+              },
+              body: JSON.stringify(rows)
+            });
+
+            if (!response.ok) {
+              const errorText = await response.text();
+              throw new Error(errorText || "Не удалось отправить голос");
+            }
+
+            markPollVoted(poll.id);
+            choices.forEach(input => { input.disabled = true; });
+            note.textContent = "Голос принят. Благодарим за участие.";
+          } catch (error) {
+            console.warn("Ошибка голосования:", error);
+            submit.disabled = false;
+            note.textContent = "Не удалось принять голос. Возможно, опрос закрыт или голос уже отправлен.";
+          }
+        });
+
+        card.append(
+          makeElement("div", "poll-meta", "ОТКРЫТЫЙ ОПРОС"),
+          title,
+          description,
+          form
+        );
+        container.append(card);
+      });
+    }
+
+    async function loadPolls() {
+      const container = document.getElementById("polls-list");
+      try {
+        const polls = await supabaseGet("polls", "select=*&published=eq.true&is_open=eq.true&order=created_at.desc");
+        const now = Date.now();
+        const activePolls = polls.filter(poll => !poll.ends_at || new Date(poll.ends_at).getTime() > now);
+
+        const withOptions = await Promise.all(activePolls.map(async poll => {
+          const options = await supabaseGet(
+            "poll_options",
+            "select=id,poll_id,title,position&poll_id=eq." + encodeURIComponent(poll.id) + "&order=position.asc"
+          );
+          return { ...poll, options };
+        }));
+
+        publicPolls = withOptions;
+        await renderPolls();
+      } catch (error) {
+        console.warn("Не удалось загрузить опросы:", error);
+        if (container) {
+          container.replaceChildren(makeElement("p", "empty", "Не удалось загрузить опросы."));
+        }
+      }
+    }
+
+    async function supabaseGet(table, query) {
+      const response = await fetch(
+        SUPABASE_URL + "/rest/v1/" + table + "?" + query,
+        {
+          headers: {
+            "apikey": SUPABASE_KEY,
+            "Authorization": "Bearer " + SUPABASE_KEY
+          },
+          cache: "no-store"
+        }
+      );
+
+      if (!response.ok) {
+        const details = await response.text();
+        throw new Error("Supabase " + table + ": " + details);
+      }
+      return await response.json();
+    }
+
+    async function loadSupabasePublications() {
+      try {
+        const rows = await supabaseGet(
+          "content_items",
+          "select=*&published=eq.true&order=created_at.desc"
+        );
+        return rows.map(item => ({
+          ...item,
+          _source: "supabase",
+          _slug: item.id ? "supabase-" + item.id : undefined,
+          archiveCategory: item.category
+        }));
+      } catch (error) {
+        console.warn("Supabase публикации недоступны; продолжаем с GitHub:", error);
+        return [];
+      }
+    }
+
+    async function registerPageView() {
+      try {
+        const alreadyCounted = safeStorageGet("klsh-page-view-counted");
+        if (!alreadyCounted) {
+          const response = await fetch(SUPABASE_URL + "/rest/v1/page_views", {
             method: "POST",
             headers: {
               "apikey": SUPABASE_KEY,
@@ -2608,1337 +2329,712 @@ async function renderPolls() {
               "Content-Type": "application/json",
               "Prefer": "return=minimal"
             },
-            body: JSON.stringify(rows)
-          }
-        );
-
-        if (!response.ok) {
-          const errorText = await response.text();
-
-          throw new Error(
-            errorText || "Не удалось отправить голос"
-          );
+            body: JSON.stringify({})
+          });
+          if (response.ok) safeStorageSet("klsh-page-view-counted", "true");
         }
 
-        markPollVoted(poll.id);
-
-        choices.forEach(input => {
-          input.disabled = true;
-        });
-
-        note.textContent =
-          "Голос принят. Благодарим за участие.";
-      } catch (error) {
-        console.warn("Ошибка голосования:", error);
-
-        submit.disabled = false;
-
-        note.textContent =
-          "Не удалось принять голос. Возможно, опрос закрыт или голос уже отправлен.";
-      }
-    });
-
-    card.append(
-      makeElement("div", "poll-meta", "ОТКРЫТЫЙ ОПРОС"),
-      title,
-      description,
-      form
-    );
-
-    container.append(card);
-  });
-}
-
-async function loadPolls() {
-  const container = document.getElementById("polls-list");
-
-  try {
-    const polls = await supabaseGet(
-      "polls",
-      "select=*&published=eq.true&is_open=eq.true&order=created_at.desc"
-    );
-
-    const now = Date.now();
-
-    const activePolls = polls.filter(poll =>
-      !poll.ends_at ||
-      new Date(poll.ends_at).getTime() > now
-    );
-
-    const withOptions = await Promise.all(
-      activePolls.map(async poll => {
-        const options = await supabaseGet(
-          "poll_options",
-          "select=id,poll_id,title,position&poll_id=eq." +
-            encodeURIComponent(poll.id) +
-            "&order=position.asc"
-        );
-
-        return {
-          ...poll,
-          options
-        };
-      })
-    );
-
-    publicPolls = withOptions;
-
-    await renderPolls();
-  } catch (error) {
-    console.warn("Не удалось загрузить опросы:", error);
-
-    if (container) {
-      container.replaceChildren(
-        makeElement("p", "empty", "Не удалось загрузить опросы.")
-      );
-    }
-  }
-}
-
-
-/* =========================================================
-   13. СЧЁТЧИК ПОСЕЩЕНИЙ
-========================================================= */
-
-async function registerPageView() {
-  try {
-    const alreadyCounted = safeStorageGet(
-      "klsh-page-view-counted"
-    );
-
-    if (!alreadyCounted) {
-      const response = await fetch(
-        SUPABASE_URL + "/rest/v1/page_views",
-        {
+        const countResponse = await fetch(SUPABASE_URL + "/rest/v1/rpc/get_public_page_views", {
           method: "POST",
           headers: {
             "apikey": SUPABASE_KEY,
             "Authorization": "Bearer " + SUPABASE_KEY,
-            "Content-Type": "application/json",
-            "Prefer": "return=minimal"
+            "Content-Type": "application/json"
           },
           body: JSON.stringify({})
+        });
+
+        if (countResponse.ok) {
+          const count = await countResponse.json();
+          setText("stat-visitors", new Intl.NumberFormat("ru-RU").format(Number(count) || 0));
         }
+      } catch (error) {
+        console.info("Счётчик посещений пока недоступен:", error);
+      }
+    }
+
+    /* АРХИВ И РЕЕСТР */
+
+    function recordMatchesSearch(item, query) {
+      if (!query) return true;
+
+      const category = getCategory(item);
+
+      const searchable = [
+        item.title,
+        item.number,
+        item.date,
+        item.preview,
+        item.summary,
+        item.text,
+        item.description,
+        item.status,
+        item.category,
+        item.archiveCategory,
+        categoryNames[category]
+      ].join(" ");
+
+      return normalizeSearch(searchable).includes(query);
+    }
+
+    function renderArchive() {
+      const container = document.getElementById("archive-list");
+      const search = normalizeSearch(
+        document.getElementById("archive-search").value
       );
 
-      if (response.ok) {
-        safeStorageSet(
-          "klsh-page-view-counted",
-          "true"
+      container.replaceChildren();
+
+      const records = archiveRecords.filter(item => {
+        const category = getCategory(item);
+        const categoryMatch =
+          activeArchiveCategory === "all" ||
+          category === activeArchiveCategory;
+
+        return categoryMatch && recordMatchesSearch(item, search);
+      });
+
+      if (!records.length) {
+        container.append(
+          makeElement("p", "archive-empty", "По вашему запросу ничего не найдено.")
         );
+        return;
+      }
+
+      records.forEach((item, index) => {
+        const card = makeElement("article", "archive-item");
+        const category = getCategory(item);
+        const meta = makeElement("div", "archive-meta");
+
+        meta.append(
+          makeElement("span", "", getRecordNumber(item, index)),
+          makeElement("span", "", item.date || "ДАТА НЕ УКАЗАНА")
+        );
+
+        card.append(
+          meta,
+          makeElement("h3", "", item.title || "Документ без названия"),
+          makeElement("p", "", item.preview || item.text || ""),
+          makeElement("span", "archive-stamp", item.status || "СОХРАНЕНО")
+        );
+
+        const button = makeElement(
+          "button",
+          "archive-open",
+          category === "cases" || category === "exposures"
+            ? "Открыть дело"
+            : "Открыть документ"
+        );
+
+        button.type = "button";
+        button.addEventListener("click", () => openRecord(item));
+        card.append(button);
+        container.append(card);
+      });
+    }
+
+    function renderRegistry() {
+      const container = document.getElementById("registry-list");
+      const search = normalizeSearch(
+        document.getElementById("registry-search").value
+      );
+
+      container.replaceChildren();
+
+      const records = archiveRecords.filter(item => {
+        const category = getCategory(item);
+        const categoryMatch =
+          activeRegistryCategory === "all" ||
+          category === activeRegistryCategory;
+
+        return categoryMatch && recordMatchesSearch(item, search);
+      });
+
+      if (!records.length) {
+        container.append(
+          makeElement("p", "registry-empty", "По вашему запросу ничего не найдено.")
+        );
+        return;
+      }
+
+      records.forEach((item, index) => {
+        const card = makeElement("article", "registry-item");
+        const category = getCategory(item);
+        const meta = makeElement("div", "registry-meta");
+
+        meta.append(
+          makeElement("span", "", getRecordNumber(item, index)),
+          makeElement("span", "", item.date || "БЕЗ ДАТЫ")
+        );
+
+        card.append(
+          meta,
+          makeElement("h3", "", item.title || "Документ без названия"),
+          makeElement("p", "", categoryNames[category] || "ДОКУМЕНТ"),
+          makeElement("p", "", item.preview || item.text || "Описание отсутствует."),
+          makeElement("span", "archive-stamp", item.status || "СОХРАНЕНО")
+        );
+
+        const button = makeElement(
+          "button",
+          "registry-open",
+          category === "cases" || category === "exposures"
+            ? "Открыть дело"
+            : "Открыть документ"
+        );
+
+        button.type = "button";
+        button.addEventListener("click", () => openRecord(item));
+        card.append(button);
+        container.append(card);
+      });
+    }
+
+    /* ЗАГРУЗКА ВСЕХ ПУБЛИКАЦИЙ */
+
+    function deduplicateRecords(items) {
+      const seen = new Set();
+      const result = [];
+
+      items.forEach(item => {
+        const titleKey = normalizeSearch(item.title || "");
+        const composite = [
+          titleKey,
+          String(item.number || ""),
+          String(item.date || "").slice(0, 10)
+        ].join("|");
+
+        const key = item.id
+          ? "id:" + String(item.id)
+          : item._slug
+            ? "slug:" + String(item._slug)
+            : "composite:" + composite;
+
+        // Сверяем также составной ключ: один материал может быть опубликован
+        // одновременно в GitHub JSON и Supabase.
+        if (seen.has(key) || (composite !== "||" && seen.has("composite:" + composite))) return;
+
+        seen.add(key);
+        if (composite !== "||") seen.add("composite:" + composite);
+        result.push(item);
+      });
+
+      return result;
+    }
+
+    function cachePublicationData(key, data) {
+      try {
+        safeStorageSet(key, JSON.stringify(data));
+      } catch {
+        // Кэш необязателен: сайт должен продолжать работу без localStorage.
       }
     }
 
-    const countResponse = await fetch(
-      SUPABASE_URL + "/rest/v1/rpc/get_public_page_views",
-      {
-        method: "POST",
-        headers: {
-          "apikey": SUPABASE_KEY,
-          "Authorization": "Bearer " + SUPABASE_KEY,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({})
-      }
-    );
-
-    if (countResponse.ok) {
-      const count = await countResponse.json();
-
-      setText(
-        "stat-visitors",
-        new Intl.NumberFormat("ru-RU").format(
-          Number(count) || 0
-        )
-      );
-    }
-  } catch (error) {
-    console.info(
-      "Счётчик посещений пока недоступен:",
-      error
-    );
-  }
-}
-
-
-/* =========================================================
-   14. ПОИСК ПО АРХИВУ И РЕЕСТРУ
-========================================================= */
-
-function recordMatchesSearch(item, query) {
-  if (!query) return true;
-
-  const category = getCategory(item);
-
-  const searchable = [
-    item.title,
-    item.number,
-    item.date,
-    item.preview,
-    item.summary,
-    item.text,
-    item.description,
-    item.status,
-    item.category,
-    item.archiveCategory,
-    categoryNames[category]
-  ].join(" ");
-
-  return normalizeSearch(searchable).includes(query);
-}
-
-function renderArchive() {
-  const container = document.getElementById("archive-list");
-
-  const search = normalizeSearch(
-    document.getElementById("archive-search").value
-  );
-
-  container.replaceChildren();
-
-  const records = archiveRecords.filter(item => {
-    const category = getCategory(item);
-
-    const categoryMatch =
-      activeArchiveCategory === "all" ||
-      category === activeArchiveCategory;
-
-    return (
-      categoryMatch &&
-      recordMatchesSearch(item, search)
-    );
-  });
-
-  if (!records.length) {
-    container.append(
-      makeElement(
-        "p",
-        "archive-empty",
-        "По вашему запросу ничего не найдено."
-      )
-    );
-
-    return;
-  }
-
-  records.forEach((item, index) => {
-    const card = makeElement("article", "archive-item");
-    const category = getCategory(item);
-    const meta = makeElement("div", "archive-meta");
-
-    meta.append(
-      makeElement("span", "", getRecordNumber(item, index)),
-      makeElement(
-        "span",
-        "",
-        item.date || "ДАТА НЕ УКАЗАНА"
-      )
-    );
-
-    card.append(
-      meta,
-      makeElement(
-        "h3",
-        "",
-        item.title || "Документ без названия"
-      ),
-      makeElement(
-        "p",
-        "",
-        item.preview || item.text || ""
-      ),
-      makeElement(
-        "span",
-        "archive-stamp",
-        item.status || "СОХРАНЕНО"
-      )
-    );
-
-    const button = makeElement(
-      "button",
-      "archive-open",
-      category === "cases" || category === "exposures"
-        ? "Открыть дело"
-        : "Открыть документ"
-    );
-
-    button.type = "button";
-    button.addEventListener("click", () => openRecord(item));
-
-    card.append(button);
-    container.append(card);
-  });
-}
-
-function renderRegistry() {
-  const container = document.getElementById("registry-list");
-
-  const search = normalizeSearch(
-    document.getElementById("registry-search").value
-  );
-
-  container.replaceChildren();
-
-  const records = archiveRecords.filter(item => {
-    const category = getCategory(item);
-
-    const categoryMatch =
-      activeRegistryCategory === "all" ||
-      category === activeRegistryCategory;
-
-    return (
-      categoryMatch &&
-      recordMatchesSearch(item, search)
-    );
-  });
-
-  if (!records.length) {
-    container.append(
-      makeElement(
-        "p",
-        "registry-empty",
-        "По вашему запросу ничего не найдено."
-      )
-    );
-
-    return;
-  }
-
-  records.forEach((item, index) => {
-    const card = makeElement("article", "registry-item");
-    const category = getCategory(item);
-    const meta = makeElement("div", "registry-meta");
-
-    meta.append(
-      makeElement("span", "", getRecordNumber(item, index)),
-      makeElement("span", "", item.date || "БЕЗ ДАТЫ")
-    );
-
-    card.append(
-      meta,
-      makeElement(
-        "h3",
-        "",
-        item.title || "Документ без названия"
-      ),
-      makeElement(
-        "p",
-        "",
-        categoryNames[category] || "ДОКУМЕНТ"
-      ),
-      makeElement(
-        "p",
-        "",
-        item.preview || item.text || "Описание отсутствует."
-      ),
-      makeElement(
-        "span",
-        "archive-stamp",
-        item.status || "СОХРАНЕНО"
-      )
-    );
-
-    const button = makeElement(
-      "button",
-      "registry-open",
-      category === "cases" || category === "exposures"
-        ? "Открыть дело"
-        : "Открыть документ"
-    );
-
-    button.type = "button";
-    button.addEventListener("click", () => openRecord(item));
-
-    card.append(button);
-    container.append(card);
-  });
-}
-
-
-/* =========================================================
-   15. ОБЪЕДИНЕНИЕ ДУБЛИКАТОВ
-========================================================= */
-
-/*
-  Главная часть исправления.
-
-  Одна публикация может существовать одновременно:
-  - в GitHub;
-  - в Supabase.
-
-  Они не должны отображаться как две разные записи.
-
-  Для объединения используется:
-  - категория + номер документа;
-  - если номера нет — категория + название + дата.
-
-  При совпадении записей Supabase считается главным источником
-  времени публикации. Поэтому created_at не теряется при объединении.
-*/
-
-function getDeduplicationKey(item) {
-  const category = getCategory(item);
-
-  const number = normalizeSearch(
-    item.number ||
-    item.Number ||
-    item["Число"] ||
-    ""
-  );
-
-  const title = normalizeSearch(
-    item.title ||
-    item.Title ||
-    item["Название"] ||
-    ""
-  );
-
-  const date = String(
-    item.date ||
-    item.Date ||
-    item["Дата"] ||
-    ""
-  ).slice(0, 10);
-
-  if (number) {
-    return category + "|number:" + number;
-  }
-
-  if (title) {
-    return category + "|title:" + title + "|date:" + date;
-  }
-
-  if (item.id || item._slug) {
-    return category + "|id:" + String(item.id || item._slug);
-  }
-
-  return null;
-}
-
-function mergeDuplicateRecords(first, second) {
-  const firstIsSupabase = first._source === "supabase";
-  const secondIsSupabase = second._source === "supabase";
-
-  const supabaseRecord = secondIsSupabase
-    ? second
-    : firstIsSupabase
-      ? first
-      : null;
-
-  const githubRecord = secondIsSupabase
-    ? first
-    : firstIsSupabase
-      ? second
-      : first;
-
-  // Сначала берём GitHub, затем Supabase:
-  // данные Supabase имеют приоритет.
-  const merged = {
-    ...githubRecord,
-    ...first,
-    ...second
-  };
-
-  if (supabaseRecord) {
-    merged.created_at =
-      supabaseRecord.created_at ||
-      githubRecord.created_at ||
-      merged.created_at;
-
-    merged.published_at =
-      supabaseRecord.published_at ||
-      githubRecord.published_at ||
-      merged.published_at;
-
-    merged.id =
-      supabaseRecord.id ||
-      merged.id;
-
-    merged._source = "supabase";
-
-    merged._slug =
-      supabaseRecord._slug ||
-      githubRecord._slug ||
-      merged._slug;
-  }
-
-  // Если в Supabase некоторые поля пустые,
-  // берём заполненные значения из GitHub.
-  const fields = [
-    "title",
-    "number",
-    "date",
-    "preview",
-    "summary",
-    "text",
-    "description",
-    "image",
-    "materials",
-    "timeline",
-    "result",
-    "status"
-  ];
-
-  fields.forEach(field => {
-    const current = merged[field];
-
-    if (
-      current === undefined ||
-      current === null ||
-      current === ""
-    ) {
-      const fallback = githubRecord[field];
-
-      if (
-        fallback !== undefined &&
-        fallback !== null &&
-        fallback !== ""
-      ) {
-        merged[field] = fallback;
+    function readPublicationCache(key) {
+      try {
+        return JSON.parse(safeStorageGet(key) || "[]");
+      } catch {
+        return [];
       }
     }
-  });
 
-  // Категорию также сохраняем в нормализованном виде.
-  merged.archiveCategory = getCategory(supabaseRecord || merged);
-
-  return merged;
-}
-
-function deduplicateRecords(items) {
-  const records = new Map();
-
-  items.forEach(item => {
-    if (!item || typeof item !== "object") return;
-
-    const key = getDeduplicationKey(item);
-
-    if (!key) return;
-
-    const existing = records.get(key);
-
-    if (!existing) {
-      records.set(key, { ...item });
-      return;
+    async function safeLoadFolder(path, cacheKey) {
+      try {
+        const result = await loadFolder(path);
+        cachePublicationData(cacheKey, result);
+        return result;
+      } catch (error) {
+        console.warn("Не удалось загрузить папку " + path + ":", error);
+        return readPublicationCache(cacheKey);
+      }
     }
 
-    records.set(
-      key,
-      mergeDuplicateRecords(existing, item)
-    );
-  });
+    async function fetchPublications() {
+      const [updateEntries, archiveEntries, supabaseEntries] = await Promise.all([
+        safeLoadFolder("content/updates", "klsh-cache-updates"),
+        safeLoadFolder("content/archive", "klsh-cache-archive"),
+        loadSupabasePublications()
+      ]);
 
-  return [...records.values()];
-}
+      const githubUpdates = updateEntries.map(item => ({
+        ...item,
+        archiveCategory: "updates"
+      }));
 
+      const supabaseUpdates = supabaseEntries
+        .filter(item => item.category === "updates")
+        .map(item => ({ ...item, archiveCategory: "updates" }));
 
-/* =========================================================
-   16. КЭШ ПУБЛИКАЦИЙ
-========================================================= */
+      const mergedUpdates = deduplicateRecords([
+        ...supabaseUpdates,
+        ...githubUpdates
+      ]).map(item => ({
+        ...item,
+        archived: isOlderThanArchiveLimit(item)
+      }));
 
-function cachePublicationData(key, data) {
-  try {
-    safeStorageSet(key, JSON.stringify(data));
-  } catch {
-    // Кэш необязателен.
-  }
-}
-
-function readPublicationCache(key) {
-  try {
-    return JSON.parse(
-      safeStorageGet(key) || "[]"
-    );
-  } catch {
-    return [];
-  }
-}
-
-async function safeLoadFolder(path, cacheKey) {
-  try {
-    const result = await loadFolder(path);
-
-    cachePublicationData(cacheKey, result);
-
-    return result;
-  } catch (error) {
-    console.warn(
-      "Не удалось загрузить папку " + path + ":",
-      error
-    );
-
-    return readPublicationCache(cacheKey);
-  }
-}
-
-
-/* =========================================================
-   17. ЗАГРУЗКА И РАСПРЕДЕЛЕНИЕ ПУБЛИКАЦИЙ
-========================================================= */
-
-async function fetchPublications() {
-  const [
-    updateEntries,
-    archiveEntries,
-    supabaseEntries
-  ] = await Promise.all([
-    safeLoadFolder(
-      "content/updates",
-      "klsh-cache-updates"
-    ),
-
-    safeLoadFolder(
-      "content/archive",
-      "klsh-cache-archive"
-    ),
-
-    loadSupabasePublications()
-  ]);
-
-  /*
-    ШАГ 1.
-    Получаем обновления из GitHub.
-  */
-
-  const githubUpdates = updateEntries.map(item => ({
-    ...item,
-    _source: "github",
-    archiveCategory: "updates"
-  }));
-
-  /*
-    ШАГ 2.
-    Получаем обновления из Supabase.
-    Категория проверяется через getCategory(),
-    поэтому понимаются и английские, и русские значения.
-  */
-
-  const supabaseUpdates = supabaseEntries
-    .filter(item => getCategory(item) === "updates")
-    .map(item => ({
-      ...item,
-      archiveCategory: "updates"
-    }));
-
-  /*
-    ШАГ 3.
-    Объединяем копии одной публикации.
-    Запись Supabase сохраняет свой created_at.
-  */
-
-  const mergedUpdates = deduplicateRecords([
-    ...supabaseUpdates,
-    ...githubUpdates
-  ]);
-
-  /*
-    ШАГ 4.
-    Делим обновления на активные и архивные.
-    Возраст рассчитывается по времени публикации.
-  */
-
-  const activeUpdates = mergedUpdates.filter(
-    item => !isOlderThanArchiveLimit(item)
-  );
-
-  const archivedUpdates = mergedUpdates
-    .filter(isOlderThanArchiveLimit)
-    .map(item => ({
-      ...item,
-      archived: true,
-      archiveCategory: "updates",
-      status: item.status || "ПЕРЕНЕСЕНО В АРХИВ"
-    }));
-
-  /*
-    ШАГ 5.
-    Забираем из Supabase остальные категории.
-  */
-
-  const supabaseArchive = supabaseEntries
-    .filter(item =>
-      ["exposures", "cases", "documents"].includes(
-        getCategory(item)
-      )
-    )
-    .map(item => ({
-      ...item,
-      archiveCategory: getCategory(item)
-    }));
-
-  /*
-    ШАГ 6.
-    Нормализуем категории GitHub-архива.
-  */
-
-  const archiveEntriesNormalized = archiveEntries.map(item => ({
-    ...item,
-    archiveCategory: getCategory(item)
-  }));
-
-  /*
-    ШАГ 7.
-    Собираем единый архив:
-    - материалы Supabase;
-    - материалы GitHub;
-    - обновления старше 24 часов.
-  */
-
-  const documents = deduplicateRecords([
-    ...supabaseArchive,
-    ...archiveEntriesNormalized,
-    ...archivedUpdates
-  ]);
-
-  /*
-    ШАГ 8.
-    Отдельно собираем интервью.
-  */
-
-  interviewRecords = deduplicateRecords(
-    supabaseEntries.filter(
-      item => getCategory(item) === "interviews"
-    )
-  );
-
-  return {
-    allUpdates: sortByDate(mergedUpdates),
-    activeUpdates: sortByDate(activeUpdates),
-    archivedUpdates: sortByDate(archivedUpdates),
-    archiveRecords: sortByDate(documents),
-    activeUpdateIds: getIds(activeUpdates),
-    archiveIds: getIds(documents)
-  };
-}
-
-
-/* =========================================================
-   18. СТАТИСТИКА
-========================================================= */
-
-function updateStatistics() {
-  const documentCount = archiveRecords.filter(
-    item => getCategory(item) !== "updates"
-  ).length;
-
-  const updateCount = allUpdates.filter(
-    item => !isOlderThanArchiveLimit(item)
-  ).length;
-
-  const dates = [
-    ...archiveRecords.map(item => item.date),
-    ...allUpdates.map(item => item.date)
-  ]
-    .filter(Boolean)
-    .map(date => ({
-      original: date,
-      parsed: parsePublicationDate(date)
-    }))
-    .filter(item => item.parsed !== null)
-    .sort((a, b) => b.parsed - a.parsed);
-
-  setText("stat-documents", String(documentCount));
-  setText("stat-updates", String(updateCount));
-
-  setText(
-    "stat-last-date",
-    dates.length ? dates[0].original : "—"
-  );
-}
-
-
-/* =========================================================
-   19. ОТРИСОВКА ВСЕХ ПУБЛИКАЦИЙ
-========================================================= */
-
-function renderAllPublications() {
-  renderUpdates();
-  renderArchive();
-  renderRegistry();
-  renderInterviews();
-  updateStatistics();
-  handleRecordRoute();
-}
-
-
-/* =========================================================
-   20. ОБНОВЛЕНИЕ ПУБЛИКАЦИЙ
-========================================================= */
-
-async function refreshPublications(isInitial = false) {
-  if (refreshRunning) return;
-
-  refreshRunning = true;
-
-  try {
-    const data = await fetchPublications();
-
-    const previousUpdates = knownUpdateIds === null
-      ? []
-      : JSON.parse(knownUpdateIds || "[]");
-
-    const previousArchive = knownArchiveIds === null
-      ? []
-      : JSON.parse(knownArchiveIds || "[]");
-
-    const hasNewUpdate =
-      !isInitial &&
-      knownUpdateIds !== null &&
-      data.activeUpdateIds.some(id =>
-        !previousUpdates.includes(id)
+      const supabaseArchive = supabaseEntries.filter(item =>
+        ["exposures", "cases", "documents"].includes(item.category)
       );
 
-    const hasNewArchive =
-      !isInitial &&
-      knownArchiveIds !== null &&
-      data.archiveIds.some(id =>
-        !previousArchive.includes(id)
+      const archiveEntriesNormalized = archiveEntries.map(item => ({
+        ...item,
+        archiveCategory: getCategory(item)
+      }));
+
+      const archivedUpdates = mergedUpdates
+        .filter(item => isOlderThanArchiveLimit(item))
+        .map(item => ({
+          ...item,
+          archived: true,
+          archiveCategory: "updates",
+          status: item.status || "ПЕРЕНЕСЕНО В АРХИВ"
+        }));
+
+      const documents = deduplicateRecords([
+        ...supabaseArchive,
+        ...archiveEntriesNormalized,
+        ...archivedUpdates
+      ]);
+
+      interviewRecords = deduplicateRecords(
+        supabaseEntries.filter(item => item.category === "interviews")
       );
 
-    allUpdates = data.allUpdates;
-    archiveRecords = data.archiveRecords;
-
-    knownUpdateIds = JSON.stringify(data.activeUpdateIds);
-    knownArchiveIds = JSON.stringify(data.archiveIds);
-
-    renderAllPublications();
-
-    if (hasNewUpdate) {
-      showNotice("document");
-    } else if (hasNewArchive) {
-      showNotice("archive");
+      return {
+        allUpdates: sortByDate(mergedUpdates),
+        archiveRecords: sortByDate(documents),
+        activeUpdateIds: getIds(mergedUpdates.filter(item => !isOlderThanArchiveLimit(item))),
+        archiveIds: getIds(documents)
+      };
     }
 
-  } catch (error) {
-    console.warn(
-      "Не удалось обновить публикации:",
-      error
-    );
+    function updateStatistics() {
+      const documentCount = archiveRecords.filter(
+        item => getCategory(item) !== "updates"
+      ).length;
 
-    if (!allUpdates.length) {
-      document.getElementById("updates-list").replaceChildren(
-        makeElement(
-          "p",
-          "empty",
-          "Не удалось загрузить журнал обновлений."
-        )
-      );
+      const updateCount = allUpdates.filter(
+        item => !isOlderThanArchiveLimit(item)
+      ).length;
+
+      const dates = [
+        ...archiveRecords.map(item => item.date),
+        ...allUpdates.map(item => item.date)
+      ]
+        .filter(Boolean)
+        .map(date => ({
+          original: date,
+          parsed: new Date(date)
+        }))
+        .filter(item => !Number.isNaN(item.parsed.getTime()))
+        .sort((a, b) => b.parsed - a.parsed);
+
+      setText("stat-documents", String(documentCount));
+      setText("stat-updates", String(updateCount));
+      setText("stat-last-date", dates.length ? dates[0].original : "—");
     }
 
-    if (!archiveRecords.length) {
-      document.getElementById("archive-list").replaceChildren(
-        makeElement(
-          "p",
-          "archive-empty",
-          "Не удалось загрузить архив."
-        )
-      );
-
-      document.getElementById("registry-list").replaceChildren(
-        makeElement(
-          "p",
-          "registry-empty",
-          "Не удалось загрузить реестр."
-        )
-      );
+    function renderAllPublications() {
+      renderUpdates();
+      renderArchive();
+      renderRegistry();
+      renderInterviews();
+      updateStatistics();
+      handleRecordRoute();
     }
 
-  } finally {
-    refreshRunning = false;
-  }
-}
+    async function refreshPublications(isInitial = false) {
+      if (refreshRunning) return;
 
-function startPublicationMonitoring() {
-  refreshPublications(false);
+      refreshRunning = true;
 
-  setInterval(() => {
-    if (!document.hidden) {
+      try {
+        const data = await fetchPublications();
+
+        if (isInitial || knownUpdateIds === null) {
+          knownUpdateIds = JSON.stringify(data.activeUpdateIds);
+          knownArchiveIds = JSON.stringify(data.archiveIds);
+        } else {
+          const previousUpdates = JSON.parse(knownUpdateIds || "[]");
+          const previousArchive = JSON.parse(knownArchiveIds || "[]");
+
+          const hasNewUpdate = data.activeUpdateIds.some(
+            id => !previousUpdates.includes(id)
+          );
+
+          const hasNewArchive = data.archiveIds.some(
+            id => !previousArchive.includes(id)
+          );
+
+          knownUpdateIds = JSON.stringify(data.activeUpdateIds);
+          knownArchiveIds = JSON.stringify(data.archiveIds);
+
+          allUpdates = data.allUpdates;
+          archiveRecords = data.archiveRecords;
+          renderAllPublications();
+
+          if (hasNewUpdate) {
+            showNotice("document");
+          } else if (hasNewArchive) {
+            showNotice("archive");
+          }
+
+          return;
+        }
+
+        allUpdates = data.allUpdates;
+        archiveRecords = data.archiveRecords;
+        renderAllPublications();
+
+      } catch (error) {
+        console.warn("Не удалось обновить публикации:", error);
+
+        if (!allUpdates.length) {
+          document.getElementById("updates-list").replaceChildren(
+            makeElement("p", "empty", "Не удалось загрузить журнал обновлений.")
+          );
+        }
+
+        if (!archiveRecords.length) {
+          document.getElementById("archive-list").replaceChildren(
+            makeElement("p", "archive-empty", "Не удалось загрузить архив.")
+          );
+
+          document.getElementById("registry-list").replaceChildren(
+            makeElement("p", "registry-empty", "Не удалось загрузить реестр.")
+          );
+        }
+      } finally {
+        refreshRunning = false;
+      }
+    }
+
+    function startPublicationMonitoring() {
+      // Проверка запускается сразу после первой загрузки.
       refreshPublications(false);
-      loadPolls();
-    }
-  }, UPDATE_INTERVAL);
-}
 
-
-/* =========================================================
-   21. ФИЛЬТРЫ И ПОИСК
-========================================================= */
-
-document
-  .getElementById("archive-filters")
-  .addEventListener("click", event => {
-    const button = event.target.closest("[data-category]");
-
-    if (!button) return;
-
-    activeArchiveCategory = button.dataset.category;
-
-    document.querySelectorAll(".archive-filter").forEach(item => {
-      item.classList.remove("active");
-    });
-
-    button.classList.add("active");
-
-    renderArchive();
-  });
-
-document
-  .getElementById("registry-filters")
-  .addEventListener("click", event => {
-    const button = event.target.closest("[data-category]");
-
-    if (!button) return;
-
-    activeRegistryCategory = button.dataset.category;
-
-    document.querySelectorAll(".registry-filter").forEach(item => {
-      item.classList.remove("active");
-    });
-
-    button.classList.add("active");
-
-    renderRegistry();
-  });
-
-document
-  .getElementById("archive-search")
-  .addEventListener("input", renderArchive);
-
-document
-  .getElementById("registry-search")
-  .addEventListener("input", renderRegistry);
-
-document
-  .getElementById("random-record")
-  .addEventListener("click", () => {
-    if (!archiveRecords.length) {
-      showNotice(
-        "general",
-        "Архив пока не содержит опубликованных документов."
-      );
-
-      return;
+      // Повторная проверка раз в минуту.
+      setInterval(() => {
+        if (!document.hidden) {
+          refreshPublications(false);
+          loadPolls();
+        }
+      }, UPDATE_INTERVAL);
     }
 
-    const item = archiveRecords[
-      Math.floor(Math.random() * archiveRecords.length)
-    ];
+    /* ФИЛЬТРЫ И ПОИСК */
 
-    openRecord(item);
-  });
+    document.getElementById("archive-filters").addEventListener("click", event => {
+      const button = event.target.closest("[data-category]");
+      if (!button) return;
 
+      activeArchiveCategory = button.dataset.category;
 
-/* =========================================================
-   22. ОТКРЫТИЕ ОТДЕЛЬНЫХ ДОКУМЕНТОВ
-========================================================= */
+      document.querySelectorAll(".archive-filter").forEach(item => {
+        item.classList.remove("active");
+      });
 
-function addRecordTextBlock(container, title, text) {
-  if (!text) return;
+      button.classList.add("active");
+      renderArchive();
+    });
 
-  const block = makeElement("section", "record-block");
+    document.getElementById("registry-filters").addEventListener("click", event => {
+      const button = event.target.closest("[data-category]");
+      if (!button) return;
 
-  block.append(
-    makeElement("h3", "", title),
-    makeElement("p", "", text)
-  );
+      activeRegistryCategory = button.dataset.category;
 
-  container.append(block);
-}
+      document.querySelectorAll(".registry-filter").forEach(item => {
+        item.classList.remove("active");
+      });
 
-function openRecord(item) {
-  const container = document.getElementById("record-content");
+      button.classList.add("active");
+      renderRegistry();
+    });
 
-  container.replaceChildren();
+    document.getElementById("archive-search").addEventListener("input", renderArchive);
+    document.getElementById("registry-search").addEventListener("input", renderRegistry);
 
-  const category = getCategory(item);
-  const number = item.number || "БЕЗ НОМЕРА";
-
-  container.append(
-    makeElement(
-      "div",
-      "record-number",
-      number + " / " +
-        (categoryNames[category] || "ДЕЛО")
-    ),
-
-    makeElement(
-      "h1",
-      "record-title",
-      item.title || "Без названия"
-    )
-  );
-
-  const facts = makeElement("div", "record-facts");
-
-  facts.append(
-    makeElement("span", "", "ДАТА: "),
-    makeElement(
-      "strong",
-      "",
-      item.date || "НЕ УКАЗАНА"
-    ),
-    makeElement("span", "", "СТАТУС: "),
-    makeElement(
-      "strong",
-      "",
-      item.status || "В АРХИВЕ"
-    )
-  );
-
-  container.append(facts);
-
-  addRecordTextBlock(
-    container,
-    "Краткое описание",
-    item.preview || item.summary || ""
-  );
-
-  addRecordTextBlock(
-    container,
-    "Текст документа",
-    item.text || item.description || ""
-  );
-
-  if (item.image) {
-    const imageBlock = makeElement(
-      "section",
-      "record-block"
-    );
-
-    imageBlock.append(
-      makeElement("h3", "", "Иллюстрация")
-    );
-
-    const image = document.createElement("img");
-
-    image.src = assetPath(item.image);
-    image.alt = item.title || "Иллюстрация к материалу";
-    image.loading = "lazy";
-
-    image.style.cssText =
-      "display:block;max-width:100%;max-height:600px;object-fit:contain;border:1px solid var(--line);";
-
-    image.onerror = () => imageBlock.remove();
-
-    imageBlock.append(image);
-    container.append(imageBlock);
-  }
-
-  if (
-    Array.isArray(item.materials) &&
-    item.materials.length
-  ) {
-    const block = makeElement(
-      "section",
-      "record-block"
-    );
-
-    block.append(
-      makeElement("h3", "", "Материалы дела")
-    );
-
-    const list = makeElement(
-      "div",
-      "record-materials"
-    );
-
-    item.materials.forEach(material => {
-      const text = typeof material === "string"
-        ? material
-        : material.title || material.text || "";
-
-      if (text) {
-        list.append(
-          makeElement("div", "record-material", text)
-        );
+    document.getElementById("random-record").addEventListener("click", () => {
+      if (!archiveRecords.length) {
+        showNotice("general", "Архив пока не содержит опубликованных документов.");
+        return;
       }
+
+      const item = archiveRecords[
+        Math.floor(Math.random() * archiveRecords.length)
+      ];
+
+      openRecord(item);
     });
 
-    block.append(list);
-    container.append(block);
-  }
+    /* ОТДЕЛЬНЫЕ СТРАНИЦЫ ДЕЛ */
 
-  if (
-    Array.isArray(item.timeline) &&
-    item.timeline.length
-  ) {
-    const block = makeElement(
-      "section",
-      "record-block"
-    );
+    function addRecordTextBlock(container, title, text) {
+      if (!text) return;
 
-    block.append(
-      makeElement("h3", "", "Хронология")
-    );
-
-    const list = makeElement(
-      "div",
-      "record-timeline"
-    );
-
-    item.timeline.forEach(entry => {
-      const row = makeElement(
-        "div",
-        "record-timeline-item"
+      const block = makeElement("section", "record-block");
+      block.append(
+        makeElement("h3", "", title),
+        makeElement("p", "", text)
       );
+      container.append(block);
+    }
 
-      row.append(
+    function openRecord(item) {
+      const container = document.getElementById("record-content");
+      container.replaceChildren();
+
+      const category = getCategory(item);
+      const number = item.number || "БЕЗ НОМЕРА";
+
+      container.append(
         makeElement(
           "div",
-          "record-timeline-date",
-          entry.date || ""
+          "record-number",
+          number + " / " + (categoryNames[category] || "ДЕЛО")
         ),
-
-        makeElement(
-          "div",
-          "record-timeline-text",
-          entry.text || ""
-        )
+        makeElement("h1", "record-title", item.title || "Без названия")
       );
 
-      list.append(row);
+      const facts = makeElement("div", "record-facts");
+      facts.append(
+        makeElement("span", "", "ДАТА: "),
+        makeElement("strong", "", item.date || "НЕ УКАЗАНА"),
+        makeElement("span", "", "СТАТУС: "),
+        makeElement("strong", "", item.status || "В АРХИВЕ")
+      );
+      container.append(facts);
+
+      addRecordTextBlock(
+        container,
+        "Краткое описание",
+        item.preview || item.summary || ""
+      );
+
+      addRecordTextBlock(
+        container,
+        "Текст документа",
+        item.text || item.description || ""
+      );
+
+      if (item.image) {
+        const imageBlock = makeElement("section", "record-block");
+        imageBlock.append(makeElement("h3", "", "Иллюстрация"));
+        const image = document.createElement("img");
+        image.src = assetPath(item.image);
+        image.alt = item.title || "Иллюстрация к материалу";
+        image.loading = "lazy";
+        image.style.cssText = "display:block;max-width:100%;max-height:600px;object-fit:contain;border:1px solid var(--line);";
+        image.onerror = () => imageBlock.remove();
+        imageBlock.append(image);
+        container.append(imageBlock);
+      }
+
+      if (Array.isArray(item.materials) && item.materials.length) {
+        const block = makeElement("section", "record-block");
+        block.append(makeElement("h3", "", "Материалы дела"));
+
+        const list = makeElement("div", "record-materials");
+
+        item.materials.forEach(material => {
+          const text = typeof material === "string"
+            ? material
+            : material.title || material.text || "";
+
+          if (text) {
+            list.append(makeElement("div", "record-material", text));
+          }
+        });
+
+        block.append(list);
+        container.append(block);
+      }
+
+      if (Array.isArray(item.timeline) && item.timeline.length) {
+        const block = makeElement("section", "record-block");
+        block.append(makeElement("h3", "", "Хронология"));
+
+        const list = makeElement("div", "record-timeline");
+
+        item.timeline.forEach(entry => {
+          const row = makeElement("div", "record-timeline-item");
+
+          row.append(
+            makeElement("div", "record-timeline-date", entry.date || ""),
+            makeElement("div", "record-timeline-text", entry.text || "")
+          );
+
+          list.append(row);
+        });
+
+        block.append(list);
+        container.append(block);
+      }
+
+      if (item.result) {
+        const block = makeElement("section", "record-block");
+        block.append(
+          makeElement("h3", "", "Итог"),
+          makeElement("div", "record-result", item.result)
+        );
+        container.append(block);
+      }
+
+      const view = document.getElementById("record-view");
+      view.classList.add("visible");
+      view.setAttribute("aria-hidden", "false");
+      document.body.classList.add("record-open");
+      view.scrollTop = 0;
+
+      const slug = item._slug || item.slug || "";
+      if (slug) {
+        history.replaceState(
+          null,
+          "",
+          "#record/" + encodeURIComponent(slug)
+        );
+      }
+    }
+
+    function closeRecord() {
+      const view = document.getElementById("record-view");
+      view.classList.remove("visible");
+      view.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("record-open");
+    }
+
+    function handleRecordRoute() {
+      let hash = location.hash || "";
+
+      try {
+        hash = decodeURIComponent(hash);
+      } catch {
+        closeRecord();
+        return;
+      }
+
+      if (!hash.startsWith("#record/")) {
+        closeRecord();
+        return;
+      }
+
+      const slug = hash.slice("#record/".length);
+
+      const item = [...archiveRecords, ...interviewRecords].find(record =>
+        record._slug === slug || record.slug === slug
+      );
+
+      if (item) {
+        openRecord(item);
+      } else {
+        closeRecord();
+      }
+    }
+
+    window.addEventListener("hashchange", handleRecordRoute);
+
+    document.querySelector(".record-back").addEventListener("click", () => {
+      closeRecord();
     });
 
-    block.append(list);
-    container.append(block);
-  }
+    /* ОБРАТНАЯ СВЯЗЬ */
 
-  if (item.result) {
-    const block = makeElement(
-      "section",
-      "record-block"
-    );
+    document.getElementById("feedback-form").addEventListener("submit", event => {
+      event.preventDefault();
 
-    block.append(
-      makeElement("h3", "", "Итог"),
-      makeElement(
-        "div",
-        "record-result",
-        item.result
-      )
-    );
+      const message = document.getElementById("feedback-message").value.trim();
+      if (!message) return;
 
-    container.append(block);
-  }
+      const email = "klsh.committee@proton.me";
+      const subject = encodeURIComponent("Обращение в КЛШ");
+      const body = encodeURIComponent(message);
 
-  const view = document.getElementById("record-view");
+      window.location.href =
+        "mailto:" + email +
+        "?subject=" + subject +
+        "&body=" + body;
+    });
 
-  view.classList.add("visible");
-  view.setAttribute("aria-hidden", "false");
+    /* ГЛАЗ-НАБЛЮДАТЕЛЬ */
 
-  document.body.classList.add("record-open");
+    const watcher = document.getElementById("watcher");
 
-  view.scrollTop = 0;
-
-  const slug = item._slug || item.slug || "";
-
-  if (slug) {
-    history.replaceState(
-      null,
-      "",
-      "#record/" + encodeURIComponent(slug)
-    );
-  }
-}
-
-function closeRecord() {
-  const view = document.getElementById("record-view");
-
-  view.classList.remove("visible");
-  view.setAttribute("aria-hidden", "true");
-
-  document.body.classList.remove("record-open");
-}
-
-function handleRecordRoute() {
-  let hash = location.hash || "";
-
-  try {
-    hash = decodeURIComponent(hash);
-  } catch {
-    closeRecord();
-    return;
-  }
-
-  if (!hash.startsWith("#record/")) {
-    closeRecord();
-    return;
-  }
-
-  const slug = hash.slice("#record/".length);
-
-  const item = [
-    ...archiveRecords,
-    ...interviewRecords
-  ].find(record =>
-    record._slug === slug ||
-    record.slug === slug
-  );
-
-  if (item) {
-    openRecord(item);
-  } else {
-    closeRecord();
-  }
-}
-
-window.addEventListener(
-  "hashchange",
-  handleRecordRoute
-);
-
-document
-  .querySelector(".record-back")
-  .addEventListener("click", () => {
-    closeRecord();
-  });
-
-
-/* =========================================================
-   23. ОБРАТНАЯ СВЯЗЬ
-========================================================= */
-
-document
-  .getElementById("feedback-form")
-  .addEventListener("submit", event => {
-    event.preventDefault();
-
-    const message = document
-      .getElementById("feedback-message")
-      .value
-      .trim();
-
-    if (!message) return;
-
-    const email = "klsh.committee@proton.me";
-    const subject = encodeURIComponent("Обращение в КЛШ");
-    const body = encodeURIComponent(message);
-
-    window.location.href =
-      "mailto:" + email +
-      "?subject=" + subject +
-      "&body=" + body;
-  });
-
-
-/* =========================================================
-   24. ГЛАЗ-НАБЛЮДАТЕЛЬ
-========================================================= */
-
-const watcher = document.getElementById("watcher");
-
-function randomBetween(min, max) {
-  return Math.random() * (max - min) + min;
-}
-
-function scheduleWatcher(delay) {
-  clearTimeout(watcherTimer);
-
-  watcherTimer = setTimeout(
-    showWatcher,
-    delay
-  );
-}
-
-function showWatcher() {
-  if (
-    document.hidden ||
-    document.body.classList.contains("record-open")
-  ) {
-    scheduleWatcher(5000);
-    return;
-  }
-
-  const margin = 25;
-  const width = watcher.offsetWidth || 88;
-  const height = watcher.offsetHeight || 52;
-
-  const maxX = Math.max(
-    margin,
-    window.innerWidth - width - margin
-  );
-
-  const maxY = Math.max(
-    margin,
-    window.innerHeight - height - margin
-  );
-
-  watcher.style.left =
-    randomBetween(margin, maxX) + "px";
-
-  watcher.style.top =
-    randomBetween(margin, maxY) + "px";
-
-  watcher.classList.add("visible");
-
-  const visibleTime = randomBetween(6500, 9500);
-
-  setTimeout(() => {
-    watcher.classList.remove("visible");
-
-    scheduleWatcher(
-      randomBetween(4500, 11000)
-    );
-  }, visibleTime);
-}
-
-
-/* =========================================================
-   25. ВОЗВРАЩЕНИЕ НА ВКЛАДКУ
-========================================================= */
-
-document.addEventListener(
-  "visibilitychange",
-  () => {
-    if (document.hidden) {
-      watcher.classList.remove("visible");
-      hideNotice();
-    } else {
-      refreshPublications(false);
-      loadPolls();
-      registerPageView();
+    function randomBetween(min, max) {
+      return Math.random() * (max - min) + min;
     }
-  }
-);
 
+    function scheduleWatcher(delay) {
+      clearTimeout(watcherTimer);
+      watcherTimer = setTimeout(showWatcher, delay);
+    }
 
-/* =========================================================
-   26. ЗАПУСК САЙТА
-========================================================= */
+    function showWatcher() {
+      if (document.hidden || document.body.classList.contains("record-open")) {
+        scheduleWatcher(5000);
+        return;
+      }
 
-async function init() {
-  await Promise.allSettled([
-    loadSite(),
-    loadPositions(),
-    loadQuotes(),
-    refreshPublications(true),
-    loadPolls(),
-    registerPageView()
-  ]);
+      const margin = 25;
+      const width = watcher.offsetWidth || 88;
+      const height = watcher.offsetHeight || 52;
 
-  handleRecordRoute();
+      const maxX = Math.max(margin, window.innerWidth - width - margin);
+      const maxY = Math.max(margin, window.innerHeight - height - margin);
 
-  if (!safeStorageGet("klsh-opening-shown")) {
-    safeStorageSet(
-      "klsh-opening-shown",
-      "true"
-    );
+      watcher.style.left = randomBetween(margin, maxX) + "px";
+      watcher.style.top = randomBetween(margin, maxY) + "px";
+      watcher.classList.add("visible");
 
-    setTimeout(() => {
-      showNotice("opening");
-    }, 1800);
-  }
+      const visibleTime = randomBetween(6500, 9500);
 
-  startGeneralNotices();
-  startPublicationMonitoring();
+      setTimeout(() => {
+        watcher.classList.remove("visible");
+        scheduleWatcher(randomBetween(4500, 11000));
+      }, visibleTime);
+    }
 
-  scheduleWatcher(
-    randomBetween(2500, 7000)
-  );
-}
+    /* ПОВЕДЕНИЕ ПРИ ВОЗВРАЩЕНИИ НА ВКЛАДКУ */
 
-init();
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        watcher.classList.remove("visible");
+        hideNotice();
+      } else {
+        refreshPublications(false);
+        loadPolls();
+        registerPageView();
+      }
+    });
 
-</script>
+    /* ЗАПУСК */
+
+    async function init() {
+  
+
+      await Promise.allSettled([
+        loadSite(),
+        loadPositions(),
+        loadQuotes(),
+        refreshPublications(true),
+        loadPolls(),
+        registerPageView()
+      ]);
+
+      handleRecordRoute();
+
+      if (!safeStorageGet("klsh-opening-shown")) {
+        safeStorageSet("klsh-opening-shown", "true");
+        setTimeout(() => showNotice("opening"), 1800);
+      }
+
+      startGeneralNotices();
+      startPublicationMonitoring();
+      scheduleWatcher(randomBetween(2500, 7000));
+    }
+
+    init();
+  </script>
 </body>
 </html>
