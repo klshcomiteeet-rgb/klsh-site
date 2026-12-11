@@ -1,0 +1,205 @@
+
+media:
+  input: uploads
+  output: /uploads
+
+content:
+  - name: site
+    label: Главная страница
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - name: eyebrow
+        label: Надпись над заголовком
+        type: string
+      - name: headline
+        label: Главный заголовок
+        type: string
+      - name: intro
+        label: Вступительный текст
+        type: text
+      - name: logo
+        label: Логотип
+        type: image
+      - name: aboutTitle
+        label: Заголовок раздела о комитете
+        type: string
+      - name: aboutText
+        label: Текст о комитете
+        type: text
+      - name: principlesTitle
+        label: Заголовок принципов
+        type: string
+      - name: principles
+        label: Принципы
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Название
+            type: string
+          - name: text
+            label: Описание
+            type: text
+      - name: positionsTitle
+        label: Заголовок положений
+        type: string
+      - name: archiveTitle
+        label: Заголовок архива
+        type: string
+      - name: archiveIntro
+        label: Описание архива
+        type: text
+      - name: archiveItems
+        label: Разделы архива
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Номер раздела
+            type: string
+          - name: title
+            label: Название раздела
+            type: string
+
+  - name: provisions
+    label: Свод положений
+    type: file
+    path: content/provisions.json
+    format: json
+    fields:
+      - name: items
+        label: Положения
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Название
+            type: string
+          - name: text
+            label: Текст
+            type: text
+
+  - name: quotes
+    label: Цитаты КЛШ
+    type: file
+    path: content/quotes.json
+    format: json
+    fields:
+      - name: items
+        label: Цитаты
+        type: object
+        list: true
+        fields:
+          - name: text
+            label: Текст цитаты
+            type: text
+
+  - name: updates
+    label: Журнал обновлений
+    type: collection
+    path: content/updates
+    filename: "{primary}.json"
+    view:
+      fields:
+        - date
+        - title
+        - category
+        - archived
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Заголовок
+        type: string
+      - name: date
+        label: Дата
+        type: date
+      - name: category
+        label: Категория
+        type: string
+      - name: text
+        label: Текст обновления
+        type: text
+      - name: image
+        label: Фотография
+        type: image
+      - name: archived
+        label: Перенести в архив
+        type: boolean
+
+  - name: archive
+    label: Архив документов
+    type: collection
+    path: content/archive
+    filename: "{primary}.json"
+    view:
+      fields:
+        - number
+        - date
+        - title
+        - archiveCategory
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: number
+        label: Номер документа
+        type: string
+      - name: date
+        label: Дата
+        type: date
+      - name: archiveCategory
+        label: Раздел архива
+        type: select
+        options:
+          values:
+            - label: Разоблачения
+              value: exposures
+            - label: Дела
+              value: cases
+            - label: Документы
+              value: documents
+      - name: title
+        label: Название
+        type: string
+      - name: preview
+        label: Краткое описание
+        type: text
+      - name: text
+        label: Полный текст
+        type: rich-text
+      - name: status
+        label: Статус дела
+        type: string
+      - name: materials
+        label: Материалы
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Название материала
+            type: string
+          - name: text
+            label: Описание материала
+            type: text
+      - name: timeline
+        label: Хронология
+        type: object
+        list: true
+        fields:
+          - name: date
+            label: Дата
+            type: string
+          - name: text
+            label: Событие
+            type: text
+      - name: result
+        label: Итог
+        type: text
+
+settings:
+  content:
+    merge: true

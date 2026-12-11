@@ -1,0 +1,1294 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>КЛШ — Панель управления</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{
+  --bg:#111010;--panel:#191616;--panel2:#211c1c;
+  --red:#982b32;--red2:#681d24;--text:#eee6e2;
+  --muted:#a99b97;--line:#392d2d;--green:#66866a;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;min-height:100vh
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.topline{height:5px;background:var(--red)}
+header{
+  padding:22px 5%;border-bottom:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;
+  gap:15px;flex-wrap:wrap
+}
+.brand{font-size:19px;font-weight:bold;letter-spacing:2px}
+.brand small{
+  display:block;color:var(--muted);font-size:10px;
+  margin-top:5px;letter-spacing:3px
+}
+main{width:min(1200px,92%);margin:35px auto}
+h1{font-size:27px;margin:0 0 8px}
+h2{font-size:19px;margin:0 0 18px}
+p{color:var(--muted);line-height:1.55}
+.muted{color:var(--muted);font-size:13px}
+.panel{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:9px;padding:22px;margin-bottom:20px
+}
+.login{max-width:430px;margin:80px auto}
+label{
+  display:block;font-size:13px;color:var(--muted);
+  margin:15px 0 7px
+}
+input,textarea,select{
+  width:100%;background:#100e0e;color:var(--text);
+  border:1px solid var(--line);border-radius:5px;
+  padding:12px;outline:none
+}
+input:focus,textarea:focus,select:focus{border-color:var(--red)}
+textarea{min-height:130px;resize:vertical;line-height:1.5}
+button{
+  background:var(--red);color:white;border:0;
+  border-radius:5px;padding:11px 16px
+}
+button:hover{background:#b23840}
+button.secondary{background:var(--panel2);border:1px solid var(--line)}
+button.danger{background:#672329}
+button:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin:25px 0}
+nav button{background:var(--panel2);border:1px solid var(--line)}
+nav button.active{background:var(--red);border-color:var(--red)}
+.grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;margin:22px 0
+}
+.stat{
+  background:var(--panel);border:1px solid var(--line);
+  padding:18px;border-radius:8px
+}
+.stat strong{font-size:27px;display:block;margin-bottom:7px}
+.stat span{font-size:12px;color:var(--muted)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:normal}
+td button{padding:7px 10px;font-size:12px;margin:2px}
+.hidden{display:none!important}
+.notice{
+  padding:12px;border-radius:5px;background:var(--panel2);
+  color:var(--muted);margin:12px 0
+}
+.error{color:#e58b8b}
+.success{color:#9bc49e}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}
+.form-grid .wide{grid-column:1/-1}
+.item{padding:15px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item-title{font-weight:bold;margin-bottom:6px}
+.pill{
+  display:inline-block;padding:4px 8px;border-radius:20px;
+  background:var(--panel2);color:#d8b5b5;font-size:11px;
+  margin-right:4px
+}
+.check-label{display:flex;align-items:center;gap:9px}
+.check-label input{width:auto}
+.category-hint{font-size:12px;color:var(--muted);margin-top:7px}
+footer{
+  border-top:1px solid var(--line);padding:25px 5%;
+  color:var(--muted);font-size:12px;text-align:center
+}
+@media(max-width:700px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .form-grid{grid-template-columns:1fr}
+  .form-grid .wide{grid-column:auto}
+  header{align-items:flex-start}
+  main{margin:25px auto}
+  .panel{padding:16px}
+}
+</style>
+</head>
+<body>
+
+<div class="topline"></div>
+
+<header>
+  <div class="brand">
+    КЛШ / ADMIN
+    <small>ПАНЕЛЬ УПРАВЛЕНИЯ</small>
+  </div>
+  <button id="logoutBtn" class="secondary hidden" onclick="logout()">Выйти</button>
+</header>
+
+<main>
+
+<section id="loginScreen" class="panel login">
+  <h1>Вход в систему</h1>
+  <p>Панель управления КЛШ. Доступ только для администратора.</p>
+  <form id="loginForm">
+    <label for="email">Электронная почта</label>
+    <input id="email" type="email" autocomplete="username" required>
+
+    <label for="password">Пароль</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+
+    <div class="actions">
+      <button type="submit" id="loginButton">Войти</button>
+    </div>
+    <div id="loginMessage" class="notice hidden"></div>
+  </form>
+</section>
+
+<section id="adminScreen" class="hidden">
+  <h1>Панель управления</h1>
+  <p id="adminGreeting">Управление материалами и настройками КЛШ.</p>
+
+  <nav>
+    <button class="active" data-page="dashboard">Главная</button>
+    <button data-page="publications">Публикации</button>
+    <button data-page="interviews">Интервью</button>
+    <button data-page="quotes">Цитаты</button>
+    <button data-page="provisions">Положения</button>
+    <button data-page="principles">Принципы</button>
+    <button data-page="polls">Опросы</button>
+    <button data-page="statistics">Посещения</button>
+    <button data-page="activity">Журнал действий</button>
+  </nav>
+
+  <section id="page-dashboard" class="admin-page">
+    <div class="grid">
+      <div class="stat"><strong id="statViews">—</strong><span>Посещений</span></div>
+      <div class="stat"><strong id="statContent">—</strong><span>Публикаций</span></div>
+      <div class="stat"><strong id="statInterviews">—</strong><span>Интервью</span></div>
+      <div class="stat"><strong id="statPolls">—</strong><span>Опросов</span></div>
+    </div>
+    <div class="panel">
+      <h2>Последние действия</h2>
+      <div id="recentActivity" class="muted">Загрузка...</div>
+    </div>
+  </section>
+
+  <section id="page-publications" class="admin-page hidden">
+    <div class="panel">
+      <h2>Публикации</h2>
+      <p>Создание и управление материалами.</p>
+      <div class="actions">
+        <button onclick="newContent('publication')">+ Новая публикация</button>
+        <button class="secondary" onclick="loadContent('publication')">Обновить список</button>
+      </div>
+    </div>
+    <div class="panel">
+      <label for="publicationFilter">Фильтр по категории</label>
+      <select id="publicationFilter" onchange="loadContent('publication')">
+        <option value="">Все категории</option>
+        <option value="exposures">Разоблачения</option>
+        <option value="cases">Дела комитета</option>
+        <option value="documents">Постановления</option>
+        <option value="updates">Обновления</option>
+      </select>
+      <div id="publicationList" class="table-wrap">Загрузка...</div>
+    </div>
+  </section>
+
+  <section id="page-interviews" class="admin-page hidden">
+    <div class="panel">
+      <h2>Интервью</h2>
+      <p>Интервью публикуются отдельно от четырёх основных категорий.</p>
+      <button onclick="newContent('interview')">+ Добавить интервью</button>
+    </div>
+    <div class="panel">
+      <div id="interviewList">Загрузка...</div>
+    </div>
+  </section>
+
+  <!-- ЦИТАТЫ -->
+  <section id="page-quotes" class="admin-page hidden">
+    <div class="panel">
+      <h2>Цитаты</h2>
+      <p>Добавление, редактирование и удаление цитат.</p>
+      <button onclick="newStaticItem('quotes')">+ Добавить цитату</button>
+    </div>
+    <div class="panel">
+      <div id="quotesList">Загрузка...</div>
+    </div>
+  </section>
+
+  <!-- ПОЛОЖЕНИЯ -->
+  <section id="page-provisions" class="admin-page hidden">
+    <div class="panel">
+      <h2>Положения</h2>
+      <p>Управление сводом положений комитета.</p>
+      <button onclick="newStaticItem('provisions')">+ Добавить положение</button>
+    </div>
+    <div class="panel">
+      <div id="provisionsList">Загрузка...</div>
+    </div>
+  </section>
+
+  <!-- ПРИНЦИПЫ -->
+  <section id="page-principles" class="admin-page hidden">
+    <div class="panel">
+      <h2>Принципы</h2>
+      <p>Управление принципами комитета.</p>
+      <button onclick="newStaticItem('principles')">+ Добавить принцип</button>
+    </div>
+    <div class="panel">
+      <div id="principlesList">Загрузка...</div>
+    </div>
+  </section>
+
+  <!-- РЕДАКТОР СТАТИЧЕСКИХ РАЗДЕЛОВ -->
+  <section id="page-static-editor" class="admin-page hidden">
+    <div class="panel">
+      <h2 id="staticEditorHeading">Новая запись</h2>
+      <form id="staticForm">
+        <input type="hidden" id="staticCategory">
+        <input type="hidden" id="staticId">
+
+        <div id="staticTitleField">
+          <label for="staticTitle">Заголовок</label>
+          <input id="staticTitle">
+        </div>
+
+        <div>
+          <label id="staticTextLabel" for="staticText">Текст</label>
+          <textarea id="staticText" required></textarea>
+        </div>
+
+        <div id="staticAuthorField">
+          <label for="staticAuthor">Автор (необязательно)</label>
+          <input id="staticAuthor">
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="saveStaticButton">Сохранить</button>
+          <button type="button" class="secondary" onclick="cancelStaticEditor()">Отмена</button>
+        </div>
+        <div id="staticMessage" class="notice hidden"></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="page-editor" class="admin-page hidden">
+    <div class="panel">
+      <h2 id="editorHeading">Новая публикация</h2>
+
+      <form id="contentForm">
+        <input type="hidden" id="contentId">
+
+        <div id="categoryField">
+          <label for="contentCategory">Категория публикации</label>
+          <select id="contentCategory" required>
+            <option value="exposures">Разоблачения</option>
+            <option value="cases">Дела комитета</option>
+            <option value="documents">Постановления</option>
+            <option value="updates">Обновления</option>
+          </select>
+          <div class="category-hint">
+            Выбери одну из четырёх категорий. Интервью добавляются отдельно.
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div>
+            <label for="contentNumber">Номер документа</label>
+            <input id="contentNumber" placeholder="КЛШ-001">
+          </div>
+
+          <div>
+            <label for="contentDate">Дата публикации</label>
+            <input id="contentDate" type="date">
+          </div>
+
+          <div class="wide">
+            <label for="contentTitle">Заголовок</label>
+            <input id="contentTitle" required>
+          </div>
+
+          <div class="wide">
+            <label for="contentText">Полный текст</label>
+            <textarea id="contentText" required></textarea>
+          </div>
+
+          <div class="wide">
+            <label for="contentImage">Ссылка на изображение (необязательно)</label>
+            <input id="contentImage" type="url" placeholder="https://...">
+          </div>
+
+          <div class="wide">
+            <label for="contentMaterials">Материалы и источники (по одному на строку)</label>
+            <textarea id="contentMaterials" placeholder="https://example.com"></textarea>
+          </div>
+
+          <div class="wide">
+            <label for="contentTimeline">Хронология (по одному событию на строку)</label>
+            <textarea id="contentTimeline"></textarea>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="saveContentButton">Сохранить публикацию</button>
+          <button type="button" class="secondary" onclick="cancelEditor()">Отмена</button>
+        </div>
+        <div id="contentMessage" class="notice hidden"></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="page-polls" class="admin-page hidden">
+    <div class="panel">
+      <h2>Создать опрос</h2>
+      <form id="pollForm">
+        <label for="pollTitle">Вопрос</label>
+        <input id="pollTitle" required>
+
+        <label for="pollDescription">Описание (необязательно)</label>
+        <textarea id="pollDescription" style="min-height:70px"></textarea>
+
+        <label for="pollOptions">Варианты ответа — каждый с новой строки</label>
+        <textarea id="pollOptions" required placeholder="Первый вариант&#10;Второй вариант"></textarea>
+
+        <label class="check-label">
+          <input id="pollMultiple" type="checkbox">
+          Разрешить несколько вариантов
+        </label>
+
+        <div class="actions">
+          <button type="submit" id="createPollButton">Создать опрос</button>
+        </div>
+        <div id="pollMessage" class="notice hidden"></div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>Опросы и результаты</h2>
+      <p>Количество голосов и результаты отображаются только в панели администратора.</p>
+      <div id="pollList">Загрузка...</div>
+    </div>
+  </section>
+
+  <section id="page-statistics" class="admin-page hidden">
+    <div class="panel">
+      <h2>Посещения сайта</h2>
+      <div class="grid">
+        <div class="stat"><strong id="totalViews">—</strong><span>Всего посещений</span></div>
+        <div class="stat"><strong id="todayViews">—</strong><span>Сегодня</span></div>
+      </div>
+      <button class="secondary" onclick="loadStatistics()">Обновить статистику</button>
+    </div>
+  </section>
+
+  <section id="page-activity" class="admin-page hidden">
+    <div class="panel">
+      <h2>Журнал действий администратора</h2>
+      <div id="activityList">Загрузка...</div>
+    </div>
+  </section>
+</section>
+</main>
+
+<footer>КЛШ · Панель управления · Доступ ограничен</footer>
+
+<script>
+const SUPABASE_URL = "https://tdmqrgmtdrarleskllhf.supabase.co";
+const SUPABASE_KEY = "sb_publishable_rs_jYfJrbVLag7qeuAOWtg__t_K7Tb9";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let currentUser = null;
+let editorMode = "publication";
+let staticEditorMode = "quotes";
+
+const categories = {
+  exposures: "Разоблачения",
+  cases: "Дела комитета",
+  documents: "Постановления",
+  updates: "Обновления",
+  interviews: "Интервью"
+};
+
+const staticSections = {
+  quotes: {
+    title: "Цитата",
+    list: "quotesList",
+    heading: "Цитаты",
+    titleField: false,
+    authorField: true,
+    textLabel: "Текст цитаты"
+  },
+  provisions: {
+    title: "Положение",
+    list: "provisionsList",
+    heading: "Положения",
+    titleField: true,
+    authorField: false,
+    textLabel: "Текст положения"
+  },
+  principles: {
+    title: "Принцип",
+    list: "principlesList",
+    heading: "Принципы",
+    titleField: true,
+    authorField: false,
+    textLabel: "Описание принципа"
+  }
+};
+
+const $ = id => document.getElementById(id);
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+function showMessage(id, message, error = false) {
+  const element = $(id);
+  element.textContent = message;
+  element.classList.remove("hidden", "error", "success");
+  element.classList.add(error ? "error" : "success");
+}
+
+function hideMessage(id) {
+  $(id).classList.add("hidden");
+}
+
+function todayISO() {
+  const date = new Date();
+  const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+  return local.toISOString().slice(0, 10);
+}
+
+function linesToArray(value) {
+  return value.split("\n").map(line => line.trim()).filter(Boolean);
+}
+
+function arrayToLines(value) {
+  if (!Array.isArray(value)) return "";
+  return value.map(item => {
+    if (typeof item === "string") return item;
+    return item.title || item.url || item.text || JSON.stringify(item);
+  }).join("\n");
+}
+
+async function logActivity(action, description = "") {
+  if (!currentUser) return;
+
+  const { error } = await db.from("admin_activity").insert({
+    user_id: currentUser.id,
+    action,
+    description
+  });
+
+  if (error) console.warn("Не удалось записать действие:", error.message);
+}
+
+function showPage(name) {
+  document.querySelectorAll(".admin-page").forEach(page => {
+    page.classList.add("hidden");
+  });
+
+  const target = $("page-" + name);
+  if (target) target.classList.remove("hidden");
+
+  document.querySelectorAll("nav button").forEach(button => {
+    button.classList.toggle("active", button.dataset.page === name);
+  });
+
+  if (name === "dashboard") loadDashboard();
+  if (name === "publications") loadContent("publication");
+  if (name === "interviews") loadContent("interview");
+  if (name === "quotes") loadStaticContent("quotes");
+  if (name === "provisions") loadStaticContent("provisions");
+  if (name === "principles") loadStaticContent("principles");
+  if (name === "polls") loadPolls();
+  if (name === "statistics") loadStatistics();
+  if (name === "activity") loadActivity();
+}
+
+document.querySelectorAll("nav button").forEach(button => {
+  button.addEventListener("click", () => showPage(button.dataset.page));
+});
+
+async function checkAdmin() {
+  const { data: sessionData, error: sessionError } = await db.auth.getSession();
+  const session = sessionData?.session;
+
+  if (sessionError || !session) {
+    showLogin();
+    return;
+  }
+
+  currentUser = session.user;
+
+  const { data, error } = await db.rpc("is_admin");
+
+  if (error || data !== true) {
+    await db.auth.signOut();
+    currentUser = null;
+    showLogin("Эта учётная запись не имеет прав администратора.");
+    return;
+  }
+
+  $("loginScreen").classList.add("hidden");
+  $("adminScreen").classList.remove("hidden");
+  $("logoutBtn").classList.remove("hidden");
+  $("adminGreeting").textContent =
+    "Вы вошли как " + (currentUser.email || "администратор");
+
+  showPage("dashboard");
+}
+
+function showLogin(message = "") {
+  $("loginScreen").classList.remove("hidden");
+  $("adminScreen").classList.add("hidden");
+  $("logoutBtn").classList.add("hidden");
+
+  if (message) showMessage("loginMessage", message, true);
+}
+
+$("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  $("loginButton").disabled = true;
+  $("loginButton").textContent = "Проверка...";
+
+  const { error } = await db.auth.signInWithPassword({
+    email: $("email").value.trim(),
+    password: $("password").value
+  });
+
+  $("loginButton").disabled = false;
+  $("loginButton").textContent = "Войти";
+
+  if (error) {
+    showMessage("loginMessage", "Не удалось войти: " + error.message, true);
+    return;
+  }
+
+  hideMessage("loginMessage");
+  await checkAdmin();
+});
+
+async function logout() {
+  await db.auth.signOut();
+  currentUser = null;
+  showLogin();
+}
+
+db.auth.onAuthStateChange(event => {
+  if (event === "SIGNED_OUT") {
+    currentUser = null;
+    showLogin();
+  }
+});
+
+async function loadDashboard() {
+  const [views, content, interviews, polls] = await Promise.all([
+    db.from("page_views").select("id", { count:"exact", head:true }),
+    db.from("content_items").select("id", { count:"exact", head:true })
+      .neq("category", "interviews"),
+    db.from("content_items").select("id", { count:"exact", head:true })
+      .eq("category", "interviews"),
+    db.from("polls").select("id", { count:"exact", head:true })
+  ]);
+
+  $("statViews").textContent = views.count ?? "—";
+  $("statContent").textContent = content.count ?? "—";
+  $("statInterviews").textContent = interviews.count ?? "—";
+  $("statPolls").textContent = polls.count ?? "—";
+
+  const { data, error } = await db.from("admin_activity")
+    .select("*")
+    .order("created_at", { ascending:false })
+    .limit(5);
+
+  if (error) {
+    $("recentActivity").textContent = "Не удалось загрузить журнал.";
+    return;
+  }
+
+  $("recentActivity").innerHTML = data?.length
+    ? data.map(item => `
+      <div class="item">
+        <div class="item-title">${escapeHTML(item.action)}</div>
+        <div class="muted">${escapeHTML(item.description)}</div>
+        <div class="muted">${new Date(item.created_at).toLocaleString("ru-RU")}</div>
+      </div>
+    `).join("")
+    : "Действий пока нет.";
+}
+
+/* ПУБЛИКАЦИИ И ИНТЕРВЬЮ */
+
+function newContent(mode) {
+  editorMode = mode;
+  $("contentForm").reset();
+  $("contentId").value = "";
+  $("contentDate").value = todayISO();
+  $("contentMaterials").value = "";
+  $("contentTimeline").value = "";
+  $("contentImage").value = "";
+
+  const isInterview = mode === "interview";
+
+  $("categoryField").classList.toggle("hidden", isInterview);
+  $("editorHeading").textContent =
+    isInterview ? "Новое интервью" : "Новая публикация";
+
+  $("contentText").placeholder = isInterview
+    ? "Текст интервью. Можно указать вопросы и ответы."
+    : "Полный текст публикации";
+
+  $("saveContentButton").textContent =
+    isInterview ? "Сохранить интервью" : "Сохранить публикацию";
+
+  hideMessage("contentMessage");
+  showPage("editor");
+}
+
+function cancelEditor() {
+  showPage(editorMode === "interview" ? "interviews" : "publications");
+}
+
+async function loadContent(mode) {
+  const isInterview = mode === "interview";
+  const target = isInterview ? "interviewList" : "publicationList";
+
+  let query = db.from("content_items")
+    .select("*")
+    .order("date", { ascending:false });
+
+  if (isInterview) {
+    query = query.eq("category", "interviews");
+  } else {
+    const category = $("publicationFilter").value;
+
+    if (category) {
+      query = query.eq("category", category);
+    } else {
+      query = query.in("category", [
+        "exposures", "cases", "documents", "updates"
+      ]);
+    }
+  }
+
+  const { data, error } = await query;
+
+  if (error) {
+    $(target).textContent = "Ошибка загрузки: " + error.message;
+    return;
+  }
+
+  if (!data?.length) {
+    $(target).innerHTML = '<div class="notice">Записей пока нет.</div>';
+    return;
+  }
+
+  $(target).innerHTML = data.map(item => `
+    <div class="item">
+      <div class="item-title">${escapeHTML(item.title)}</div>
+      <div class="muted">
+        ${escapeHTML(item.number || "Без номера")} ·
+        ${escapeHTML(item.date || "")} ·
+        ${escapeHTML(categories[item.category] || item.category)}
+      </div>
+      <div class="actions">
+        <button onclick="editContent('${escapeHTML(item.id)}')">Изменить</button>
+        <button class="danger" onclick="deleteContent('${escapeHTML(item.id)}','${isInterview ? "interview" : "publication"}')">Удалить</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+async function editContent(id) {
+  const { data, error } = await db.from("content_items")
+    .select("*")
+    .eq("id", id)
+    .single();
+
+  if (error || !data) {
+    alert("Не удалось открыть запись: " + (error?.message || ""));
+    return;
+  }
+
+  editorMode = data.category === "interviews" ? "interview" : "publication";
+
+  $("contentId").value = data.id;
+  $("contentCategory").value = data.category;
+  $("contentNumber").value = data.number || "";
+  $("contentDate").value = data.date || todayISO();
+  $("contentTitle").value = data.title || "";
+  $("contentText").value = data.text || "";
+  $("contentImage").value = data.image || "";
+  $("contentMaterials").value = arrayToLines(data.materials);
+  $("contentTimeline").value = arrayToLines(data.timeline);
+
+  $("categoryField").classList.toggle("hidden", editorMode === "interview");
+
+  $("editorHeading").textContent = editorMode === "interview"
+    ? "Редактирование интервью"
+    : "Редактирование публикации";
+
+  $("saveContentButton").textContent = editorMode === "interview"
+    ? "Сохранить интервью"
+    : "Сохранить публикацию";
+
+  hideMessage("contentMessage");
+  showPage("editor");
+}
+
+$("contentForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const id = $("contentId").value;
+
+  const category = editorMode === "interview"
+    ? "interviews"
+    : $("contentCategory").value;
+
+  const payload = {
+    category,
+    number: $("contentNumber").value.trim() || null,
+    date: $("contentDate").value || todayISO(),
+    title: $("contentTitle").value.trim(),
+    text: $("contentText").value.trim(),
+    image: $("contentImage").value.trim() || null,
+    materials: linesToArray($("contentMaterials").value),
+    timeline: linesToArray($("contentTimeline").value),
+    preview: "",
+    status: "опубликовано",
+    result: "",
+    archived: false,
+    published: true
+  };
+
+  if (!payload.title || !payload.text) {
+    showMessage("contentMessage", "Заполни заголовок и полный текст.", true);
+    return;
+  }
+
+  $("saveContentButton").disabled = true;
+
+  let result;
+
+  if (id) {
+    result = await db.from("content_items")
+      .update(payload)
+      .eq("id", id);
+  } else {
+    result = await db.from("content_items").insert(payload);
+  }
+
+  $("saveContentButton").disabled = false;
+
+  if (result.error) {
+    showMessage("contentMessage", "Ошибка сохранения: " + result.error.message, true);
+    return;
+  }
+
+  await logActivity(
+    id ? "Изменение материала" : "Создание материала",
+    payload.title
+  );
+
+  alert("Материал сохранён.");
+
+  showPage(editorMode === "interview" ? "interviews" : "publications");
+});
+
+async function deleteContent(id, mode) {
+  if (!confirm("Точно удалить эту запись?")) return;
+
+  const { error } = await db.from("content_items")
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    alert("Ошибка удаления: " + error.message);
+    return;
+  }
+
+  await logActivity("Удаление материала", id);
+  loadContent(mode);
+}
+
+/* ЦИТАТЫ, ПОЛОЖЕНИЯ И ПРИНЦИПЫ */
+
+/*
+  В site_content сохраняются отдельные записи:
+  content_key = quotes / provisions / principles
+  content = { items: [...] }
+
+  Для каждого раздела используется собственный ключ.
+*/
+
+function normalizeStaticItems(content) {
+  if (Array.isArray(content)) return content;
+  if (content && Array.isArray(content.items)) return content.items;
+  return [];
+}
+
+async function getStaticRecord(key) {
+  const { data, error } = await db.from("site_content")
+    .select("id, content_key, content")
+    .eq("content_key", key)
+    .order("updated_at", { ascending:false })
+    .limit(1);
+
+  if (error) throw error;
+
+  return data?.[0] || null;
+}
+
+async function loadStaticContent(key) {
+  const config = staticSections[key];
+  const target = $(config.list);
+
+  target.textContent = "Загрузка...";
+
+  try {
+    const record = await getStaticRecord(key);
+    const items = normalizeStaticItems(record?.content);
+
+    if (!items.length) {
+      target.innerHTML = '<div class="notice">Записей пока нет. Можно добавить первую.</div>';
+      return;
+    }
+
+    target.innerHTML = items.map((item, index) => {
+      const text = typeof item === "string" ? item : (item.text || "");
+      const title = typeof item === "string"
+        ? "Запись " + (index + 1)
+        : (item.title || item.author || "Запись " + (index + 1));
+      const author = typeof item === "object" ? (item.author || "") : "";
+
+      return `
+        <div class="item">
+          <div class="item-title">${escapeHTML(title)}</div>
+          <div>${escapeHTML(text)}</div>
+          ${author ? `<div class="muted">Автор: ${escapeHTML(author)}</div>` : ""}
+          <div class="actions">
+            <button onclick="editStaticItem('${key}',${index})">Изменить</button>
+            <button class="danger" onclick="deleteStaticItem('${key}',${index})">Удалить</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  } catch (error) {
+    target.textContent = "Ошибка загрузки: " + error.message;
+  }
+}
+
+function newStaticItem(key) {
+  staticEditorMode = key;
+  $("staticForm").reset();
+  $("staticCategory").value = key;
+  $("staticId").value = "";
+
+  const config = staticSections[key];
+
+  $("staticEditorHeading").textContent = "Новая запись: " + config.heading;
+  $("staticTitleField").classList.toggle("hidden", !config.titleField);
+  $("staticAuthorField").classList.toggle("hidden", !config.authorField);
+  $("staticTextLabel").textContent = config.textLabel;
+  $("saveStaticButton").textContent = "Сохранить";
+
+  hideMessage("staticMessage");
+  showPage("static-editor");
+}
+
+async function editStaticItem(key, index) {
+  try {
+    const record = await getStaticRecord(key);
+    if (!record) {
+      alert("Раздел пока не сохранён.");
+      return;
+    }
+
+    const items = normalizeStaticItems(record.content);
+    const item = items[index];
+
+    if (!item) {
+      alert("Запись не найдена.");
+      return;
+    }
+
+    staticEditorMode = key;
+    $("staticCategory").value = key;
+    $("staticId").value = String(index);
+
+    const config = staticSections[key];
+
+    $("staticEditorHeading").textContent = "Редактирование: " + config.heading;
+    $("staticTitleField").classList.toggle("hidden", !config.titleField);
+    $("staticAuthorField").classList.toggle("hidden", !config.authorField);
+    $("staticTextLabel").textContent = config.textLabel;
+
+    if (typeof item === "string") {
+      $("staticTitle").value = "";
+      $("staticText").value = item;
+      $("staticAuthor").value = "";
+    } else {
+      $("staticTitle").value = item.title || "";
+      $("staticText").value = item.text || "";
+      $("staticAuthor").value = item.author || "";
+    }
+
+    $("saveStaticButton").textContent = "Сохранить изменения";
+    hideMessage("staticMessage");
+    showPage("static-editor");
+  } catch (error) {
+    alert("Не удалось открыть запись: " + error.message);
+  }
+}
+
+async function saveStaticItems(key, items) {
+  const record = await getStaticRecord(key);
+  const payload = {
+    content: { items },
+    updated_at: new Date().toISOString()
+  };
+
+  if (record) {
+    const { error } = await db.from("site_content")
+      .update(payload)
+      .eq("id", record.id);
+
+    if (error) throw error;
+  } else {
+    const { error } = await db.from("site_content")
+      .insert({
+        content_key: key,
+        ...payload
+      });
+
+    if (error) throw error;
+  }
+}
+
+$("staticForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const key = $("staticCategory").value;
+  const config = staticSections[key];
+
+  if (!config) {
+    showMessage("staticMessage", "Неизвестный раздел.", true);
+    return;
+  }
+
+  const text = $("staticText").value.trim();
+  const title = $("staticTitle").value.trim();
+  const author = $("staticAuthor").value.trim();
+  const indexValue = $("staticId").value;
+
+  if (!text) {
+    showMessage("staticMessage", "Заполни текст.", true);
+    return;
+  }
+
+  if (config.titleField && !title) {
+    showMessage("staticMessage", "Заполни заголовок.", true);
+    return;
+  }
+
+  const item = key === "quotes"
+    ? { text, author }
+    : { title, text };
+
+  $("saveStaticButton").disabled = true;
+
+  try {
+    const record = await getStaticRecord(key);
+    const items = normalizeStaticItems(record?.content);
+
+    const isEditing = indexValue !== "";
+
+    if (isEditing) {
+      const index = Number(indexValue);
+
+      if (!Number.isInteger(index) || index < 0 || index >= items.length) {
+        throw new Error("Не удалось определить редактируемую запись.");
+      }
+
+      items[index] = item;
+    } else {
+      items.push(item);
+    }
+
+    await saveStaticItems(key, items);
+
+    await logActivity(
+      isEditing ? "Изменение раздела" : "Добавление в раздел",
+      config.heading + ": " + (title || text.slice(0, 70))
+    );
+
+    showMessage("staticMessage", "Запись успешно сохранена.");
+    $("saveStaticButton").disabled = false;
+
+    setTimeout(() => showPage(key), 500);
+  } catch (error) {
+    $("saveStaticButton").disabled = false;
+    showMessage("staticMessage", "Ошибка сохранения: " + error.message, true);
+  }
+});
+
+async function deleteStaticItem(key, index) {
+  const config = staticSections[key];
+
+  if (!confirm("Удалить эту запись?")) return;
+
+  try {
+    const record = await getStaticRecord(key);
+
+    if (!record) throw new Error("Раздел не найден.");
+
+    const items = normalizeStaticItems(record.content);
+
+    if (!items[index]) throw new Error("Запись не найдена.");
+
+    const removed = items.splice(index, 1)[0];
+
+    await saveStaticItems(key, items);
+
+    const description = typeof removed === "string"
+      ? removed.slice(0, 70)
+      : (removed.title || removed.text || "").slice(0, 70);
+
+    await logActivity("Удаление записи", config.heading + ": " + description);
+
+    loadStaticContent(key);
+  } catch (error) {
+    alert("Ошибка удаления: " + error.message);
+  }
+}
+
+function cancelStaticEditor() {
+  showPage(staticEditorMode);
+}
+
+/* ОПРОСЫ */
+
+$("pollForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const title = $("pollTitle").value.trim();
+  const description = $("pollDescription").value.trim();
+  const options = linesToArray($("pollOptions").value);
+
+  if (options.length < 2) {
+    showMessage("pollMessage", "Добавь хотя бы два варианта ответа.", true);
+    return;
+  }
+
+  $("createPollButton").disabled = true;
+
+  const { data: poll, error } = await db.from("polls")
+    .insert({
+      title,
+      description,
+      published: true,
+      is_open: true,
+      multiple_choice: $("pollMultiple").checked
+    })
+    .select()
+    .single();
+
+  if (error) {
+    $("createPollButton").disabled = false;
+    showMessage("pollMessage", "Ошибка создания опроса: " + error.message, true);
+    return;
+  }
+
+  const optionRows = options.map((option, index) => ({
+    poll_id: poll.id,
+    title: option,
+    position: index
+  }));
+
+  const { error: optionsError } = await db.from("poll_options")
+    .insert(optionRows);
+
+  if (optionsError) {
+    await db.from("polls").delete().eq("id", poll.id);
+    $("createPollButton").disabled = false;
+    showMessage("pollMessage", "Ошибка добавления вариантов: " + optionsError.message, true);
+    return;
+  }
+
+  $("createPollButton").disabled = false;
+  $("pollForm").reset();
+
+  await logActivity("Создание опроса", title);
+  showMessage("pollMessage", "Опрос создан и опубликован.");
+  loadPolls();
+});
+
+async function loadPolls() {
+  const { data: polls, error } = await db.from("polls")
+    .select("*")
+    .order("created_at", { ascending:false });
+
+  if (error) {
+    $("pollList").textContent = "Ошибка загрузки опросов: " + error.message;
+    return;
+  }
+
+  if (!polls?.length) {
+    $("pollList").innerHTML = '<div class="notice">Опросов пока нет.</div>';
+    return;
+  }
+
+  const [optionsResult, votesResult] = await Promise.all([
+    db.from("poll_options").select("*").order("position"),
+    db.from("poll_votes").select("poll_id,option_id")
+  ]);
+
+  if (optionsResult.error || votesResult.error) {
+    $("pollList").textContent =
+      "Не удалось загрузить результаты. Проверь права доступа к таблицам опросов.";
+    return;
+  }
+
+  const options = optionsResult.data || [];
+  const votes = votesResult.data || [];
+
+  $("pollList").innerHTML = polls.map(poll => {
+    const pollOptions = options.filter(option => option.poll_id === poll.id);
+    const pollVotes = votes.filter(vote => vote.poll_id === poll.id);
+    const total = pollVotes.length;
+
+    return `
+      <div class="item">
+        <div class="item-title">${escapeHTML(poll.title)}</div>
+        <div class="muted">${escapeHTML(poll.description || "")}</div>
+        <p>
+          <span class="pill">${poll.is_open ? "Открыт" : "Закрыт"}</span>
+          <span class="pill">${total} голосов</span>
+        </p>
+
+        ${pollOptions.map(option => {
+          const count = pollVotes.filter(vote =>
+            vote.option_id === option.id
+          ).length;
+
+          const percent = total ? Math.round(count / total * 100) : 0;
+
+          return `
+            <div style="margin:12px 0">
+              <div style="display:flex;justify-content:space-between;gap:10px">
+                <span>${escapeHTML(option.title)}</span>
+                <strong>${count} (${percent}%)</strong>
+              </div>
+              <div style="height:7px;background:#302727;border-radius:5px;margin-top:6px;overflow:hidden">
+                <div style="height:100%;width:${percent}%;background:var(--red)"></div>
+              </div>
+            </div>
+          `;
+        }).join("")}
+
+        <div class="actions">
+          <button class="secondary"
+            onclick="togglePoll('${escapeHTML(poll.id)}',${!poll.is_open})">
+            ${poll.is_open ? "Закрыть опрос" : "Открыть опрос"}
+          </button>
+          <button class="danger"
+            onclick="deletePoll('${escapeHTML(poll.id)}')">
+            Удалить
+          </button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+async function togglePoll(id, open) {
+  const { error } = await db.from("polls")
+    .update({ is_open: open })
+    .eq("id", id);
+
+  if (error) {
+    alert("Не удалось изменить опрос: " + error.message);
+    return;
+  }
+
+  await logActivity(open ? "Открытие опроса" : "Закрытие опроса", id);
+  loadPolls();
+}
+
+async function deletePoll(id) {
+  if (!confirm("Удалить опрос вместе с вариантами и голосами?")) return;
+
+  const { error } = await db.from("polls")
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    alert("Ошибка удаления: " + error.message);
+    return;
+  }
+
+  await logActivity("Удаление опроса", id);
+  loadPolls();
+}
+
+/* СТАТИСТИКА */
+
+async function loadStatistics() {
+  const { count, error } = await db.from("page_views")
+    .select("id", { count:"exact", head:true });
+
+  if (error) {
+    $("totalViews").textContent = "Ошибка";
+    $("todayViews").textContent = "—";
+    return;
+  }
+
+  const start = new Date();
+  start.setHours(0, 0, 0, 0);
+
+  const { count: today, error: todayError } = await db.from("page_views")
+    .select("id", { count:"exact", head:true })
+    .gte("visited_at", start.toISOString());
+
+  $("totalViews").textContent = count ?? 0;
+  $("todayViews").textContent = todayError ? "—" : (today ?? 0);
+}
+
+/* ЖУРНАЛ ДЕЙСТВИЙ */
+
+async function loadActivity() {
+  const { data, error } = await db.from("admin_activity")
+    .select("*")
+    .order("created_at", { ascending:false })
+    .limit(100);
+
+  if (error) {
+    $("activityList").textContent = "Ошибка: " + error.message;
+    return;
+  }
+
+  $("activityList").innerHTML = data?.length
+    ? data.map(item => `
+      <div class="item">
+        <div class="item-title">${escapeHTML(item.action)}</div>
+        <div>${escapeHTML(item.description)}</div>
+        <div class="muted">${new Date(item.created_at).toLocaleString("ru-RU")}</div>
+      </div>
+    `).join("")
+    : "Записей пока нет.";
+}
+
+checkAdmin();
+</script>
+</body>
+</html>
