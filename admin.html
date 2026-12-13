@@ -98,6 +98,8 @@ td button{padding:7px 10px;font-size:12px;margin:2px}
 .check-label{display:flex;align-items:center;gap:9px}
 .check-label input{width:auto}
 .category-hint{font-size:12px;color:var(--muted);margin-top:7px}
+.image-preview{display:block;max-width:100%;max-height:260px;object-fit:contain;margin-top:12px;border:1px solid var(--line);border-radius:6px;background:#100e0e}
+.upload-hint{font-size:12px;color:var(--muted);margin-top:7px}
 footer{
   border-top:1px solid var(--line);padding:25px 5%;
   color:var(--muted);font-size:12px;text-align:center
@@ -315,7 +317,14 @@ footer{
           </div>
 
           <div class="wide">
-            <label for="contentImage">Ссылка на изображение (необязательно)</label>
+            <label for="contentImageFile">Загрузить изображение с компьютера</label>
+            <input id="contentImageFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+            <div class="upload-hint">Файл загрузится в Supabase Storage (bucket kkk). Поддерживаются PNG, JPG, WEBP и GIF, до 10 МБ.</div>
+            <img id="contentImagePreview" class="image-preview hidden" alt="Предпросмотр изображения">
+          </div>
+
+          <div class="wide">
+            <label for="contentImage">Или вставить ссылку на изображение (необязательно)</label>
             <input id="contentImage" type="url" placeholder="https://...">
           </div>
 
@@ -629,6 +638,80 @@ async function loadDashboard() {
 
 /* ПУБЛИКАЦИИ И ИНТЕРВЬЮ */
 
+const STORAGE_BUCKET = "kkk";
+const MAX_IMAGE_SIZE = 10 * 1024 * 1024;
+
+function showImagePreview(url) {
+  const preview = $("contentImagePreview");
+  if (!url) {
+    preview.removeAttribute("src");
+    preview.classList.add("hidden");
+    return;
+  }
+  preview.src = url;
+  preview.classList.remove("hidden");
+}
+
+$("contentImageFile").addEventListener("change", () => {
+  const file = $("contentImageFile").files?.[0];
+  if (!file) {
+    showImagePreview($("contentImage").value.trim());
+    return;
+  }
+  if (!file.type.startsWith("image/")) {
+    showMessage("contentMessage", "Можно загружать только изображения.", true);
+    $("contentImageFile").value = "";
+    return;
+  }
+  if (file.size > MAX_IMAGE_SIZE) {
+    showMessage("contentMessage", "Файл слишком большой. Максимальный размер — 10 МБ.", true);
+    $("contentImageFile").value = "";
+    return;
+  }
+  showImagePreview(URL.createObjectURL(file));
+  hideMessage("contentMessage");
+});
+
+$("contentImage").addEventListener("input", () => {
+  if (!$("contentImageFile").files?.length) {
+    showImagePreview($("contentImage").value.trim());
+  }
+});
+
+async function uploadContentImage(file) {
+  if (!file) return null;
+  if (!file.type.startsWith("image/")) {
+    throw new Error("Можно загружать только изображения.");
+  }
+  if (file.size > MAX_IMAGE_SIZE) {
+    throw new Error("Файл слишком большой. Максимальный размер — 10 МБ.");
+  }
+
+  const extensionByType = {
+    "image/jpeg": "jpg",
+    "image/png": "png",
+    "image/webp": "webp",
+    "image/gif": "gif"
+  };
+  const extension = extensionByType[file.type];
+  if (!extension) {
+    throw new Error("Поддерживаются только JPG, PNG, WEBP и GIF.");
+  }
+
+  const safeName = `${crypto.randomUUID()}.${extension}`;
+  const path = `publications/${new Date().toISOString().slice(0, 10)}/${safeName}`;
+  const { error } = await db.storage.from(STORAGE_BUCKET).upload(path, file, {
+    cacheControl: "3600",
+    contentType: file.type,
+    upsert: false
+  });
+  if (error) throw error;
+
+  const { data } = db.storage.from(STORAGE_BUCKET).getPublicUrl(path);
+  if (!data?.publicUrl) throw new Error("Файл загружен, но публичную ссылку получить не удалось.");
+  return data.publicUrl;
+}
+
 function newContent(mode) {
   editorMode = mode;
   $("contentForm").reset();
@@ -637,6 +720,8 @@ function newContent(mode) {
   $("contentMaterials").value = "";
   $("contentTimeline").value = "";
   $("contentImage").value = "";
+  $("contentImageFile").value = "";
+  showImagePreview("");
 
   const isInterview = mode === "interview";
 
@@ -729,6 +814,8 @@ async function editContent(id) {
   $("contentTitle").value = data.title || "";
   $("contentText").value = data.text || "";
   $("contentImage").value = data.image || "";
+  $("contentImageFile").value = "";
+  showImagePreview(data.image || "");
   $("contentMaterials").value = arrayToLines(data.materials);
   $("contentTimeline").value = arrayToLines(data.timeline);
 
@@ -755,13 +842,28 @@ $("contentForm").addEventListener("submit", async event => {
     ? "interviews"
     : $("contentCategory").value;
 
+  const selectedImageFile = $("contentImageFile").files?.[0] || null;
+  let uploadedImageUrl = null;
+
+  if (selectedImageFile) {
+    $("saveContentButton").disabled = true;
+    showMessage("contentMessage", "Загружаю изображение в Supabase Storage…", false);
+    try {
+      uploadedImageUrl = await uploadContentImage(selectedImageFile);
+    } catch (error) {
+      $("saveContentButton").disabled = false;
+      showMessage("contentMessage", "Не удалось загрузить изображение: " + (error.message || error), true);
+      return;
+    }
+  }
+
   const payload = {
     category,
     number: $("contentNumber").value.trim() || null,
     date: $("contentDate").value || todayISO(),
     title: $("contentTitle").value.trim(),
     text: $("contentText").value.trim(),
-    image: $("contentImage").value.trim() || null,
+    image: uploadedImageUrl || $("contentImage").value.trim() || null,
     materials: linesToArray($("contentMaterials").value),
     timeline: linesToArray($("contentTimeline").value),
     preview: "",
